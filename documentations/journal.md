@@ -40,9 +40,9 @@
 
 ### 1.
 
-**Lien :**
+**Lien : ** https://edolus.com/
 
-**Ce qu’on en retient :**
+**Ce qu’on en retient :** l'excellence des animations ainsi que de la fluidité de ceux-ci
 
 **Comment on l’adaptera :**
 
