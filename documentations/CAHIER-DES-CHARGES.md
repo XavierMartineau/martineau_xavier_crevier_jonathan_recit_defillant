@@ -1,8 +1,8 @@
-# Cahier de charges : Les néons de demain
+# Cahier de charges : Cyberpunk — Les néons de demain
 
 **Équipe** : Xavier Martineau, Jonathan Crevier
 
-**Thème** : Fiction cyberpunk originale sur la surveillance, les inégalités et la liberté de choisir dans une ville futuriste.
+**Thème** : Fiction cyberpunk originale : une ville futuriste dominée par les technologies, où la surveillance et les inégalités menacent la liberté de ses habitants.
 
 **Storyboard Figma** : https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1
 
