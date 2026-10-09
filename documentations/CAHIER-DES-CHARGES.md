@@ -2,7 +2,7 @@
 
 **Équipe** : Xavier martineau, Jonathan crevier
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
-**Storyboard Figma** : [lien]
+**Storyboard Figma** : https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1
 
 ## 1. Le concept
 
