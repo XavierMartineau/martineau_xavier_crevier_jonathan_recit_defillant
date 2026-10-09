@@ -37,3 +37,33 @@
 # Jonathan
 
 ## Inspirations
+
+### 1.
+
+**Lien :**
+
+**Ce qu’on en retient :**
+
+**Comment on l’adaptera :**
+
+**Comment ça aidera le projet :**
+
+### 2.
+
+**Lien :**
+
+**Ce qu’on en retient :**
+
+**Comment on l’adaptera :**
+
+**Comment ça aidera le projet :**
+
+### 3.
+
+**Lien :**
+
+**Ce qu’on en retient :**
+
+**Comment on l’adaptera :**
+
+**Comment ça aidera le projet :**
