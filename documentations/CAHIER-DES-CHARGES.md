@@ -1,7 +1,9 @@
 # Cahier de charges : [Titre du récit]
 
 **Équipe** : Xavier Martineau, Jonathan Crevier
+
 **Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
+
 **Storyboard Figma** : https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1
 
 ## 1. Le concept
