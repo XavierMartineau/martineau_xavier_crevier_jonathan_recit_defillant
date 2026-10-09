@@ -1,16 +1,16 @@
-# Cahier de charges : [Titre du récit]
+# Cahier de charges : Les néons de demain
 
 **Équipe** : Xavier Martineau, Jonathan Crevier
 
-**Thème** : [une cause / un mini-documentaire / une vitrine / un explicatif / une fiction]
+**Thème** : Fiction cyberpunk originale sur la surveillance, les inégalités et la liberté de choisir dans une ville futuriste.
 
 **Storyboard Figma** : https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1
 
 ## 1. Le concept
 
-[En 3 à 5 phrases : de quoi parle votre récit, quelle émotion ou quelle idée le visiteur doit retenir, et à qui il s'adresse.]
+Dans la mégapole fictive de Néo-Aube, les services essentiels sont attribués selon la cote numérique de chaque habitant. Lina, une coursière qui transporte des données entre les quartiers, découvre un fichier capable de révéler comment cette cote est manipulée. Le visiteur suit son parcours et découvre les choix difficiles auxquels elle fait face : protéger sa propre place dans la ville ou risquer de rendre le système visible à tous. Ce récit interactif explore la surveillance, les inégalités et l'entraide, dans un univers et avec des personnages créés pour notre projet.
 
-**En une phrase** : [votre récit résumé en une seule phrase]
+**En une phrase** : À Néo-Aube, une coursière découvre les secrets derrière la cote numérique qui décide de la vie des habitants et doit choisir si elle les révélera.
 
 ## 2. Le storyboard
 
