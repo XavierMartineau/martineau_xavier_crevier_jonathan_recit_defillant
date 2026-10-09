@@ -42,11 +42,11 @@
 
 **Lien : ** https://edolus.com/
 
-**Ce qu’on en retient :** l'excellence des animations ainsi que de la fluidité de ceux-ci
+**Ce qu’on en retient :** L'excellence des animations ainsi que de la fluidité de ceux-ci
 
-**Comment on l’adaptera :**
+**Comment on l’adaptera :** Nous allons peut-être pas adopter chacune des animations, mais l'inspiration visuel et/ou certaines petites animations servira surement a penser et imaginer des animations intéressantes à réalisé. 
 
-**Comment ça aidera le projet :**
+**Comment ça aidera le projet :** Ca va aider le projet avec des idées uniques et amusantes. 
 
 ### 2.
 
