@@ -33,3 +33,7 @@
 **Ce qu’on en retient :** le défilement peut guider une séquence visuelle immersive en faisant évoluer une scène 3D au rythme du récit.
 
 **Comment on l’adaptera à notre histoire :** on pourrait faire évoluer une scène originale de Néo-Aube au fil du défilement, par exemple en révélant progressivement ses quartiers ou les effets de la surveillance numérique. La scène et son style visuel seront créés pour notre univers, sans reprendre les images ni le design de la référence.
+
+# Jonathan
+
+## Inspirations
