@@ -2,18 +2,24 @@
 
 ## 1. Firewatch
 
-https://www.firewatchgame.com/
+**Lien :** https://www.firewatchgame.com/
 
-**Inspiration :** l’animation de la page d’accueil.
+**Ce qu’on en retient :** une page d’accueil animée peut installer une ambiance et donner envie d’entrer dans un récit dès les premiers instants.
+
+**Comment on l’adaptera à notre histoire :** on créera une scène d’ouverture originale avec les lieux, les personnages ou les éléments visuels propres à notre récit. L’animation servira à présenter son univers et son ton, sans reprendre les images, les textes ni le design de Firewatch.
 
 ## 2. Animations au défilement
 
-https://codepen.io/isladjan/pen/abdyPBw
+**Lien :** https://codepen.io/isladjan/pen/abdyPBw
 
-**Inspiration :** les petits effets d’animation qui apparaissent au défilement, vers l’avant et vers l’arrière, en montant ou en descendant.
+**Ce qu’on en retient :** de petits effets déclenchés par le défilement peuvent accompagner la lecture et rendre la progression dans la page plus vivante, dans les deux sens.
+
+**Comment on l’adaptera à notre histoire :** on utilisera des transitions discrètes sur nos propres textes et médias pour souligner les changements de chapitre ou certains moments importants. Les effets resteront au service du récit et seront conçus pour notre contenu, sans reprendre ceux de la référence à l’identique.
 
 ## 3. Cartes empilées
 
-https://scroll-driven-animations.style/demos/stacking-cards/css/
+**Lien :** https://scroll-driven-animations.style/demos/stacking-cards/css/
 
-**Note :** des cartes apparaissent et disparaissent au défilement, à l’intérieur des cartes.
+**Ce qu’on en retient :** le défilement peut révéler des cartes successives et donner une impression de progression, comme si chaque étape dévoilait une nouvelle partie du récit.
+
+**Comment on l’adaptera à notre histoire :** si le contenu s’y prête, on présentera dans des cartes originales des moments, des informations ou des points de vue liés à notre histoire. Elles apparaîtront ou s’effaceront au fil du défilement, sans reprendre le contenu ni le design de la démonstration.
