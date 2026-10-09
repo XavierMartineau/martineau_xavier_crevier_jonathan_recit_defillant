@@ -23,3 +23,11 @@
 **Ce qu’on en retient :** le défilement peut révéler des cartes successives et donner une impression de progression, comme si chaque étape dévoilait une nouvelle partie du récit.
 
 **Comment on l’adaptera à notre histoire :** si le contenu s’y prête, on présentera dans des cartes originales des moments, des informations ou des points de vue liés à notre histoire. Elles apparaîtront ou s’effaceront au fil du défilement, sans reprendre le contenu ni le design de la démonstration.
+
+## 4. Récit WebGL guidé par le défilement
+
+**Lien :** https://www.webgpu.com/showcase/the-spark-a-scroll-driven-webgl-story/
+
+**Ce qu’on en retient :** le défilement peut guider une séquence visuelle immersive en faisant évoluer une scène 3D au rythme du récit.
+
+**Comment on l’adaptera à notre histoire :** on pourrait faire évoluer une scène originale de Néo-Aube au fil du défilement, par exemple en révélant progressivement ses quartiers ou les effets de la surveillance numérique. La scène et son style visuel seront créés pour notre univers, sans reprendre les images ni le design de la référence.
