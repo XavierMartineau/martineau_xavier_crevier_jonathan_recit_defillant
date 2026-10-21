@@ -26,8 +26,6 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 ## 3. Les chapitres
 
-<<<<<<< HEAD
-
 ### 1
 
 - **Titre** : Laisse moi te raconter une histoire
@@ -65,17 +63,6 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Responsable** : Jonathan
 
 ### 5
-
-- Titre : La mort des deux : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la mort du dirigeant d'une corporation, mais aussi de la tienne. | Animation signature : | Technique : | Médias : | Responsable :
-
-- ### 6
-
-  <<<<<<< HEAD
-  - Voila mon histoire : | Ce que le chapitre raconte : La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. | Animation signature : Voiture qui quitte les lieux| Technique : | Médias : | Responsable :
-    > > > > > > > # 64ed0ac (modification histoire -7)
-  - Titre : Voila mon histoire : | Ce que le chapitre raconte : La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. | Animation signature : Voiture qui quitte les lieux| Technique : | Médias : | Responsable :
-    > > > > > > > 6f4bdb4 (modification)
-    > > > > > > > d65b6cbaf88718ae35f6f213f1127be3c5862c1a
 
 - **Titre** : Les corporations
 - **Ce que le chapitre raconte** : Johnny aborde la confrontation et la rencontre avec l'un des plus hauts dirigeants d'une puissante corporation.
