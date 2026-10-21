@@ -25,13 +25,9 @@ et 2 ou 3 phrases sur le déroulement général : comment le récit commence, o�
 | #   | Titre                    | Ce que le chapitre raconte                  | Animation signature                      | Technique           | Médias                          | Responsable |
 | --- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------- | ------------------------------- | ----------- |
 | 1   | [Ex. La forêt s'éveille] | [Ex. On découvre le lieu, au lever du jour] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom]    |
-| 2   |                          |                                             |                                          |                     |                                 |             |
-| 3   |                          |                                             |                                          |                     |                                 |             |
-| 4   |                          |                                             |                                          |                     |                                 |             |
-| 5   |                          |                                             |                                          |                     |                                 |             |
-| 6   |                          |                                             |                                          |                     |                                 |             |
-| 7   |                          |                                             |                                          |                     |                                 |             |
-| 8   |                          |                                             |                                          |                     |                                 |             |
+
+- ### 2 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
