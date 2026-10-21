@@ -26,6 +26,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 ## 3. Les chapitres
 
+<<<<<<< HEAD
 ### 1
 
 - **Titre** : Laisse moi te raconter une histoire
@@ -63,6 +64,33 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Responsable** : Jonathan
 
 ### 5
+=======
+6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
+- ### 1 
+  - Titre : Laisse moi te raconter une histoire : | Ce que le chapitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter une histoire fictive de sa vie. | Animation signature : Zoom dans ses yeux | Technique : | Médias : | Responsable : 
+
+- ### 2 
+  - Titre : Le band : | Ce que le chapitre raconte : Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : Johnny qui joue de la guitare | Technique : | Médias : | Responsable : 
+  
+- ### 3 
+  - Titre : Alt : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la rencontre de son ex : Alt. | Animation signature : | Technique : | Médias : | Responsable : 
+>>>>>>> 454d4c0 (modification)
+
+- ### 4 
+  - Titre : La sédition : | Ce que le chapitre raconte : Johnny poursuit son histoire avec son implication dans les groupes séditieux. | Animation signature : | Technique : | Médias : | Responsable : 
+>>>>>>> 6f4bdb4 (modification)
+
+- ### 5 
+  - Titre : La mort des deux : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la mort du dirigeant d'une corporation, mais aussi de la tienne. | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 6 
+<<<<<<< HEAD
+  - Voila mon histoire : | Ce que le chapitre raconte : La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. | Animation signature : Voiture qui quitte les lieux| Technique : | Médias : | Responsable : 
+>>>>>>> 64ed0ac (modification histoire -7)
+=======
+  - Titre : Voila mon histoire : | Ce que le chapitre raconte : La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. | Animation signature : Voiture qui quitte les lieux| Technique : | Médias : | Responsable : 
+>>>>>>> 6f4bdb4 (modification)
+>>>>>>> d65b6cbaf88718ae35f6f213f1127be3c5862c1a
 
 - **Titre** : Les corporations
 - **Ce que le chapitre raconte** : Johnny aborde la confrontation et la rencontre avec l'un des plus hauts dirigeants d'une puissante corporation.
