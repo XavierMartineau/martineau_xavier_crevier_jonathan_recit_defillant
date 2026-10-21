@@ -21,7 +21,7 @@ et 2 ou 3 phrases sur le déroulement général : comment le récit commence, o�
 6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
 
 - ### 1 
-  - Laisse moi te raconter une histoire : | Ce que le chapitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter sa vie. | Animation signature : Zoom dans ses yeux | Technique : | Médias : | Responsable : 
+  - Laisse moi te raconter une histoire : | Ce que le chapitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter une histoire fictive de sa vie. | Animation signature : Zoom dans ses yeux | Technique : | Médias : | Responsable : 
 
 - ### 2 
   - le band : | Ce que le chapitre raconte : Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : Johnny qui joue de la guitare | Technique : | Médias : | Responsable : 
