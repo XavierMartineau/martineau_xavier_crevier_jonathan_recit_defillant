@@ -8,9 +8,7 @@
 
 ## 1. Le concept
 
-Dans la mégapole fictive de Néo-Aube, les services essentiels sont attribués selon la cote numérique de chaque habitant. Lina, une coursière qui transporte des données entre les quartiers, découvre un fichier capable de révéler comment cette cote est manipulée. Le visiteur suit son parcours et découvre les choix difficiles auxquels elle fait face : protéger sa propre place dans la ville ou risquer de rendre le système visible à tous. Ce récit interactif explore la surveillance, les inégalités et l'entraide, dans un univers et avec des personnages créés pour notre projet.
-
-**En une phrase** : À Néo-Aube, une coursière découvre les secrets derrière la cote numérique qui décide de la vie des habitants et doit choisir si elle les révélera.
+On écoute une histoire fictive de Johnny Silverhand au dessus de son cadavre. Il arrive sur les lieux puis repart dans sa voiture à la fin.
 
 ## 2. Le storyboard
 
