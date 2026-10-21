@@ -23,28 +23,28 @@ et 2 ou 3 phrases sur le déroulement général : comment le récit commence, o�
 6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
 
 - ### 1 
-  - Laisse moi te raconter une histoire : | Ce que le cahpitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter sa vie. | Animation signature : | Technique : | Médias : | Responsable : 
+  - Laisse moi te raconter une histoire : | Ce que le chapitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter sa vie. | Animation signature : Zoom dans ses yeux | Technique : | Médias : | Responsable : 
 
 - ### 2 
-  - le band : | Ce que le cahpitre raconte : Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : | Technique : | Médias : | Responsable : 
+  - le band : | Ce que le chapitre raconte : Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : Johnny qui joue de la guitare | Technique : | Médias : | Responsable : 
 
 - ### 3 
-  - Alt : | Ce que le cahpitre raconte : Johnny poursuit son histoire avec la rencontre de son ex : Alt. | Animation signature : | Technique : | Médias : | Responsable : 
+  - Alt : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la rencontre de son ex : Alt. | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 4 
-  - La sédition : | Ce que le cahpitre raconte : Johnny poursuit son histoire avec son implication dans les groupes séditieux. | Animation signature : | Technique : | Médias : | Responsable : 
+  - La sédition : | Ce que le chapitre raconte : Johnny poursuit son histoire avec son implication dans les groupes séditieux. | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 5 
-  - Les corporations : | Ce que le cahpitre raconte : Johnny poursuit son histoire avec la rencontre d'un des dirigeants d'une corporation. | Animation signature : | Technique : | Médias : | Responsable : 
+  - Les corporations : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la rencontre d'un des dirigeants d'une corporation. | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 6 
-  - La guerre : | Ce que le cahpitre raconte : Johnny poursuit son histoire avec le combat qu'il a mener contre la dite corporation. | Animation signature : | Technique : | Médias : | Responsable : 
+  - La guerre : | Ce que le chapitre raconte : Johnny poursuit son histoire avec le combat qu'il a mener contre la dite corporation. | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 7 
-  - La mort des deux : | Ce que le cahpitre raconte : Johnny poursuit son histoire avec la mort du dirigeant de la dite corporation, mais aussi de la tienne. | Animation signature : | Technique : | Médias : | Responsable : 
+  - La mort des deux : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la mort du dirigeant de la dite corporation, mais aussi de la tienne. | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 8 
-  - Voila mon histoire : | La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. : | Animation signature : | Technique : | Médias : | Responsable : 
+  - Voila mon histoire : | Ce que le chapitre raconte : La fin de l'histoire à Johnny qui retourne dans sa voiture et quitte les lieux. | Animation signature : Voiture qui quitte les lieux| Technique : | Médias : | Responsable : 
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
 
