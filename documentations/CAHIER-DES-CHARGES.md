@@ -24,7 +24,7 @@ et 2 ou 3 phrases sur le déroulement général : comment le récit commence, o�
   - Laisse moi te raconter une histoire : | Ce que le chapitre raconte : Arriver de johnny au dessus de son cadavre, il se penche pour le regarder puis commencer à raconter une histoire fictive de sa vie. | Animation signature : Zoom dans ses yeux | Technique : | Médias : | Responsable :
 
 - ### 2
-  - le band : | Ce que le chapitre raconte : Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : Johnny qui joue de la guitare | Technique : | Médias : | Responsable :
+  - le band : | Ce que le chapitre raconte : guitare a johnny vu, Johnny raconte comment il a commencer à jouer de la guitare et comment il a intégrer le band dans lequel il jouait. | Animation signature : Johnny qui joue de la guitare | Technique : | Médias : | Responsable :
 
 - ### 3
   - Alt : | Ce que le chapitre raconte : Johnny poursuit son histoire avec la rencontre de son ex : Alt. | Animation signature : | Technique : | Médias : | Responsable :
