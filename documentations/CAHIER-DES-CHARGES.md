@@ -22,11 +22,28 @@ et 2 ou 3 phrases sur le déroulement général : comment le récit commence, o�
 
 6 à 8 chapitres, environ 100 à 250 mots chacun. Au plus 1 animation signature par chapitre, et au plus 2 sections épinglées dans tout le récit.
 
-| #   | Titre                    | Ce que le chapitre raconte                  | Animation signature                      | Technique           | Médias                          | Responsable |
-| --- | ------------------------ | ------------------------------------------- | ---------------------------------------- | ------------------- | ------------------------------- | ----------- |
-| 1   | [Ex. La forêt s'éveille] | [Ex. On découvre le lieu, au lever du jour] | [Ex. Parallaxe des arbres au défilement] | [CSS au défilement] | [Ex. Image en calques, 3 plans] | [Prénom]    |
+- ### 1 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
 
 - ### 2 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 3 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 4 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 5 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 6 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 7 
+  - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
+
+- ### 8 
   - Titre : | Ce que le cahpitre raconte : | Animation signature : | Technique : | Médias : | Responsable : 
 
 Vérification : chaque technique (CSS au défilement, GSAP + ScrollTrigger, IntersectionObserver) apparaît au moins une fois.
