@@ -30,37 +30,37 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 - **Titre** : Laisse moi te raconter une histoire
 - **Ce que le chapitre raconte** : Arrivée de Johnny au-dessus de son cadavre, il se penche pour le regarder puis commence à raconter une histoire fictive de sa vie.
-- **Animation signature** :
+- **Animation signature** : Zoom dans les yeux de Johnny Silverhand
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Xavier Martineau
 
 ### 2
 
 - **Titre** : Le band
 - **Ce que le chapitre raconte** : Guitare de Johnny en vue, il raconte comment il a commencé à jouer et comment il a intégré son premier groupe de musique.
-- **Animation signature** :
+- **Animation signature** : Rotation 360 de la guitare en 3D à la fin du texte
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Jonathan Crevier
 
 ### 3
 
 - **Titre** : Alt
 - **Ce que le chapitre raconte** : Johnny poursuit son histoire avec la rencontre marquante de son ex : Alt.
-- **Animation signature** :
+- **Animation signature** : Rotation 360 de la boisson favorite de Johnny Silverhand en 3D
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Xavier Martineau
 
 ### 4
 
 - **Titre** : La sédition
 - **Ce que le chapitre raconte** : Johnny poursuit son récit en évoquant son implication croissante dans les groupes séditieux et rebelles de la ville.
-- **Animation signature** : A
+- **Animation signature** : Rotation 360 de l'arme typique de Johnny Silverhand en 3D
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Jonathan Crevier
 
 ### 5
 
@@ -69,7 +69,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Animation signature** :
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Xavier Martineau
 
 ### 6
 
@@ -78,7 +78,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Animation signature** :
 - **Technique**
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Jonathan Crevier
 
 ### 7
 
@@ -87,16 +87,16 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Animation signature** :
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Xavier Martineau
 
 ### 8
 
 - **Titre** : Voilà mon histoire
 - **Ce que le chapitre raconte** : Fin de l'histoire, Johnny se relève, retourne vers sa voiture et quitte définitivement les lieux sous la pluie.
-- **Animation signature** : Voiture qui s'éloigne avec phares traçants
+- **Animation signature** : Voiture qui s'éloigne avec phares traçants / possible rotation 360 de la voiture de Johnny Silverhand en 3D
 - **Technique** :
 - **Médias** :
-- **Responsable** :
+- **Responsable** : Jonathan Crevier
 
 ---
 
