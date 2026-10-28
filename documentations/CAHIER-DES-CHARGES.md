@@ -64,32 +64,14 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 ### 5
 
-- **Titre** : Les corporations
-- **Ce que le chapitre raconte** : Johnny aborde la confrontation et la rencontre avec l'un des plus hauts dirigeants d'une puissante corporation.
-- **Animation signature** :
-- **Technique** :
-- **Médias** :
-- **Responsable** : Xavier Martineau
-
-### 6
-
 - **Titre** : La guerre
 - **Ce que le chapitre raconte** : L'escalade du conflit armé et la guerre ouverte menée contre la corporation par les rebelles.
 - **Animation signature** :
 - **Technique**
 - **Médias** :
-- **Responsable** : Jonathan Crevier
-
-### 7
-
-- **Titre** : La mort des deux
-- **Ce que le chapitre raconte** : Le paroxysme du récit menant à la mort du dirigeant de la corporation, scellant du même coup le destin tragique de Johnny.
-- **Animation signature** :
-- **Technique** :
-- **Médias** :
 - **Responsable** : Xavier Martineau
 
-### 8
+### 6
 
 - **Titre** : Voilà mon histoire
 - **Ce que le chapitre raconte** : Fin de l'histoire, Johnny se relève, retourne vers sa voiture et quitte définitivement les lieux sous la pluie.
