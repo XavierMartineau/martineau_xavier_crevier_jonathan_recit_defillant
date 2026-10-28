@@ -69,7 +69,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Animation signature** :
 - **Technique**
 - **Médias** :
-- **Responsable** : Jonathan Crevier
+- **Responsable** : Xavier Martineau
 
 ### 6
 
