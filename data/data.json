@@ -4,10 +4,7 @@
     "numero": 0,
     "titre": "Menu Principal",
     "responsable": "Xavier",
-    "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
-    ],
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
     "medias": [
       {
         "type": "scroll_animation",
@@ -24,10 +21,7 @@
     "numero": 1,
     "titre": "Laisse-moi te raconter une histoire",
     "responsable": "Xavier",
-    "texte": [
-     "Premier paragraphe...",
-      "Deuxième paragraphe..."
-    ],
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
     "medias": [
       {
         "type": "image",
@@ -44,32 +38,27 @@
         "alt": "Animation de Johnny avec ses lunettes"
       }
     ]
-  }
-  ,
+  },
 
+  {
+    "id": "chapitre_2",
+    "numero": 2,
+    "titre": "Dans la forêt",
+    "responsable": "Jonathan",
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "contenu": {
+      "sprite": "assets/images/chaperon-marche.webp",
+      "images": ["Dans la forêt"],
+      "alt": "Le Petit Chaperon rouge marche dans la forêt"
+    }
+  },
 
-{
-  "id": "chapitre_2",
-  "numero": 2,
-  "titre": "Dans la forêt",
-  "responsable": "Jonathan",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": "Le Petit Chaperon rouge marche dans la forêt"
-  }
-},
-
-{
+  {
     "id": "chapitre_3",
     "numero": 3,
     "titre": "L'Afterlife",
     "responsable": "Xavier",
-    "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
-    ],
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
     "medias": [
       {
         "type": "dossier_scene",
@@ -77,30 +66,27 @@
         "alt": "Tous les éléments de la scène Afterlife"
       }
     ]
-  }
+  },
 
-{
-  "id": "chapitre_4",
-  "numero": 4,
-  "titre": "",
-  "responsable": "Jonathan",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": ""
-  }
-},
+  {
+    "id": "chapitre_4",
+    "numero": 4,
+    "titre": "",
+    "responsable": "Jonathan",
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "contenu": {
+      "sprite": "assets/images/chaperon-marche.webp",
+      "images": ["Dans la forêt"],
+      "alt": ""
+    }
+  },
 
-{
+  {
     "id": "chapitre_5",
     "numero": 5,
     "titre": "Tour Arasaka",
     "responsable": "Xavier",
-    "texte": [
-      "Premier paragraphe...",
-      "Deuxième paragraphe..."
-    ],
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
     "medias": [
       {
         "type": "dossier_scene",
@@ -108,20 +94,22 @@
         "alt": "Tous les éléments de la scène de la Tour Arasaka"
       }
     ]
-  },  
+  },
 
-{
-  "id": "chapitre_6",
-  "numero": 6,
-  "titre": "Dans la forêt",
-  "responsable": "Jonathan",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": ""
+  {
+    "id": "chapitre_6",
+    "numero": 6,
+    "titre": "Dans la forêt",
+    "responsable": "Jonathan",
+    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "contenu": {
+      "sprite": "assets/images/chaperon-marche.webp",
+      "images": [
+        "assets/images/chaperon-marche_1.webp",
+        "assets/images/chaperon-marche_2.webp",
+        "assets/images/chaperon-marche_3.webp"
+      ],
+      "alt": ""
+    }
   }
-}
-
-
 ]
