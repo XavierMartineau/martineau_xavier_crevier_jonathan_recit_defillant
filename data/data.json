@@ -1,0 +1,13 @@
+{
+  "id": "la-foret",
+  "numero": 3,
+  "titre": "Dans la forêt",
+  "responsable": "Zoé",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": 8,
+    "alt": "Le Petit Chaperon rouge marche dans la forêt"
+  }
+}
+
