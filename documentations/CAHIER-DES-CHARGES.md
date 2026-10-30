@@ -101,17 +101,24 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 Exemple d'objet chapitre dans le fichier JSON :
 
-```json
+`{
+"id": "chapitre_1",
+"numero": 1,
+"titre": "Laisse-moi te raconter une histoire",
+"responsable": "Xavier",
+"texte": [
+"Le bitume est froid sous mes genoux. Je regarde cette enveloppe vide, cette carcasse qui a cessé de respirer. Une dernière clope avant que les souvenirs ne remontent à la surface..."
+],
+"medias": [
 {
-  "id": 1,
-  "titre": "Laisse-moi te raconter une histoire",
-  "texte": "Le bitume est froid sous mes genoux. Je regarde cette enveloppe vide, cette carcasse qui a cessé de respirer. Une dernière clope avant que les souvenirs ne remontent à la surface...",
-  "medias": [
-    {
-      "type": "image",
-      "src": "assets/images/corps-johnny.webp",
-      "alt": "Johnny au-dessus de son cadavre"
-    }
-  ]
+"type": "image",
+"src": "assets/images/scene_01/Fond.webp",
+"alt": "Fond de la scène 1"
+},
+{
+"type": "image",
+"src": "assets/images/scene_01/johny-silver glass/",
+"alt": "Johnny au-dessus de son cadavre"
 }
-```
+]
+}

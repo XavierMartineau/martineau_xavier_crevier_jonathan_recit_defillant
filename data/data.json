@@ -1,31 +1,51 @@
-{
-  "id": "chapitre_0",
-  "numero": 0,
-  "titre": "Menu Principal",
-  "responsable": "Xavier",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "type": "scroll_animation",
-    "dossier": "assets/images/scene_00/menu_principal/",
-    "prefixe": "frame_",
-    "extension": ".webp",
-    "images": 180,
-    "alt": "Animation du menu principal cyberpunk"
+[
+  {
+    "id": "chapitre_0",
+    "numero": 0,
+    "titre": "Menu Principal",
+    "responsable": "Xavier",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "medias": [
+      {
+        "type": "scroll_animation",
+        "dossier": "assets/images/scene_00/menu_principal/",
+        "prefixe": "frame_",
+        "extension": ".webp",
+        "nombre_images": 180,
+        "alt": "Animation du menu principal cyberpunk"
+      }
+    ]
+  },
+  {
+    "id": "chapitre_1",
+    "numero": 1,
+    "titre": "Laisse-moi te raconter une histoire",
+    "responsable": "Xavier",
+    "texte": [
+     "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "medias": [
+      {
+        "type": "image",
+        "src": "assets/images/scene_01/Fond.webp",
+        "alt": "Fond de la scène 1"
+      },
+      {
+        "type": "scroll_animation",
+        "dossier": "assets/images/scene_01/johny-silver glass/",
+        "prefixe": "frame_",
+        "suffixe": "_delay-0.07s",
+        "extension": ".webp",
+        "nombre_images": 46,
+        "alt": "Animation de Johnny avec ses lunettes"
+      }
+    ]
   }
-}
-,
-{
-  "id": "chapitre_1",
-  "numero": 1,
-  "titre": "",
-  "responsable": "Xavier",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": ""
-  }
-}
+  ,
 
 
 {
@@ -39,20 +59,25 @@
     "images": ,
     "alt": "Le Petit Chaperon rouge marche dans la forêt"
   }
-}
+},
 
 {
-  "id": "chapitre_3",
-  "numero": 3,
-  "titre": "",
-  "responsable": "Xavier",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": ""
+    "id": "chapitre_3",
+    "numero": 3,
+    "titre": "L'Afterlife",
+    "responsable": "Xavier",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "medias": [
+      {
+        "type": "dossier_scene",
+        "src": "assets/images/scene_03/",
+        "alt": "Tous les éléments de la scène Afterlife"
+      }
+    ]
   }
-}
 
 {
   "id": "chapitre_4",
@@ -65,24 +90,29 @@
     "images": ,
     "alt": ""
   }
-}
+},
 
 {
-  "id": "chapitre_5",
-  "numero": 5,
-  "titre": "",
-  "responsable": "Xavier",
-  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-  "contenu": {
-    "sprite": "assets/images/chaperon-marche.webp",
-    "images": ,
-    "alt": ""
-  }
-}
+    "id": "chapitre_5",
+    "numero": 5,
+    "titre": "Tour Arasaka",
+    "responsable": "Xavier",
+    "texte": [
+      "Premier paragraphe...",
+      "Deuxième paragraphe..."
+    ],
+    "medias": [
+      {
+        "type": "dossier_scene",
+        "src": "assets/images/scene_05/",
+        "alt": "Tous les éléments de la scène de la Tour Arasaka"
+      }
+    ]
+  },  
 
 {
   "id": "chapitre_6",
-  "numero": 6 ,
+  "numero": 6,
   "titre": "Dans la forêt",
   "responsable": "Jonathan",
   "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
@@ -94,3 +124,4 @@
 }
 
 
+]
