@@ -1,4 +1,4 @@
-# Cahier de charges : Cyberpunk — Les néons de demain
+# Cahier des charges : Cyberpunk — Les néons de demain
 
 **Équipe** : Xavier Martineau, Jonathan Crevier
 
@@ -19,23 +19,23 @@ Le récit s’ouvre sur Johnny Silverhand se tenant au-dessus de son propre cada
 https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1
 
 - **Début** : Arrivée nocturne de Johnny face à sa dépouille, amorçant le retour en arrière narratif.
-- **Point culminant** : La confrontation directe contre la corporation et le dirigeant (Chapitres 6 et 7), menant à la destruction mutuelle et à la mort de l'antagoniste comme du corps de Johnny.
+- **Point culminant** : La confrontation directe contre la corporation et le dirigeant (Chapitres 5 et 6), menant à la destruction mutuelle et à la mort de l'antagoniste comme du corps de Johnny.
 - **Fin** : Retour au présent, Johnny regagne sa voiture et s'éloigne dans la nuit, bouclant la boucle de la narration.
 
 ---
 
 ## 3. Les chapitres
 
-### 1
+### Chapitre 1
 
-- **Titre** : Laisse moi te raconter une histoire
+- **Titre** : Laisse-moi te raconter une histoire
 - **Ce que le chapitre raconte** : Arrivée de Johnny au-dessus de son cadavre, il se penche pour le regarder puis commence à raconter une histoire fictive de sa vie.
 - **Animation signature** : Zoom dans les yeux de Johnny Silverhand
 - **Technique** :
 - **Médias** :
 - **Responsable** : Xavier Martineau
 
-### 2
+### Chapitre 2
 
 - **Titre** : Le band
 - **Ce que le chapitre raconte** : Guitare de Johnny en vue, il raconte comment il a commencé à jouer et comment il a intégré son premier groupe de musique.
@@ -44,7 +44,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Médias** :
 - **Responsable** : Jonathan Crevier
 
-### 3
+### Chapitre 3
 
 - **Titre** : Alt
 - **Ce que le chapitre raconte** : Johnny poursuit son histoire avec la rencontre marquante de son ex : Alt.
@@ -53,7 +53,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Médias** :
 - **Responsable** : Xavier Martineau
 
-### 4
+### Chapitre 4
 
 - **Titre** : La sédition
 - **Ce que le chapitre raconte** : Johnny poursuit son récit en évoquant son implication croissante dans les groupes séditieux et rebelles de la ville.
@@ -62,16 +62,16 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Médias** :
 - **Responsable** : Jonathan Crevier
 
-### 5
+### Chapitre 5
 
 - **Titre** : La guerre
 - **Ce que le chapitre raconte** : L'escalade du conflit armé et la guerre ouverte menée contre la corporation par les rebelles.
 - **Animation signature** :
-- **Technique**
+- **Technique** :
 - **Médias** :
 - **Responsable** : Xavier Martineau
 
-### 6
+### Chapitre 6
 
 - **Titre** : Voilà mon histoire
 - **Ce que le chapitre raconte** : Fin de l'histoire, Johnny se relève, retourne vers sa voiture et quitte définitivement les lieux sous la pluie.
@@ -86,8 +86,8 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 | Élément                                 |         Responsable          | Ce que ça comprend                                                      |
 | :-------------------------------------- | :--------------------------: | :---------------------------------------------------------------------- |
-| **Chapitres 1, 3, 5, 7**                |            Xavier            | Rédaction du contenu, intégration HTML/CSS et animations associées      |
-| **Chapitres 2, 4, 6, 8**                |           Jonathan           | Rédaction du contenu, intégration HTML/CSS et animations associées      |
+| **Chapitres 1, 3, 5**                   |            Xavier            | Rédaction du contenu, intégration HTML/CSS et animations associées      |
+| **Chapitres 2, 4, 6**                   |           Jonathan           | Rédaction du contenu, intégration HTML/CSS et animations associées      |
 | **Média animable 1 (Image en calques)** |            Xavier            | Découpage des calques, retouches et intégration de l'animation GSAP     |
 | **Média animable 2 (SVG animé)**        |           Jonathan           | Création/préparation vectorielle du SVG et animation CSS/GSAP           |
 | **Composant Vue : Navigation**          |           Jonathan           | Barre de progression et menu de navigation entre chapitres              |
@@ -104,7 +104,7 @@ Exemple d'objet chapitre dans le fichier JSON :
 ```json
 {
   "id": 1,
-  "titre": "Laisse moi te raconter une histoire",
+  "titre": "Laisse-moi te raconter une histoire",
   "texte": "Le bitume est froid sous mes genoux. Je regarde cette enveloppe vide, cette carcasse qui a cessé de respirer. Une dernière clope avant que les souvenirs ne remontent à la surface...",
   "medias": [
     {
