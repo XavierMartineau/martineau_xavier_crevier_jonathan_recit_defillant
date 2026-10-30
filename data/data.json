@@ -1,13 +1,93 @@
 {
-  "id": "chapitre_01",
-  "numero": 3,
-  "titre": "Dans la forêt",
-  "responsable": "Zoé",
+  "id": "chapitre_0",
+  "numero": 0,
+  "titre": "",
+  "responsable": "Xavier",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/scene_00/menu_principal",
+    "images": 180,
+    "alt": "Animation du menu principal cyberpunk"
+  }
+}
+,
+{
+  "id": "chapitre_1",
+  "numero": 1,
+  "titre": "",
+  "responsable": "Xavier",
   "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
   "contenu": {
     "sprite": "assets/images/chaperon-marche.webp",
-    "images": 8,
+    "images": ,
+    "alt": ""
+  }
+}
+
+
+{
+  "id": "chapitre_2",
+  "numero": 2,
+  "titre": "Dans la forêt",
+  "responsable": "Jonathan",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": ,
     "alt": "Le Petit Chaperon rouge marche dans la forêt"
   }
 }
+
+{
+  "id": "chapitre_3",
+  "numero": 3,
+  "titre": "",
+  "responsable": "Xavier",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": ,
+    "alt": ""
+  }
+}
+
+{
+  "id": "chapitre_4",
+  "numero": 4,
+  "titre": "",
+  "responsable": "Jonathan",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": ,
+    "alt": ""
+  }
+}
+
+{
+  "id": "chapitre_5",
+  "numero": 5,
+  "titre": "",
+  "responsable": "Xavier",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": ,
+    "alt": ""
+  }
+}
+
+{
+  "id": "chapitre_6",
+  "numero": 6 ,
+  "titre": "Dans la forêt",
+  "responsable": "Jonathan",
+  "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+  "contenu": {
+    "sprite": "assets/images/chaperon-marche.webp",
+    "images": ,
+    "alt": ""
+  }
+}
+
 

@@ -86,7 +86,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 
 | Élément                                 |         Responsable          | Ce que ça comprend                                                      |
 | :-------------------------------------- | :--------------------------: | :---------------------------------------------------------------------- |
-| **Chapitres 1, 3, 5**                   |            Xavier            | Rédaction du contenu, intégration HTML/CSS et animations associées      |
+| **Chapitres 0,1, 3, 5**                 |            Xavier            | Rédaction du contenu, intégration HTML/CSS et animations associées      |
 | **Chapitres 2, 4, 6**                   |           Jonathan           | Rédaction du contenu, intégration HTML/CSS et animations associées      |
 | **Média animable 1 (Image en calques)** |            Xavier            | Découpage des calques, retouches et intégration de l'animation GSAP     |
 | **Média animable 2 (SVG animé)**        |           Jonathan           | Création/préparation vectorielle du SVG et animation CSS/GSAP           |
