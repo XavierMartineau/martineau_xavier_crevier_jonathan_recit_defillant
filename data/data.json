@@ -1,11 +1,14 @@
 {
   "id": "chapitre_0",
   "numero": 0,
-  "titre": "",
+  "titre": "Menu Principal",
   "responsable": "Xavier",
   "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
   "contenu": {
-    "sprite": "assets/images/scene_00/menu_principal",
+    "type": "scroll_animation",
+    "dossier": "assets/images/scene_00/menu_principal/",
+    "prefixe": "frame_",
+    "extension": ".webp",
     "images": 180,
     "alt": "Animation du menu principal cyberpunk"
   }
