@@ -39,20 +39,29 @@
       }
     ]
   },
-
   {
     "id": "chapitre_2",
     "numero": 2,
-    "titre": "Dans la forêt",
+    "titre": "Le band",
     "responsable": "Jonathan",
     "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "contenu": {
-      "sprite": "assets/images/chaperon-marche.webp",
-      "images": ["Dans la forêt"],
-      "alt": "Le Petit Chaperon rouge marche dans la forêt"
-    }
+    "medias": [
+      {
+        "type": "image",
+        "src": "assets/images/scene_02/x",
+        "alt": "Fond de la scène 2"
+      },
+      {
+        "type": "scroll_animation",
+        "dossier": "assets/images/scene_01/x/",
+        "prefixe": "frame_",
+        "suffixe": "_delay-0.07s",
+        "extension": ".webp",
+        "nombre_images": 46,
+        "alt": "Animation de la guitare"
+      }
+    ]
   },
-
   {
     "id": "chapitre_3",
     "numero": 3,
@@ -67,20 +76,29 @@
       }
     ]
   },
-
   {
     "id": "chapitre_4",
     "numero": 4,
-    "titre": "",
+    "titre": "La sédition",
     "responsable": "Jonathan",
     "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "contenu": {
-      "sprite": "assets/images/chaperon-marche.webp",
-      "images": ["Dans la forêt"],
-      "alt": ""
-    }
+    "medias": [
+      {
+        "type": "image",
+        "src": "assets/images/scene_02/Fond.webp",
+        "alt": "Fond de la scène 4"
+      },
+      {
+        "type": "scroll_animation",
+        "dossier": "assets/images/scene_04/x/",
+        "prefixe": "frame_",
+        "suffixe": "_delay-0.07s",
+        "extension": ".webp",
+        "nombre_images": 46,
+        "alt": "Animation de la guitare"
+      }
+    ]
   },
-
   {
     "id": "chapitre_5",
     "numero": 5,
@@ -95,21 +113,27 @@
       }
     ]
   },
-
   {
     "id": "chapitre_6",
     "numero": 6,
-    "titre": "Dans la forêt",
+    "titre": "Voilà mon histoire",
     "responsable": "Jonathan",
     "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "contenu": {
-      "sprite": "assets/images/chaperon-marche.webp",
-      "images": [
-        "assets/images/chaperon-marche_1.webp",
-        "assets/images/chaperon-marche_2.webp",
-        "assets/images/chaperon-marche_3.webp"
-      ],
-      "alt": ""
-    }
+    "medias": [
+      {
+        "type": "image",
+        "src": "assets/images/scene_02/Fond.webp",
+        "alt": "Fond de la scène 4"
+      },
+      {
+        "type": "scroll_animation",
+        "dossier": "assets/images/scene_04/x/",
+        "prefixe": "frame_",
+        "suffixe": "_delay-0.07s",
+        "extension": ".webp",
+        "nombre_images": 46,
+        "alt": "Animation de la guitare"
+      }
+    ]
   }
 ]
