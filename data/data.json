@@ -21,7 +21,7 @@
     "numero": 1,
     "titre": "Laisse-moi te raconter une histoire",
     "responsable": "Xavier",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "texte": ["..."],
     "medias": [
       {
         "type": "image",
@@ -44,23 +44,27 @@
     "numero": 2,
     "titre": "Le band",
     "responsable": "Jonathan",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "medias": [
-      {
-        "type": "image",
-        "src": "assets/images/scene_02/x",
-        "alt": "Fond de la scène 2"
-      },
-      {
-        "type": "scroll_animation",
-        "dossier": "assets/images/scene_01/x/",
-        "prefixe": "frame_",
-        "suffixe": "_delay-0.07s",
-        "extension": ".webp",
-        "nombre_images": 46,
-        "alt": "Animation de la guitare"
-      }
-    ]
+    "texte": ["..."],
+    "contenu": {
+      "plans": [
+        {
+          "id": "...",
+          "texte": "Un éclair déchire le ciel.",
+          "media": {
+            "src": "assets/images/scene_02/Fond.webp",
+            "alt": "Un éclair zèbre le ciel"
+          }
+        },
+        {
+          "id": "...",
+          "texte": "...",
+          "media": {
+            "src": "assets/images/scene_02/Fond.webp",
+            "alt": "Un bateau secoué par les vagues"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "chapitre_3",
@@ -76,28 +80,32 @@
       }
     ]
   },
-  {
+   {
     "id": "chapitre_4",
-    "numero": 4,
+    "numero": 2,
     "titre": "La sédition",
     "responsable": "Jonathan",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "medias": [
-      {
-        "type": "image",
-        "src": "assets/images/scene_02/Fond.webp",
-        "alt": "Fond de la scène 4"
-      },
-      {
-        "type": "scroll_animation",
-        "dossier": "assets/images/scene_04/x/",
-        "prefixe": "frame_",
-        "suffixe": "_delay-0.07s",
-        "extension": ".webp",
-        "nombre_images": 46,
-        "alt": "Animation de la guitare"
-      }
-    ]
+    "texte": ["..."],
+    "contenu": {
+      "plans": [
+        {
+          "id": "...",
+          "texte": "Un éclair déchire le ciel.",
+          "media": {
+            "src": "assets/images/scene_04/Fond.webp",
+            "alt": "Un éclair zèbre le ciel"
+          }
+        },
+        {
+          "id": "...",
+          "texte": "...",
+          "media": {
+            "src": "assets/images/scene_04/Fond.webp",
+            "alt": "Un bateau secoué par les vagues"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "chapitre_5",
@@ -113,27 +121,31 @@
       }
     ]
   },
-  {
+    {
     "id": "chapitre_6",
-    "numero": 6,
+    "numero": 2,
     "titre": "Voilà mon histoire",
     "responsable": "Jonathan",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
-    "medias": [
-      {
-        "type": "image",
-        "src": "assets/images/scene_02/Fond.webp",
-        "alt": "Fond de la scène 4"
-      },
-      {
-        "type": "scroll_animation",
-        "dossier": "assets/images/scene_04/x/",
-        "prefixe": "frame_",
-        "suffixe": "_delay-0.07s",
-        "extension": ".webp",
-        "nombre_images": 46,
-        "alt": "Animation de la guitare"
-      }
-    ]
+    "texte": ["..."],
+    "contenu": {
+      "plans": [
+        {
+          "id": "...",
+          "texte": "Un éclair déchire le ciel.",
+          "media": {
+            "src": "assets/images/scene_06/Fond.webp",
+            "alt": "Un éclair zèbre le ciel"
+          }
+        },
+        {
+          "id": "...",
+          "texte": "...",
+          "media": {
+            "src": "assets/images/scene_06/Fond.webp",
+            "alt": "Un bateau secoué par les vagues"
+          }
+        }
+      ]
+    }
   }
 ]
