@@ -38,3 +38,12 @@
   justify-self: end;   /* Collé à droite (ou 'center' / 'start') */
   align-self: end;     /* Collé en bas */
 }
+
+.imageCh0204 {
+  z-index: 4;
+  width: 30%;        /* Sa taille s'adapte en fonction de l'écran (30% de la largeur) */
+  
+  /* Pour le placer proprement sans qu'il sorte de l'écran : */
+  justify-self: start;   /* Collé à gauche (ou 'center' / 'end') */
+  align-self: end;     /* Collé en bas */
+}
