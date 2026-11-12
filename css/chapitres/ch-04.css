@@ -1,0 +1,27 @@
+.imagesCh04 {
+  display: grid;
+  grid-template-areas: "stack";
+  width: 100%;
+  max-width: 100vw; /* Empêche le conteneur de dépasser les limites de l'écran */
+  overflow: hidden;  /* Coupe net tout ce qui oserait dépasser */
+  position: relative;
+}
+
+/* 1. Propriétés communes à toutes les images du chapitre 4 */
+.imagesCh04 img {
+  grid-area: stack;
+  width: 100%;       /* Force l'image à prendre toute la largeur du conteneur */
+  height: auto;      /* Conserve les proportions d'origine de l'image */
+  display: block;
+}
+
+/* 2. Première image (Fond de base) */
+.imageCh0401 {
+  z-index: 1;
+}
+
+/* 3. Deuxième image (Superposée par-dessus qui prend aussi toute la largeur) */
+.imageCh0402 {
+  z-index: 2;
+  /* Si elle fait exactement la même taille que le fond, elle viendra se superposer pile au bon endroit */
+}
