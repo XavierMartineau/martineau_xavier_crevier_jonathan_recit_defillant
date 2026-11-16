@@ -7,15 +7,196 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <main id="recit"></main>
+    <main id="recit">
+      <!-- CHAPITRE 0 (Xavier) : Introduction + Séquence WebP sur canvas -->
+      <section class="Cha00" id="Chap00">
+        <div class="imagesCh00">
+          <div class="contentCh00">
+            <h1 class="Title00">Prologue : L'Éveil</h1>
+            <p>
+              Tout commence dans le silence d'une nuit sans lune. Avant même que
+              les premiers signaux ne traversent l'horizon, un monde oublié
+              attendait qu'on lui redonne vie. Faites défiler pour entrer dans
+              le récit.
+            </p>
+          </div>
+          <canvas id="sequence-canvas" class="imageCh0001 layer-bg"></canvas>
+          <img
+            class="imageCh0002 layer-mid"
+            src="assets/images/scene_00/Background_02.png"
+            alt="Plan intermédiaire du prologue"
+          />
+          <img
+            class="imageCh0003 layer-fg"
+            src="assets/images/images_communes/Personnage_01.png"
+            alt="Personnage principal au premier plan"
+          />
+        </div>
+      </section>
 
-    <!-- lien cdn pour gsap -->
+      <!-- CHAPITRE 1 (Xavier) : Séquence d'images johny-silver glass sur canvas -->
+      <section class="Cha01" id="Chap01">
+        <div class="imagesCh01">
+          <div class="contentCh01">
+            <h2 class="Title01">Chapitre 1 : Le Départ</h2>
+            <p>
+              Les premiers pas hors de la zone connue sont toujours les plus
+              incertains. À mesure que le paysage se transforme autour de lui,
+              notre protagoniste découvre que chaque trace laissée dans la
+              poussière raconte une histoire plus ancienne qu'il ne l'imaginait.
+            </p>
+          </div>
+          <img
+            class="imageCh0101"
+            src="assets/images/scene_01/Background_03.png"
+            alt="Paysage du chapitre 1"
+          />
+          <canvas id="canvas-johnny" class="imageCh0102"></canvas>
+        </div>
+      </section>
+
+      <!-- CHAPITRE 2 (Jonathan) -->
+      <section class="Cha02" id="Chap02">
+        <div class="imagesCh02">
+          <div class="contentCh02">
+            <h2 class="Title02">Chapitre 2</h2>
+            <p>Votre texte...</p>
+          </div>
+          <img
+            class="imageCh0201"
+            src="assets/images/scene_02/Background_06.png"
+            alt="Image 1 du chapitre 2"
+          />
+          <img
+            class="imageCh0202"
+            src="assets/images/scene_02/Background_07.png"
+            alt="Image 2 du chapitre 2"
+          />
+          <img
+            class="imageCh0203"
+            src="assets/images/images_communes/Personnage_01.png"
+            alt="Image 3 du chapitre 2"
+          />
+          <img
+            class="imageCh0204"
+            src="assets/images/images_communes/Personnage_06.png"
+            alt="Image 4 du chapitre 2"
+          />
+        </div>
+      </section>
+
+      <!-- CHAPITRE 3 (Xavier) -->
+      <section class="Cha03" id="Chap03">
+        <div class="imagesCh03">
+          <div class="contentCh03">
+            <h2 class="Title03">Chapitre 3 : La Traversée</h2>
+            <p>
+              À mi-chemin, les repères habituels disparaissent. Les ombres
+              s'allongent et l'atmosphère devient plus dense. Il faut désormais
+              observer chaque détail de l'environnement pour comprendre comment
+              franchir l'obstacle qui se dresse devant eux.
+            </p>
+          </div>
+          <img
+            class="imageCh0301"
+            src="assets/images/scene_03/Background_05.png"
+            alt="Décor du chapitre 3"
+          />
+          <img
+            class="imageCh0302"
+            src="assets/images/images_communes/Personnage_06.png"
+            alt="Allié du chapitre 3"
+          />
+        </div>
+      </section>
+
+      <!-- CHAPITRE 4 (Jonathan) -->
+      <section class="Cha04" id="Chap04">
+        <div class="imagesCh04">
+          <div class="contentCh04">
+            <h2 class="Title04">Chapitre 4</h2>
+            <p>Votre texte de description du chapitre 4...</p>
+          </div>
+          <img
+            class="imageCh0401"
+            src="assets/images/scene_04/Background_01.png"
+            alt="Image 1 du chapitre 4"
+          />
+          <img
+            class="imageCh0402"
+            src="assets/images/scene_04/Background_02.png"
+            alt="Image 2 du chapitre 4"
+          />
+        </div>
+      </section>
+
+      <!-- CHAPITRE 5 (Xavier) -->
+      <section class="Cha05" id="Chap05">
+        <div class="imagesCh05">
+          <div class="contentCh05">
+            <h2 class="Title05">Chapitre 5 : Le Point de Bascule</h2>
+            <p>
+              Tous les éléments recueillis depuis le début du voyage prennent
+              enfin leur sens. Face à l'immensité du lieu, une décision s'impose
+              : reculer vers la sécurité ou affronter ce qui se cache derrière
+              la dernière porte.
+            </p>
+          </div>
+
+          <!-- Arrière-plan de base -->
+          <img
+            class="imageCh0501"
+            src="assets/images/scene_05/Background_08.png"
+            alt="Arrière-plan du chapitre 5"
+          />
+
+          <!-- Remplacement ou ajout de l'élément visuel principal (ton objet/arme) -->
+          <img
+            class="imageCh0502"
+            src="assets/images/scene_05/item_02.jpg"
+            alt="Malorian Arms 3516"
+          />
+
+          <!-- Conteneur des bulles d'images interactives -->
+          <div class="bubble-container">
+            <div class="image-bubble" style="--delay: 0.2s">
+              <img src="assets/images/scene_05/item_02.jpg" alt="Détail 1" />
+            </div>
+            <!-- Tu pourras rajouter d'autres bulles ici si tu veux -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPITRE 6 (Jonathan) -->
+      <section class="Cha06" id="Chap06">
+        <div class="imagesCh06">
+          <div class="contentCh06">
+            <h2 class="Title06">Chapitre 6</h2>
+            <p>Votre texte de description du chapitre 6...</p>
+          </div>
+          <img
+            class="imageCh0601"
+            src="assets/images/scene_06/Background_04.png"
+            alt="Image 1 du chapitre 6"
+          />
+          <img
+            class="imageCh0603"
+            src="assets/images/images_communes/Personnage_01.png"
+            alt="Personnage du chapitre 6"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 
-    <!-- type="module" : main.js peut importer les fichiers des chapitres -->
+    <!-- Script principal -->
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
+<<<<<<< Updated upstream
 
 <main>
   <section class="Cha01" id="Chap01">
@@ -112,3 +293,5 @@
     </div>
   </section>
 </main>
+=======
+>>>>>>> Stashed changes

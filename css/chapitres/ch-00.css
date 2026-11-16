@@ -1,0 +1,120 @@
+.Cha00 {
+  background-color: #07080c;
+}
+
+.imagesCh00 {
+  justify-content: center;
+}
+
+.contentCh00 {
+  text-align: center;
+  border-left: none;
+  border-bottom: 3px solid #fcee09;
+  border-radius: 12px;
+}
+
+/* Ordre et animation des calques (inclut le canvas vidéo du menu) */
+.imageCh0001,
+#sequence-canvas {
+  z-index: 1;
+  animation: parallaxe-fond-ch00 linear both;
+  animation-timeline: view();
+  animation-range: cover 0% cover 100%;
+}
+
+.imageCh0002 {
+  z-index: 2;
+  animation: parallaxe-milieu-ch00 linear both;
+  animation-timeline: view();
+  animation-range: cover 0% cover 100%;
+}
+
+.imageCh0003 {
+  z-index: 3;
+  width: auto !important;
+  height: 78vh !important;
+  inset: auto auto 0 50% !important;
+  object-fit: contain !important;
+  animation: parallaxe-perso-ch00 linear both;
+  animation-timeline: view();
+  animation-range: cover 0% cover 100%;
+}
+
+@keyframes parallaxe-fond-ch00 {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.12) translateY(40px);
+  }
+}
+
+@keyframes parallaxe-milieu-ch00 {
+  from {
+    transform: translateY(20px);
+  }
+  to {
+    transform: translateY(-45px);
+  }
+}
+
+@keyframes parallaxe-perso-ch00 {
+  from {
+    transform: translateX(-50%) translateY(30px) scale(0.96);
+  }
+  to {
+    transform: translateX(-50%) translateY(-60px) scale(1.04);
+  }
+}
+/* =================================================================
+   ANIMATION D'APPARITION AU DÉFILEMENT (Chapitre 00)
+   ================================================================ */
+.Cha00 [class*="contentCh"],
+.Cha00 img,
+.Cha00 canvas,
+.Cha00 .image-bubble {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: revealOnScroll linear forwards;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+.Cha00 h1,
+.Cha00 h2 {
+  opacity: 0;
+  animation: titleReveal linear forwards;
+  animation-timeline: view();
+  animation-range: entry 15% cover 35%;
+}
+
+@supports not (animation-timeline: view()) {
+  .Cha00 [class*="contentCh"],
+  .Cha00 img,
+  .Cha00 canvas {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealOnScroll {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
