@@ -1,0 +1,101 @@
+[33m3eb41fc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mxav[m[33m, [m[1;31morigin/xav[m[33m)[m HEAD@{0}: commit: refactor: nettoyage des doublons CSS et standardisation des imports de ch-00 à ch-06
+[33m3da68be[m HEAD@{1}: checkout: moving from xav to xav
+[33m3da68be[m HEAD@{2}: branch: Reset to HEAD
+[33m3da68be[m HEAD@{3}: checkout: moving from main to xav
+[33m0c91e64[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{4}: reset: moving to HEAD~1
+[33m4acafe5[m HEAD@{5}: checkout: moving from main to main
+[33m4acafe5[m HEAD@{6}: commit (merge): feat: ajout des animations GSAP et structuration des chapitres du récit
+[33m0c91e64[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{7}: checkout: moving from xav to main
+[33m3da68be[m HEAD@{8}: commit: Mise en place des animations et structuration finale du récit
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{9}: reset: moving to HEAD
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{10}: checkout: moving from main to xav
+[33m0c91e64[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{11}: reset: moving to HEAD
+[33m0c91e64[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{12}: pull --tags origin main: Fast-forward
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{13}: reset: moving to jo
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{14}: checkout: moving from xav to main
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{15}: reset: moving to main
+[33mbbddd73[m HEAD@{16}: checkout: moving from jo to xav
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{17}: reset: moving to main
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{18}: checkout: moving from main to jo
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{19}: checkout: moving from xav to main
+[33mbbddd73[m HEAD@{20}: checkout: moving from xav to xav
+[33mbbddd73[m HEAD@{21}: checkout: moving from jo to xav
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{22}: checkout: moving from jo to jo
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{23}: reset: moving to HEAD
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{24}: reset: moving to HEAD
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{25}: checkout: moving from xav to jo
+[33mbbddd73[m HEAD@{26}: commit: Ajout du data/data.json avec le nouveau texte pour la partie 0, xavier
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{27}: checkout: moving from main to xav
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{28}: checkout: moving from xav to main
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{29}: rebase (finish): returning to refs/heads/xav
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{30}: rebase (start): checkout main
+[33mb9793ba[m HEAD@{31}: checkout: moving from jo to xav
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{32}: rebase (finish): returning to refs/heads/jo
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{33}: rebase (start): checkout main
+[33mb9793ba[m HEAD@{34}: checkout: moving from main to jo
+[33m2c09f4c[m[33m ([m[1;31morigin/jo[m[33m, [m[1;32mjo[m[33m)[m HEAD@{35}: pull --tags origin main: Fast-forward
+[33m1c8ae7c[m HEAD@{36}: commit: Ajout des media commun dans le dossier des images communes
+[33mb9793ba[m HEAD@{37}: checkout: moving from jo to main
+[33mb9793ba[m HEAD@{38}: reset: moving to main
+[33mb9793ba[m HEAD@{39}: checkout: moving from jo to jo
+[33mb9793ba[m HEAD@{40}: checkout: moving from xav to jo
+[33mb9793ba[m HEAD@{41}: reset: moving to main
+[33mb1cea2c[m HEAD@{42}: checkout: moving from main to xav
+[33mb9793ba[m HEAD@{43}: reset: moving to origin/main
+[33mb9793ba[m HEAD@{44}: checkout: moving from xav to main
+[33mb1cea2c[m HEAD@{45}: checkout: moving from main to xav
+[33mb9793ba[m HEAD@{46}: checkout: moving from xav to main
+[33mb1cea2c[m HEAD@{47}: checkout: moving from main to xav
+[33mb9793ba[m HEAD@{48}: pull --tags origin main: Fast-forward
+[33mb1cea2c[m HEAD@{49}: pull --tags origin xav: Fast-forward
+[33mfcb96e0[m HEAD@{50}: checkout: moving from xav to main
+[33mb1cea2c[m HEAD@{51}: commit: Correction data.json
+[33m91450e6[m HEAD@{52}: checkout: moving from main to xav
+[33mfcb96e0[m HEAD@{53}: checkout: moving from xav to main
+[33m91450e6[m HEAD@{54}: commit: Ajout data.json de xavier
+[33mac5ff0d[m HEAD@{55}: commit: Ajout chapitre 0 xav data.json
+[33mfcb96e0[m HEAD@{56}: checkout: moving from main to xav
+[33mfcb96e0[m HEAD@{57}: commit: Correction et ajout nouveau truc dans le data,json
+[33m832a434[m HEAD@{58}: pull --tags origin main: Merge made by the 'ort' strategy.
+[33meae0f81[m HEAD@{59}: commit: Storyboard ajout
+[33m5f27c8f[m HEAD@{60}: checkout: moving from jonathan to main
+[33m5f27c8f[m HEAD@{61}: checkout: moving from main to jonathan
+[33m5f27c8f[m HEAD@{62}: checkout: moving from jonathan to main
+[33m5f27c8f[m HEAD@{63}: merge xavier: Fast-forward
+[33m3730c87[m HEAD@{64}: checkout: moving from main to jonathan
+[33m5f27c8f[m HEAD@{65}: checkout: moving from main to main
+[33m5f27c8f[m HEAD@{66}: merge xavier: Fast-forward
+[33m3730c87[m HEAD@{67}: checkout: moving from xavier to main
+[33m5f27c8f[m HEAD@{68}: checkout: moving from xavier to xavier
+[33m5f27c8f[m HEAD@{69}: checkout: moving from xavier to xavier
+[33m5f27c8f[m HEAD@{70}: checkout: moving from main to xavier
+[33m3730c87[m HEAD@{71}: checkout: moving from xavier to main
+[33m5f27c8f[m HEAD@{72}: checkout: moving from jonathan to xavier
+[33m3730c87[m HEAD@{73}: checkout: moving from xavier to jonathan
+[33m5f27c8f[m HEAD@{74}: checkout: moving from jonathan to xavier
+[33m3730c87[m HEAD@{75}: checkout: moving from xavier to jonathan
+[33m5f27c8f[m HEAD@{76}: commit: Ajout nouveau .css et des .js
+[33m3730c87[m HEAD@{77}: pull origin main: Fast-forward
+[33mf60f602[m HEAD@{78}: checkout: moving from jonathan to xavier
+[33m3730c87[m HEAD@{79}: pull origin main: Fast-forward
+[33mf60f602[m HEAD@{80}: checkout: moving from main to jonathan
+[33m3730c87[m HEAD@{81}: commit: Ajout des nouveau .JS et du dossier de chapitre 00
+[33mf60f602[m HEAD@{82}: checkout: moving from xavier to main
+[33mf60f602[m HEAD@{83}: pull origin main: Fast-forward
+[33m9f0825a[m HEAD@{84}: checkout: moving from jonathan to xavier
+[33mf60f602[m HEAD@{85}: pull origin main: Fast-forward
+[33m9f0825a[m HEAD@{86}: checkout: moving from main to jonathan
+[33mf60f602[m HEAD@{87}: commit: Amelioration du README.md
+[33m3c08eca[m HEAD@{88}: commit: Ajout dun meilleur markdown documentations/CAHIER-DES-CHARGES.md et documentations/journal.md
+[33mbc4d53f[m HEAD@{89}: commit: Correciton du README.md pour etre en ordre de chapitre
+[33m5ed40ea[m HEAD@{90}: commit: Ajout du README.md Corriger
+[33m40bc4e3[m HEAD@{91}: commit: Supression du README.md
+[33ma2c2695[m HEAD@{92}: commit: Ajout de ALT credit dans README.md
+[33m716789c[m HEAD@{93}: commit: Ameliore du README.MD
+[33m9f0825a[m HEAD@{94}: commit: Ajout nouveau fond guitar + update du read me et tour arasaka
+[33mcb458b4[m HEAD@{95}: commit: Ajout du credit media dans README.md et renommage
+[33m2568647[m HEAD@{96}: commit: Supression images inutlies
+[33mab67cf5[m HEAD@{97}: commit: Ajout nouveau media decouper
+[33m0d25fe3[m HEAD@{98}: commit: Ajout de nouvelles images pour la scene 2 de johny avec la guitare
+[33m3fc8ec1[m HEAD@{99}: commit: Ajout images intro acceuil + video
+[33m08fdd4a[m HEAD@{100}: pull --tag
