@@ -1,0 +1,89 @@
+/* =================================================================
+   CHAPITRE 3 : Styles spécifiques
+   ================================================================ */
+
+/* Conteneur principal du chapitre 3 */
+#chapitre-03 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0b0b0f;
+  padding: 4rem 2rem;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Bordure latérale distinctive (style cyan pour Alt) */
+#chapitre-03::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+/* Mise en page verticale des éléments et images de la scène 03 */
+#chapitre-03 .conteneur-scene-03 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Style des médias / images du chapitre */
+#chapitre-03 .scene-media {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform 0.3s ease;
+}
+
+/* Animation de balancement horizontal au défilement (Scroll-driven animation) */
+@keyframes balancement-horizontal {
+  0% {
+    transform: translateX(-30px);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+  100% {
+    transform: translateX(-30px);
+  }
+}
+
+#chapitre-03 .element-anime {
+  animation: balancement-horizontal linear;
+  animation-timeline: view();
+}
+
+/* Styles textuels narratifs du chapitre 3 */
+#chapitre-03 .contenu-texte {
+  text-align: left;
+  width: 100%;
+  color: #ffffff;
+}
+
+#chapitre-03 h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #00f0ff;
+  margin-bottom: 1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+#chapitre-03 p {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #d1d5db;
+  max-width: 700px;
+}
