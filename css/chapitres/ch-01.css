@@ -1,67 +1,200 @@
-/* =================================================================im
-   CHAPITRE 1 : Styles spécifiques
-   ================================================================ */
-
-/* Conteneur principal de la section / du chapitre 1 */
-#chapitre-01 {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #0b0b0f;
+/* Chapitre 1 : les images de Johnny apparaissent une à une au scroll,
+   puis zoom dans ses lunettes pour passer au chapitre 2.
+   Le chapitre 0 occupe 100vh ; la scène collée du chapitre 1 est active
+   entre 100vh et 700vh de défilement. */
+section.Cha01 {
+  display: block;
+  height: 700vh;
+  overflow: clip;
+  background: #080b12;
 }
 
-/* Décor de fond avec effet de zoom au défilement */
-#chapitre-01 .fond-chapitre-01 {
-  position: absolute;
+div.imagesCh01 {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("../../assets/images/chapitre01/fond-ch01.jpg"); /* Ajuste selon ton chemin d'assets */
-  background-size: cover;
-  background-position: center;
-  transform: scale(1);
-  will-change: transform;
+  height: 100vh;
+  padding: 0;
+  isolation: isolate;
+}
+
+.imageCh0101 {
   z-index: 1;
 }
 
-/* Calque interactif / Séquence spécifique (ex: effet visuel type mix-blend-mode) */
-#chapitre-01 .sequence-calque {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: screen;
-  pointer-events: none;
+.imageCh0102 {
   z-index: 2;
+  background: url("../../assets/images/scene_01/johny-silver%20glass/frame_00_delay-0.07s.png")
+    49.5% 50% / contain no-repeat;
+  transform-origin: 49.5% 36.5%;
 }
 
-/* Mise en page des éléments textuels et narratifs du chapitre 1 */
-#chapitre-01 .contenu-texte {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  height: 100%;
-  padding: 0 10%;
-  color: #ffffff;
+/* Fondu au noir à la fin du zoom */
+.imagesCh01::after {
+  position: absolute;
+  z-index: 20;
+  background: #080b12;
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
-#chapitre-01 h2 {
-  font-size: 3rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+div.contentCh01 {
+  position: absolute;
+  z-index: 10;
+  inset: auto auto 10% 8%;
+  max-width: 520px;
+  border-color: #00e5ff;
+  opacity: 0;
+  animation: none;
 }
 
-#chapitre-01 p {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  max-width: 600px;
-  color: #d1d5db;
+.Cha01 .Title01 {
+  color: #00e5ff;
+}
+
+@supports (animation-timeline: view()) {
+  .Cha01 .imageCh0102 {
+    animation-name: johnny-frames, zoom-lunettes;
+    animation-duration: 1s, 1s;
+    animation-timing-function: linear, ease-in;
+    animation-fill-mode: both, both;
+    animation-timeline: scroll(root block), scroll(root block);
+    animation-range:
+      100vh 500vh,
+      520vh 690vh;
+  }
+
+  .Cha01 .imagesCh01::after {
+    animation: fondu-noir 1s linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 650vh 700vh;
+  }
+
+  .Cha01 .contentCh01 {
+    animation: texte-johnny 1s linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  .Cha01 .texte-a {
+    animation-range: 100vh 270vh;
+  }
+
+  .Cha01 .texte-b {
+    animation-range: 290vh 400vh;
+  }
+
+  .Cha01 .texte-c {
+    animation-range: 420vh 520vh;
+  }
+
+  @keyframes texte-johnny {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    20%,
+    80% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+
+  @keyframes zoom-lunettes {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(16);
+    }
+  }
+
+  @keyframes fondu-noir {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Sans animations au scroll : textes empilés, dernière pose visible */
+@supports not (animation-timeline: view()) {
+  section.Cha01 {
+    height: auto;
+  }
+
+  div.imagesCh01 {
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  div.contentCh01 {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.Cha01 {
+    height: auto;
+  }
+
+  .Cha01 .imageCh0102,
+  .Cha01 .contentCh01,
+  .Cha01 .imagesCh01::after {
+    animation: none;
+  }
+
+  div.imagesCh01 {
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  div.contentCh01 {
+    position: relative;
+    inset: auto;
+    opacity: 1;
+  }
+}
+
+@keyframes johnny-frames {
+  0% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_00_delay-0.07s.png"); }
+  3.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_01_delay-0.07s.png"); }
+  6.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_02_delay-0.07s.png"); }
+  10% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_03_delay-0.07s.png"); }
+  13.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_04_delay-0.07s.png"); }
+  16.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_05_delay-0.07s.png"); }
+  20% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_06_delay-0.07s.png"); }
+  23.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_07_delay-0.07s.png"); }
+  26.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_08_delay-0.07s.png"); }
+  30% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_09_delay-0.07s.png"); }
+  33.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_10_delay-0.07s.png"); }
+  36.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_11_delay-0.07s.png"); }
+  40% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_12_delay-0.07s.png"); }
+  43.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_13_delay-0.07s.png"); }
+  46.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_14_delay-0.07s.png"); }
+  50% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_15_delay-0.07s.png"); }
+  53.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_16_delay-0.07s.png"); }
+  56.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_17_delay-0.07s.png"); }
+  60% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_18_delay-0.07s.png"); }
+  63.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_19_delay-0.07s.png"); }
+  66.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_20_delay-0.07s.png"); }
+  70% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_21_delay-0.07s.png"); }
+  73.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_22_delay-0.07s.png"); }
+  76.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_23_delay-0.07s.png"); }
+  80% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_24_delay-0.07s.png"); }
+  83.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_25_delay-0.07s.png"); }
+  86.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_26_delay-0.07s.png"); }
+  90% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_27_delay-0.07s.png"); }
+  93.333% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_28_delay-0.07s.png"); }
+  96.667% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_29_delay-0.07s.png"); }
+  100% { background-image: url("../../assets/images/scene_01/johny-silver%20glass/frame_30_delay-0.07s.png"); }
 }

@@ -23,3 +23,5 @@
 | Night City                       |    6     | [Reddit](https://www.reddit.com/media?url=https%3A%2F%2Fcf.preview.redd.it%2Fif-you-had-the-chance-to-go-live-in-night-city-for-the-rest-v0-7sqqyopqs4271.jpg%3Fwidth%3D1200%26format%3Dpjpg%26auto%3Dwebp%26s%3D8c7ec78a0f5d1fc66e3097c2d7545ffb18d7bdbf) | CD Projekt Red             | Usage équitable / Droits réservés |
 
 | Porsche 911 Turbo | 6 | [Fandom](https://static.wikia.nocookie.net/cyberpunk/images/4/48/Porsche_911_Turbo_%28930%29_Database_CP2077.png/revision/latest?cb=20210222110630) | CD Projekt Red / Porsche | CC-BY-SA (Wiki Fandom) |
+| This was the last time Rogue saw Johnny alive | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/1st53k7/this_was_the_last_time_rogue_saw_johnny_alive/) | CD Projekt Red | Usage équitable / Droits réservés |
+| Théorie sur la scène de Johnny | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/y41r06/i_have_a_theory_that_in_this_scene_johnny_was/#lightbox) | CD Projekt Red | Usage équitable / Droits réservés |

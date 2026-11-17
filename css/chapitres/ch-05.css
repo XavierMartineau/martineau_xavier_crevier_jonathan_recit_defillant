@@ -1,92 +1,253 @@
-/* =================================================================
-   CHAPITRE 5 : Styles spécifiques
-   ================================================================ */
-
-/* Conteneur principal du chapitre 5 */
-#chapitre-05 {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  background-color: #0b0b0f;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 6rem 2rem;
-  box-sizing: border-box;
+/* Chapitre 5 : scène fixée de 1000vh. Le chapitre commence à 1600vh de
+   défilement (0 : 100, 1 : 700, 2 : 100, 3 : 600, 4 : 100), donc la scène
+   est active de 1600vh à 2500vh. Quatre cycles de 225vh : le pistolet tourne,
+   on zoome dans une scène, un texte apparaît, puis on revient au pistolet. */
+section.Cha05 {
+  display: block;
+  height: 1000vh;
+  overflow: clip;
+  background: #10080b;
 }
 
-/* Arrière-plan du chapitre avec effet dynamique */
-#chapitre-05 .fond-chapitre-05 {
-  position: absolute;
+div.imagesCh05 {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("../../assets/images/chapitre05/fond-ch05.jpg"); /* Ajuste selon ton chemin d'assets */
-  background-size: cover;
-  background-position: center;
-  z-index: 1;
-  will-change: transform;
-}
-
-/* Calque d'ambiance / superposition graphique */
-#chapitre-05 .calque-ambiance {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(11, 11, 15, 0.85) 0%,
-    rgba(11, 11, 15, 0.4) 100%
+  height: 100vh;
+  padding: 0;
+  isolation: isolate;
+  perspective: 1200px;
+  background: radial-gradient(
+    ellipse at center,
+    #3a0c18 0%,
+    #10080b 70%
   );
+}
+
+.imageCh0501,
+.imageCh0502,
+.imageCh0503,
+.imageCh0504 {
   z-index: 2;
+  opacity: 0;
+  background: #10080b;
+}
+
+.imageCh0503,
+.imageCh0504 {
+  object-fit: contain !important;
+}
+
+.imageCh0505 {
+  z-index: 3;
+  width: min(62vw, 900px) !important;
+  height: auto !important;
+  inset: 0 !important;
+  margin: auto;
+  object-fit: contain !important;
+  transform-style: preserve-3d;
+}
+
+.imagesCh05::after {
+  position: absolute;
+  z-index: 4;
+  background: linear-gradient(0deg, rgba(10, 4, 8, 0.85), transparent 45%);
+  content: "";
+  inset: 0;
   pointer-events: none;
 }
 
-/* Contenu textuel et narratif */
-#chapitre-05 .contenu-texte {
-  position: relative;
-  z-index: 3;
-  max-width: 800px;
-  width: 100%;
-  text-align: left;
-  color: #ffffff;
+div.contentCh05 {
+  position: absolute;
+  z-index: 10;
+  inset: auto auto 8% 50%;
+  width: min(86vw, 640px);
+  margin-left: calc(min(86vw, 640px) / -2);
+  text-align: center;
+  border-left: none;
+  border-bottom: 3px solid #ff3158;
+  border-radius: 12px;
+  opacity: 0;
+  animation: none;
 }
 
-#chapitre-05 h2 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #ff0055; /* Accentuation visuelle spécifique au chapitre 5 */
-  margin-bottom: 1.5rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+.Cha05 .Title05 {
+  color: #ff5272;
 }
 
-#chapitre-05 p {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: #d1d5db;
-  margin-bottom: 1.5rem;
-}
-
-/* Animation de tension / apparition fluide au défilement (Scroll-driven animation) */
-@keyframes apparition-tension {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.98);
+@supports (animation-timeline: view()) {
+  .Cha05 .imagesCh05 > img,
+  .Cha05 .contentCh05 {
+    animation-timeline: scroll(root block);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-duration: 1s;
   }
-  100% {
+
+  .Cha05 .imageCh0505 {
+    animation-name: pistolet-cycles;
+    animation-range: 1600vh 2500vh;
+  }
+
+  .Cha05 .imageCh0501,
+  .Cha05 .imageCh0502,
+  .Cha05 .imageCh0503,
+  .Cha05 .imageCh0504 {
+    animation-name: zoom-scene;
+  }
+
+  .Cha05 .imageCh0501 {
+    animation-range: 1660vh 1825vh;
+  }
+
+  .Cha05 .imageCh0502 {
+    animation-range: 1885vh 2050vh;
+  }
+
+  .Cha05 .imageCh0503 {
+    animation-range: 2110vh 2275vh;
+  }
+
+  .Cha05 .imageCh0504 {
+    animation-range: 2335vh 2500vh;
+  }
+
+  .Cha05 .contentCh05 {
+    animation-name: texte-guerre;
+  }
+
+  .Cha05 .texte-a {
+    animation-range: 1695vh 1815vh;
+  }
+
+  .Cha05 .texte-b {
+    animation-range: 1920vh 2040vh;
+  }
+
+  .Cha05 .texte-c {
+    animation-range: 2145vh 2265vh;
+  }
+
+  .Cha05 .texte-d {
+    animation-range: 2370vh 2490vh;
+  }
+
+  @keyframes zoom-scene {
+    0% {
+      opacity: 0;
+      transform: scale(2.8);
+    }
+    25%,
+    80% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes texte-guerre {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    20%,
+    80% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+  }
+
+  @keyframes pistolet-cycles {
+    0% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
+    4% { opacity: 1; transform: translateX(-20vw) rotateY(0deg) scale(1); }
+    8% { opacity: 1; transform: translateX(-20vw) rotateY(360deg) scale(1); }
+    11% { opacity: 0; transform: translateX(-20vw) rotateY(360deg) scale(3); }
+    24% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
+    25% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
+    29% { opacity: 1; transform: translateX(20vw) rotateY(180deg) scale(1); }
+    33% { opacity: 1; transform: translateX(20vw) rotateY(540deg) scale(1); }
+    36% { opacity: 0; transform: translateX(20vw) rotateY(540deg) scale(3); }
+    49% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
+    50% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
+    54% { opacity: 1; transform: translateX(-20vw) rotateY(0deg) scale(1); }
+    58% { opacity: 1; transform: translateX(-20vw) rotateY(360deg) scale(1); }
+    61% { opacity: 0; transform: translateX(-20vw) rotateY(360deg) scale(3); }
+    74% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
+    75% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
+    79% { opacity: 1; transform: translateX(20vw) rotateY(180deg) scale(1); }
+    83% { opacity: 1; transform: translateX(20vw) rotateY(540deg) scale(1); }
+    86% { opacity: 0; transform: translateX(20vw) rotateY(540deg) scale(3); }
+    100% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  section.Cha05 {
+    height: auto;
+  }
+
+  div.imagesCh05 {
+    height: auto;
+    padding: 2rem 5%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .Cha05 .imagesCh05 > img {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: 50vh !important;
+    margin: 0;
     opacity: 1;
-    transform: translateY(0) scale(1);
+  }
+
+  div.contentCh05 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: 0;
+    opacity: 1;
   }
 }
 
-#chapitre-05 .element-anime-ch05 {
-  animation: apparition-tension linear;
-  animation-timeline: view();
-  animation-range: entry 10% cover 30%;
+@media (prefers-reduced-motion: reduce) {
+  section.Cha05 {
+    height: auto;
+  }
+
+  .Cha05 .imagesCh05 > img,
+  .Cha05 .contentCh05 {
+    animation: none;
+  }
+
+  div.imagesCh05 {
+    height: auto;
+    padding: 2rem 5%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .Cha05 .imagesCh05 > img {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: 50vh !important;
+    margin: 0;
+    opacity: 1;
+  }
+
+  div.contentCh05 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: 0;
+    opacity: 1;
+  }
 }
