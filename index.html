@@ -8,50 +8,61 @@
   </head>
   <body>
     <main id="recit">
-      <!-- CHAPITRE 0 (Xavier) : Introduction + Séquence WebP sur canvas -->
+      <!-- CHAPITRE 0 (Xavier) : Prologue -->
       <section class="Cha00" id="Chap00">
         <div class="imagesCh00">
+          <canvas
+            id="sequence-canvas"
+            class="imageCh0001 layer-bg"
+            role="img"
+            aria-label="Séquence d'ouverture aux néons de Night City"
+          ></canvas>
           <div class="contentCh00">
-            <h1 class="Title00">Prologue : L'Éveil</h1>
+            <h1 class="Title00">Avant le premier souvenir</h1>
             <p>
-              Tout commence dans le silence d'une nuit sans lune. Avant même que
-              les premiers signaux ne traversent l'horizon, un monde oublié
-              attendait qu'on lui redonne vie. Faites défiler pour entrer dans
-              le récit.
+              Night City s'éveille dans un déluge de néons. Johnny se tient
+              au-dessus de son propre cadavre et s'apprête à raconter une
+              histoire fictive de sa vie. Défile pour l'écouter.
             </p>
           </div>
-          <canvas id="sequence-canvas" class="imageCh0001 layer-bg"></canvas>
-          <img
-            class="imageCh0002 layer-mid"
-            src="assets/images/scene_00/Background_02.png"
-            alt="Plan intermédiaire du prologue"
-          />
-          <img
-            class="imageCh0003 layer-fg"
-            src="assets/images/images_communes/Personnage_01.png"
-            alt="Personnage principal au premier plan"
-          />
         </div>
       </section>
 
-      <!-- CHAPITRE 1 (Xavier) : Séquence d'images johny-silver glass sur canvas -->
+      <!-- CHAPITRE 1 (Xavier) : Le récit commence -->
       <section class="Cha01" id="Chap01">
         <div class="imagesCh01">
-          <div class="contentCh01">
-            <h2 class="Title01">Chapitre 1 : Le Départ</h2>
+          <div class="contentCh01 texte-a">
+            <h2 class="Title01">
+              Chapitre 1 — Laisse-moi te raconter une histoire
+            </h2>
             <p>
-              Les premiers pas hors de la zone connue sont toujours les plus
-              incertains. À mesure que le paysage se transforme autour de lui,
-              notre protagoniste découvre que chaque trace laissée dans la
-              poussière raconte une histoire plus ancienne qu'il ne l'imaginait.
+              Johnny vient d'arriver sur le lieu de sa mort. Il se penche
+              au-dessus de son propre corps et le regarde en silence.
+            </p>
+          </div>
+          <div class="contentCh01 texte-b">
+            <p>
+              Puis il prend la parole. Son récit fictif remonte le fil de sa
+              vie et de ses choix, un souvenir après l'autre.
+            </p>
+          </div>
+          <div class="contentCh01 texte-c">
+            <p>
+              Il relève la tête, remet ses lunettes, et le souvenir s'ouvre
+              devant nous : plonge dans son regard.
             </p>
           </div>
           <img
             class="imageCh0101"
-            src="assets/images/scene_01/Background_03.png"
-            alt="Paysage du chapitre 1"
+            src="assets/images/scene_01/Fond.webp"
+            alt="Pylône électrique sous le ciel nocturne"
           />
-          <canvas id="canvas-johnny" class="imageCh0102"></canvas>
+          <canvas
+            id="canvas-johnny"
+            class="imageCh0102"
+            role="img"
+            aria-label="Johnny Silverhand apparaît dans la séquence"
+          ></canvas>
         </div>
       </section>
 
@@ -88,27 +99,56 @@
       <!-- CHAPITRE 3 (Xavier) -->
       <section class="Cha03" id="Chap03">
         <div class="imagesCh03">
-          <div class="contentCh03">
-            <h2 class="Title03">Chapitre 3 : La Traversée</h2>
-            <p>
-              À mi-chemin, les repères habituels disparaissent. Les ombres
-              s'allongent et l'atmosphère devient plus dense. Il faut désormais
-              observer chaque détail de l'environnement pour comprendre comment
-              franchir l'obstacle qui se dresse devant eux.
-            </p>
-          </div>
           <img
             class="imageCh0301"
-            src="assets/images/scene_03/Background_05.png"
-            alt="Décor du chapitre 3"
+            src="assets/images/scene_03/Afterlife.png"
+            alt="Intérieur sombre du bar Afterlife"
           />
           <img
             class="imageCh0302"
-            src="assets/images/images_communes/Personnage_06.png"
-            alt="Allié du chapitre 3"
+            src="assets/images/scene_03/Background_11.png"
+            alt="Façade illuminée du bar Lizzie's, à Night City"
           />
-        </div>
-      </section>
+          <img
+            class="imageCh0303"
+            src="assets/images/scene_03/Atlentis.png"
+            alt="Comptoir néon du bar The Atlantis"
+          />
+          <img
+            class="imageCh0304"
+            src="assets/images/images_communes/Personnage_01.png"
+            alt="Johnny Silverhand, lunettes teintées, une cigarette à la main"
+          />
+          <img
+            class="imageCh0305"
+            src="assets/images/images_communes/Personnage_06.png"
+            alt="Alt Cunningham, une cigarette à la main"
+          />
+          <img
+            class="imageCh0306"
+            src="assets/images/scene_03/item_01.png"
+            alt="Cocktail servi dans un verre avec un piment"
+          />
+          <div class="contentCh03 texte-a">
+            <h2 class="Title03">Chapitre 3 — Alt</h2>
+            <p>
+              Il y avait cette fille, dans un bar de Night City. Alt. Elle
+              fumait comme si le monde ne pouvait pas la toucher.
+            </p>
+          </div>
+          <div class="contentCh03 texte-b">
+            <p>
+              On a parlé jusqu'à la fermeture, entre les néons et les verres
+              vides. Elle voyait plus loin que n'importe qui dans la salle.
+            </p>
+          </div>
+          <div class="contentCh03 texte-c">
+            <p>
+              Je lui ai offert mon verre préféré. Elle a ri, et j'ai compris
+              que cette rencontre allait tout changer.
+            </p>
+          </div>
+        </div>      </section>
 
       <!-- CHAPITRE 4 (Jonathan) -->
       <section class="Cha04" id="Chap04">
@@ -133,39 +173,57 @@
       <!-- CHAPITRE 5 (Xavier) -->
       <section class="Cha05" id="Chap05">
         <div class="imagesCh05">
-          <div class="contentCh05">
-            <h2 class="Title05">Chapitre 5 : Le Point de Bascule</h2>
-            <p>
-              Tous les éléments recueillis depuis le début du voyage prennent
-              enfin leur sens. Face à l'immensité du lieu, une décision s'impose
-              : reculer vers la sécurité ou affronter ce qui se cache derrière
-              la dernière porte.
-            </p>
-          </div>
-
-          <!-- Arrière-plan de base -->
           <img
             class="imageCh0501"
-            src="assets/images/scene_05/Background_08.png"
-            alt="Arrière-plan du chapitre 5"
+            src="assets/images/scene_05/Background_07.png"
+            alt="Temple de la tour Arasaka aux lanternes rouges"
           />
-
-          <!-- Remplacement ou ajout de l'élément visuel principal (ton objet/arme) -->
           <img
             class="imageCh0502"
-            src="assets/images/scene_05/item_02.jpg"
-            alt="Malorian Arms 3516"
+            src="assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp"
+            alt="Tour Arasaka dominant Night City"
           />
-
-          <!-- Conteneur des bulles d'images interactives -->
-          <div class="bubble-container">
-            <div class="image-bubble" style="--delay: 0.2s">
-              <img src="assets/images/scene_05/item_02.jpg" alt="Détail 1" />
-            </div>
-            <!-- Tu pourras rajouter d'autres bulles ici si tu veux -->
+          <img
+            class="imageCh0503"
+            src="assets/images/scene_05/Personnage_03.png"
+            alt="Saburo Arasaka, dirigeant de la corporation"
+          />
+          <img
+            class="imageCh0504"
+            src="assets/images/images_communes/Personnage_02.png"
+            alt="Adam Smasher, le bras armé de la corporation"
+          />
+          <img
+            class="imageCh0505"
+            src="assets/images/scene_05/item_02.png"
+            alt="Le pistolet Malorian Arms 3516 de Johnny Silverhand"
+          />
+          <div class="contentCh05 texte-a">
+            <h2 class="Title05">Chapitre 5 — La guerre</h2>
+            <p>
+              Le conflit s'intensifie. Les rebelles passent de la
+              contestation à la guerre ouverte contre la corporation.
+            </p>
           </div>
-        </div>
-      </section>
+          <div class="contentCh05 texte-b">
+            <p>
+              La Tour Arasaka devient le symbole du pouvoir qu'ils affrontent.
+              Chaque étage est une ligne de front.
+            </p>
+          </div>
+          <div class="contentCh05 texte-c">
+            <p>
+              Saburo Arasaka tient la ville entre ses mains. Pour le faire
+              tomber, il faut le regarder dans les yeux.
+            </p>
+          </div>
+          <div class="contentCh05 texte-d">
+            <p>
+              Entre lui et nous, Adam Smasher : une machine de guerre qui ne
+              recule devant rien. L'escalade armée est lancée.
+            </p>
+          </div>
+        </div>      </section>
 
       <!-- CHAPITRE 6 (Jonathan) -->
       <section class="Cha06" id="Chap06">
@@ -196,102 +254,3 @@
     <script type="module" src="js/main.js"></script>
   </body>
 </html>
-<<<<<<< Updated upstream
-
-<main>
-  <section class="Cha01" id="Chap01">
-    <h2 class="Title01">Chapitre 1</h2>
-    <p>...</p>
-  </section>
-
-  <section class="Cha02" id="Chap02">
-    <div class="imagesCh02">
-      <!-- Le conteneur du texte et du titre qui passe par-dessus -->
-      <div class="contentCh02">
-        <h2 class="Title02">Chapitre 2</h2>
-        <p>Votre texte...</p>
-      </div>
-
-      <!-- Les images -->
-      <img
-        class="imageCh0201"
-        src="assets/images/scene_02/Background_06.png"
-        alt="Image 1 du chapitre 2"
-      />
-      <img
-        class="imageCh0202"
-        src="assets/images/scene_02/Background_07.png"
-        alt="Image 2 du chapitre 2"
-      />
-      <img
-        class="imageCh0203"
-        src="assets/images/images_communes/Personnage_01.png"
-        alt="Image 3 du chapitre 2"
-      />
-      <img
-        class="imageCh0204"
-        src="assets/images/images_communes/Personnage_06.png"
-        alt="Image 4 du chapitre 2"
-      />
-    </div>
-  </section>
-
-  <section class="Cha03" id="Chap03">
-    <h2 class="Title03">Chapitre 3</h2>
-    <p>...</p>
-  </section>
-
-  <section class="Cha04" id="Chap04">
-    <div class="imagesCh04">
-      <!-- Le conteneur du texte et du titre qui passe par-dessus -->
-      <div class="contentCh04">
-        <h2 class="Title04">Chapitre 4</h2>
-        <p>Votre texte de description du chapitre 4...</p>
-      </div>
-
-      <!-- Les images -->
-      <img
-        class="imageCh0401"
-        src="assets/images/scene_04/Background_01.png"
-        alt="Image 1 du chapitre 4"
-      />
-      <img
-        class="imageCh0402"
-        src="assets/images/scene_04/Background_02.png"
-        alt="Image 2 du chapitre 4"
-      />
-    </div>
-  </section>
-
-  <section class="Cha05" id="Chap05">
-    <h2 class="Title05">Chapitre 5</h2>
-    <p>...</p>
-  </section>
-
-  <section class="Cha06" id="Chap06">
-    <div class="imagesCh06">
-      <!-- Le conteneur du texte et du titre qui passe par-dessus -->
-      <div class="contentCh06">
-        <h2 class="Title06">Chapitre 6</h2>
-        <p>Votre texte de description du chapitre 6...</p>
-      </div>
-
-      <!-- Les images -->
-      <img
-        class="imageCh0601"
-        src="assets/images/scene_06/Background_04.png"
-        alt="Image 1 du chapitre 6"
-      />
-      <!-- Éventuelle deuxième image de fond si tu en as une, sinon tu la mets ici -->
-
-      <!-- Ton personnage positionné à droite (identique au chapitre 2) -->
-      <img
-        class="imageCh0603"
-        src="assets/images/images_communes/Personnage_01.png"
-        alt="Personnage du chapitre 6"
-      />
-    </div>
-  </section>
-</main>
-=======
->>>>>>> Stashed changes

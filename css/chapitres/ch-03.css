@@ -1,89 +1,267 @@
-/* =================================================================
-   CHAPITRE 3 : Styles spécifiques
-   ================================================================ */
-
-/* Conteneur principal du chapitre 3 */
-#chapitre-03 {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  background-color: #0b0b0f;
-  padding: 4rem 2rem;
-  overflow: hidden;
-  box-sizing: border-box;
+/* Chapitre 3 : scène fixée de 600vh. Le chapitre commence à 900vh de défilement
+   (0 : 100vh, 1 : 700vh, 2 : 100vh), donc la scène est active de 900vh à 1400vh. */
+section.Cha03 {
+  display: block;
+  height: 600vh;
+  overflow: clip;
+  background: #071311;
 }
 
-/* Bordure latérale distinctive (style cyan pour Alt) */
-#chapitre-03::before {
-  content: "";
-  position: absolute;
+div.imagesCh03 {
+  position: sticky;
   top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background-color: #00f0ff;
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  height: 100vh;
+  padding: 0;
+  isolation: isolate;
+  perspective: 1100px;
 }
 
-/* Mise en page verticale des éléments et images de la scène 03 */
-#chapitre-03 .conteneur-scene-03 {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-  max-width: 900px;
-  margin: 0 auto;
-  position: relative;
+.imageCh0301 {
+  z-index: 1;
+}
+
+/* Images du bar : révélées de gauche à droite */
+.imageCh0302 {
   z-index: 2;
 }
 
-/* Style des médias / images du chapitre */
-#chapitre-03 .scene-media {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  object-fit: cover;
-  will-change: transform;
-  transition: transform 0.3s ease;
+.imageCh0303 {
+  z-index: 3;
 }
 
-/* Animation de balancement horizontal au défilement (Scroll-driven animation) */
-@keyframes balancement-horizontal {
-  0% {
-    transform: translateX(-30px);
+.imagesCh03::after {
+  position: absolute;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 12, 10, 0.72),
+    rgba(4, 12, 10, 0.1) 60%,
+    rgba(4, 12, 10, 0.35)
+  );
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Johnny à gauche, Alt à droite */
+.imageCh0304 {
+  z-index: 6;
+  width: 24vw !important;
+  height: 82vh !important;
+  inset: auto auto 0 2% !important;
+  object-fit: contain !important;
+  object-position: bottom left;
+}
+
+.imageCh0305 {
+  z-index: 6;
+  width: 28vw !important;
+  height: 86vh !important;
+  inset: auto 2% 0 auto !important;
+  object-fit: contain !important;
+  object-position: bottom right;
+}
+
+.imageCh0306 {
+  z-index: 7;
+  width: clamp(160px, 20vw, 300px) !important;
+  height: auto !important;
+  inset: auto 30% 6% auto !important;
+  object-fit: contain !important;
+}
+
+/* Textes de Johnny, à sa droite */
+div.contentCh03 {
+  position: absolute;
+  z-index: 10;
+  inset: 18% auto auto 27%;
+  width: min(38vw, 520px);
+  border-color: #00f0c8;
+  opacity: 0;
+  animation: none;
+}
+
+.Cha03 .Title03 {
+  color: #6affdc;
+}
+
+@supports (animation-timeline: view()) {
+  .Cha03 .imageCh0302,
+  .Cha03 .imageCh0303,
+  .Cha03 .imageCh0304,
+  .Cha03 .imageCh0305,
+  .Cha03 .imageCh0306,
+  .Cha03 .contentCh03 {
+    animation-timeline: scroll(root block);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-duration: 1s;
   }
-  50% {
-    transform: translateX(30px);
+
+  .Cha03 .imageCh0301 {
+    animation: alt-fond linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 900vh 1400vh;
   }
-  100% {
-    transform: translateX(-30px);
+
+  .Cha03 .imageCh0302 {
+    animation-name: revele-gauche-droite;
+    animation-range: 930vh 1030vh;
+  }
+
+  .Cha03 .imageCh0303 {
+    animation-name: revele-gauche-droite;
+    animation-range: 1060vh 1160vh;
+  }
+
+  .Cha03 .imageCh0304 {
+    animation-name: entre-gauche;
+    animation-range: 900vh 960vh;
+  }
+
+  .Cha03 .imageCh0305 {
+    animation-name: entre-droite;
+    animation-range: 1000vh 1080vh;
+  }
+
+  .Cha03 .imageCh0306 {
+    animation-name: alt-cocktail;
+    animation-range: 1250vh 1400vh;
+  }
+
+  .Cha03 .contentCh03 {
+    animation-name: texte-alt;
+  }
+
+  .Cha03 .texte-a {
+    animation-range: 940vh 1060vh;
+  }
+
+  .Cha03 .texte-b {
+    animation-range: 1100vh 1220vh;
+  }
+
+  .Cha03 .texte-c {
+    animation-range: 1250vh 1390vh;
+  }
+
+  @keyframes revele-gauche-droite {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes entre-gauche {
+    from {
+      opacity: 0;
+      transform: translateX(-60%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes entre-droite {
+    from {
+      opacity: 0;
+      transform: translateX(60%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes texte-alt {
+    0% {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    20%,
+    80% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+  }
+
+  @keyframes alt-fond {
+    to {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes alt-cocktail {
+    from {
+      opacity: 0;
+      transform: rotateY(0deg) scale(0.8);
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: rotateY(360deg) scale(1.05);
+    }
   }
 }
 
-#chapitre-03 .element-anime {
-  animation: balancement-horizontal linear;
-  animation-timeline: view();
+@supports not (animation-timeline: view()) {
+  section.Cha03 {
+    height: auto;
+  }
+
+  div.imagesCh03 {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 2rem 5%;
+  }
+
+  div.contentCh03 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    opacity: 1;
+  }
 }
 
-/* Styles textuels narratifs du chapitre 3 */
-#chapitre-03 .contenu-texte {
-  text-align: left;
-  width: 100%;
-  color: #ffffff;
-}
+@media (prefers-reduced-motion: reduce) {
+  section.Cha03 {
+    height: auto;
+  }
 
-#chapitre-03 h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #00f0ff;
-  margin-bottom: 1rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
+  .Cha03 .imageCh0302,
+  .Cha03 .imageCh0303,
+  .Cha03 .imageCh0304,
+  .Cha03 .imageCh0305,
+  .Cha03 .imageCh0306,
+  .Cha03 .contentCh03 {
+    animation: none;
+  }
 
-#chapitre-03 p {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: #d1d5db;
-  max-width: 700px;
+  div.imagesCh03 {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 2rem 5%;
+  }
+
+  div.contentCh03 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    opacity: 1;
+  }
 }
