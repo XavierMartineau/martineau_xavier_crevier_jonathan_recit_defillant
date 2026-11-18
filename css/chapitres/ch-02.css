@@ -1,96 +1,258 @@
+/* Chapitre 2 : scène fixée de 600vh, comme le chapitre 3.
+   Le chapitre commence à 800vh de défilement
+   (0 : 100vh, 1 : 700vh), donc la scène est active de 800vh à 1400vh. */
 section.Cha02 {
-  height: 100vh;
-  overflow: hidden;
+  height: 600vh;
+  overflow: clip;
+  background: #0a0d12;
 }
 
-.imagesCh02 {
-  display: block;
+div.imagesCh02 {
+  position: sticky;
+  top: 0;
   height: 100vh;
   padding: 0;
-  overflow: hidden;
-  position: relative;
   isolation: isolate;
+  perspective: 1100px;
 }
 
-.imagesCh02 img {
-  position: absolute;
-  pointer-events: none;
-}
-
-/* Fonds plein écran */
-.imageCh0201 {
+/* Fond 1 : scène de concert, plein écran */
+.imagesCh02 .imageCh0201 {
   z-index: 1;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.imageCh0202 {
+/* Fond 2 : vitrine d'instruments, révélée par-dessus le fond 1 */
+.imagesCh02 .imageCh0202 {
   z-index: 2;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-/* Personnage 1 : extrême droite, au premier plan */
-.imageCh0203 {
-  z-index: 3;
-  inset: auto 2% 0 auto !important;
-  width: clamp(180px, 25vw, 380px) !important;
-  height: 82vh !important;
-  object-fit: contain;
-  object-position: bottom right;
+/* Voile sombre latéral, identique au chapitre 3 */
+.imagesCh02::after {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 12, 10, 0.72),
+    rgba(4, 12, 10, 0.1) 60%,
+    rgba(4, 12, 10, 0.35)
+  );
 }
 
-/* Personnage 2 : extrême gauche, au premier plan */
-.imageCh0204 {
-  z-index: 4;
-  inset: auto auto 0 2% !important;
-  width: clamp(180px, 25vw, 380px) !important;
+/* Johnny à gauche, Alt à droite — même ancrage que le chapitre 3 */
+.imagesCh02 .imageCh0203 {
+  z-index: 6;
+  width: 24vw !important;
   height: 82vh !important;
-  object-fit: contain;
+  inset: auto auto 0 2% !important;
+  object-fit: contain !important;
   object-position: bottom left;
 }
 
-/* Bloc texte centré entre les personnages */
-.contentCh02 {
-  position: absolute;
-  z-index: 5;
-  top: 12%;
-  left: 50%;
-  width: min(38vw, 520px);
-  padding: 2rem;
-  transform: translateX(-50%);
-  color: #ffffff;
-  text-align: center;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+.imagesCh02 .imageCh0204 {
+  z-index: 6;
+  width: 28vw !important;
+  height: 86vh !important;
+  inset: auto 2% 0 auto !important;
+  object-fit: contain !important;
+  object-position: bottom right;
 }
 
-.contentCh02 .Title02 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+/* Boîte de texte, même style que le chapitre 3 (bordure turquoise) */
+div.contentCh02 {
+  position: absolute;
+  z-index: 10;
+  inset: 18% auto auto 27%;
+  width: min(38vw, 520px);
+  border-color: #00f0c8;
+  opacity: 0;
+  animation: none;
+}
+
+.Cha02 .Title02 {
+  color: #6affdc;
+}
+
+/* Animations pilotées par le défilement global, même mécanisme que le chapitre 3 */
+@supports (animation-timeline: view()) {
+  .Cha02 .imageCh0202,
+  .Cha02 .imageCh0203,
+  .Cha02 .imageCh0204,
+  .Cha02 .contentCh02 {
+    animation-timeline: scroll(root block);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-duration: 1s;
+  }
+
+  .Cha02 .imageCh0201 {
+    animation: ch02-fond linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 800vh 1400vh;
+  }
+
+  .Cha02 .imageCh0203 {
+    animation-name: ch02-entre-gauche;
+    animation-range: 800vh 870vh;
+  }
+
+  .Cha02 .imageCh0204 {
+    animation-name: ch02-entre-droite;
+    animation-range: 900vh 980vh;
+  }
+
+  .Cha02 .imageCh0202 {
+    animation-name: ch02-revele;
+    animation-range: 1010vh 1110vh;
+  }
+
+  .Cha02 .contentCh02 {
+    animation-name: ch02-texte;
+    animation-range: 820vh 1380vh;
+  }
+
+  @keyframes ch02-revele {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes ch02-entre-gauche {
+    from {
+      opacity: 0;
+      transform: translateX(-60%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes ch02-entre-droite {
+    from {
+      opacity: 0;
+      transform: translateX(60%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes ch02-texte {
+    0% {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    15%,
+    85% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+  }
+
+  @keyframes ch02-fond {
+    to {
+      transform: scale(1.1);
+    }
+  }
+}
+
+/* Repli sans scroll-driven animations, identique au chapitre 3 */
+@supports not (animation-timeline: view()) {
+  section.Cha02 {
+    height: auto;
+  }
+
+  div.imagesCh02 {
+    display: flex;
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 2rem 5%;
+  }
+
+  div.contentCh02 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section.Cha02 {
+    height: auto;
+  }
+
+  .Cha02 .imageCh0201,
+  .Cha02 .imageCh0202,
+  .Cha02 .imageCh0203,
+  .Cha02 .imageCh0204,
+  .Cha02 .contentCh02 {
+    animation: none;
+  }
+
+  div.imagesCh02 {
+    display: flex;
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 2rem 5%;
+  }
+
+  div.contentCh02 {
+    position: relative;
+    inset: auto;
+    width: auto;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 768px) {
-  .imageCh0203,
-  .imageCh0204 {
-    width: 36vw !important;
-    height: 68vh !important;
+  .imagesCh02 .imageCh0203 {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 36vw;
+    height: 68vh;
   }
 
-  .imageCh0203 {
-    right: 0 !important;
+  .imagesCh02 .imageCh0204 {
+    top: auto;
+    left: auto;
+    bottom: 0;
+    right: 0;
+    width: 36vw;
+    height: 68vh;
   }
 
-  .imageCh0204 {
-    left: 0 !important;
-  }
-
-  .contentCh02 {
-    top: 8%;
-    width: 70%;
-    padding: 1.25rem;
+  div.contentCh02 {
+    inset: 8% auto auto 5%;
+    width: 90%;
   }
 }
