@@ -9,6 +9,7 @@
 | Johnny Silverhand playing guitar |    2     | [Tenor](https://tenor.com/fr/view/guitar-song-music-johnny-silverhand-johnny-gif-25309408)                                                                                                                                                                 | CD Projekt Red             | Usage équitable / Droits réservés |
 | Lizzy's Bar                      |    3     | [Pinterest](https://ca.pinterest.com/pin/397794579595128286/)                                                                                                                                                                                              | CD Projekt Red             | Usage équitable / Droits réservés |
 | Afterlife                        |    3     | [Fandom](https://cyberpunk.fandom.com/wiki/Afterlife?file=Afterlife_Infobox_CP2077.jpg)                                                                                                                                                                    | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
+| Entrée de l'Afterlife            |    3     | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/k14eb2/afterlife_the_bar_is_named_after_the_user_forums/#lightbox)                                                                                                                                | Auteur non précisé         |          Droits réservés          |
 | Afterlife drink                  |    3     | [IGN](https://www.ign.com/wikis/cyberpunk-2077/Afterlife_Drink)                                                                                                                                                                                            | IGN / CD Projekt Red       |        Droits réservés IGN        |
 | The Atlantis                     |    3     | [ArtStation](https://lucashurtado.artstation.com/projects/2x5AnK)                                                                                                                                                                                          | Lucas Hurtado              |   © Lucas Hurtado (ArtStation)    |
 | Lizzy's Bar (Alternative)        |    3     | [Nexus Mods](https://www.nexusmods.com/cyberpunk2077/images/16376)                                                                                                                                                                                         | Nexus Mods user            |    Usage réservé communautaire    |
@@ -39,6 +40,8 @@ de `assets/video/scene_03/verre_whisky_4K_alpha.webm`. Elles couvrent 0 à 15 s
 à 10 images par seconde, avec 31 images de 640 × 480 par planche (grille 8 × 4).
 Le scroll marque les six arrêts aux images de 0, 3, 6, 9, 12 et 15 s ; les
 souvenirs et les dialogues de Johnny et Alt apparaissent à chaque palier.
+L'entrée de l'Afterlife ouvre le chapitre, puis les portraits alternent selon
+la personne qui parle.
 En animations réduites ou sans prise en charge des timelines CSS, les souvenirs
 et leurs dialogues restent accessibles en défilement normal.
 
