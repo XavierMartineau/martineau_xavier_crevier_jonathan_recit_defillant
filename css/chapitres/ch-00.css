@@ -1,16 +1,18 @@
 section.Cha00 {
   display: block;
-  height: 350vh;
-  min-height: 350vh;
+  height: auto;
+  min-height: 100vh;
   overflow: visible;
 }
 
 div.imagesCh00 {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  position: relative;
+  height: auto;
+  min-height: 100vh;
   justify-content: center;
   overflow: hidden;
+  background: url("../../assets/images/scene_00/menu_principal/frame_000006.webp")
+    center / cover no-repeat;
 }
 
 .imageCh0001 {
@@ -72,8 +74,33 @@ div.contentCh00 .prologue-titre p {
   background: rgba(10, 12, 18, 0.82);
   border-left: 3px solid #fcee09;
   border-radius: 0 12px 12px 0;
-  opacity: 0;
-  transform: translateX(100px);
+  opacity: 1;
+}
+
+@supports (animation-timeline: --chapitre-zero) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha00 {
+      height: 350vh;
+      min-height: 350vh;
+      view-timeline-name: --chapitre-zero;
+      view-timeline-axis: block;
+    }
+
+    div.imagesCh00 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .prologue-texte {
+      animation: prologue-texte linear both;
+      animation-timeline: --chapitre-zero;
+    }
+
+    .prologue-texte:nth-child(1) { animation-range: contain 8% contain 28%; }
+    .prologue-texte:nth-child(2) { animation-range: contain 33% contain 53%; }
+    .prologue-texte:nth-child(3) { animation-range: contain 58% contain 78%; }
+  }
 }
 
 @keyframes prologue-apparition {
@@ -84,6 +111,17 @@ div.contentCh00 .prologue-titre p {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes prologue-texte {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -139,5 +177,9 @@ div.contentCh00 .prologue-titre p {
   .prologue-texte {
     opacity: 1;
     transform: none;
+  }
+
+  .imageCh0001 {
+    display: none;
   }
 }
