@@ -1,3 +1,5 @@
+/* Section Cha01 de xavier */
+
 section.Cha01 {
   display: block;
   height: auto;
@@ -65,7 +67,8 @@ div.contentCh01 {
   color: #00e5ff;
 }
 
-@supports (animation-timeline: --chapitre-un) and (animation-range: contain 0% contain 100%) {
+@supports (animation-timeline: --chapitre-un) and
+  (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha01 {
       height: 700vh;
@@ -86,9 +89,8 @@ div.contentCh01 {
       mix-blend-mode: plus-lighter;
       animation: johnny-pose linear both;
       animation-timeline: --chapitre-un;
-      animation-range:
-        contain calc((var(--frame) - 1) * 2.136364%)
-        contain calc((var(--frame) + 1) * 2.136364%);
+      animation-range: contain calc((var(--frame) - 1) * 2.136364%) contain
+        calc((var(--frame) + 1) * 2.136364%);
     }
 
     div.imagesCh01 .johnny-frame.premiere {
@@ -135,31 +137,61 @@ div.contentCh01 {
 }
 
 @keyframes johnny-pose {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes johnny-premiere {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes johnny-derniere {
-  0% { opacity: 0; }
-  50%, 100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes johnny-zoom {
-  from { transform: scale(1); }
-  83.333% {
-    transform: translate(calc((50% - var(--regard-x)) / 2), calc((50% - var(--regard-y)) / 2)) scale(4);
+  from {
+    transform: scale(1);
   }
-  to { transform: translate(calc(50% - var(--regard-x)), calc(50% - var(--regard-y))) scale(8); }
+  83.333% {
+    transform: translate(
+        calc((50% - var(--regard-x)) / 2),
+        calc((50% - var(--regard-y)) / 2)
+      )
+      scale(4);
+  }
+  to {
+    transform: translate(
+        calc(50% - var(--regard-x)),
+        calc(50% - var(--regard-y))
+      )
+      scale(8);
+  }
 }
 
 @keyframes johnny-fondu {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes johnny-texte {
@@ -167,7 +199,8 @@ div.contentCh01 {
     opacity: 0;
     transform: translateY(40px);
   }
-  13.333%, 86.667% {
+  13.333%,
+  86.667% {
     opacity: 1;
     transform: translateY(0);
   }
