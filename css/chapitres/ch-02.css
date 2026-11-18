@@ -1,0 +1,96 @@
+section.Cha02 {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.imagesCh02 {
+  display: block;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.imagesCh02 img {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Fonds plein écran */
+.imageCh0201 {
+  z-index: 1;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.imageCh0202 {
+  z-index: 2;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* Personnage 1 : extrême droite, au premier plan */
+.imageCh0203 {
+  z-index: 3;
+  inset: auto 2% 0 auto !important;
+  width: clamp(180px, 25vw, 380px) !important;
+  height: 82vh !important;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+/* Personnage 2 : extrême gauche, au premier plan */
+.imageCh0204 {
+  z-index: 4;
+  inset: auto auto 0 2% !important;
+  width: clamp(180px, 25vw, 380px) !important;
+  height: 82vh !important;
+  object-fit: contain;
+  object-position: bottom left;
+}
+
+/* Bloc texte centré entre les personnages */
+.contentCh02 {
+  position: absolute;
+  z-index: 5;
+  top: 12%;
+  left: 50%;
+  width: min(38vw, 520px);
+  padding: 2rem;
+  transform: translateX(-50%);
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.contentCh02 .Title02 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .imageCh0203,
+  .imageCh0204 {
+    width: 36vw !important;
+    height: 68vh !important;
+  }
+
+  .imageCh0203 {
+    right: 0 !important;
+  }
+
+  .imageCh0204 {
+    left: 0 !important;
+  }
+
+  .contentCh02 {
+    top: 8%;
+    width: 70%;
+    padding: 1.25rem;
+  }
+}
