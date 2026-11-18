@@ -1,15 +1,17 @@
 section.Cha01 {
   display: block;
-  height: 700vh;
-  overflow: clip;
+  height: auto;
   background: #080b12;
 }
 
 div.imagesCh01 {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 0;
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 2rem 5% 3rem;
   isolation: isolate;
 }
 
@@ -18,14 +20,22 @@ div.imagesCh01 {
 }
 
 .imageCh0102 {
+  position: absolute;
   z-index: 2;
-  background: url("../../assets/images/scene_01/johny-silver%20glass/frame_00_delay-0.07s.png")
-    49.5% 50% / contain no-repeat;
+  inset: 0;
+  isolation: isolate;
   transform-origin: 49.5% 36.5%;
+  pointer-events: none;
 }
 
-.imageCh0102.frames-loaded {
-  background: none;
+div.imagesCh01 .johnny-frame {
+  object-fit: contain;
+  object-position: 49.5% 50%;
+  opacity: 0;
+}
+
+div.imagesCh01 .johnny-frame.premiere {
+  opacity: 1;
 }
 
 .imagesCh01::after {
@@ -34,17 +44,17 @@ div.imagesCh01 {
   background: #080b12;
   content: "";
   inset: 0;
-  opacity: var(--fondu-johnny, 0);
+  opacity: 0;
   pointer-events: none;
 }
 
 div.contentCh01 {
-  position: absolute;
+  position: relative;
   z-index: 10;
-  inset: auto auto 10% 8%;
+  inset: auto;
   max-width: 520px;
   border-color: #00e5ff;
-  opacity: 0;
+  opacity: 1;
   animation: none;
 }
 
@@ -52,24 +62,111 @@ div.contentCh01 {
   color: #00e5ff;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  section.Cha01 {
-    height: auto;
-  }
+@supports (animation-timeline: --chapitre-un) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha01 {
+      height: 700vh;
+      overflow: clip;
+      view-timeline-name: --chapitre-un;
+      view-timeline-axis: block;
+    }
 
-  div.imagesCh01 {
-    position: relative;
-    height: auto;
-    min-height: 100vh;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 1rem;
-    padding: 2rem 5% 3rem;
-  }
+    div.imagesCh01 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      padding: 0;
+    }
 
-  div.contentCh01 {
-    position: relative;
-    inset: auto;
+    div.imagesCh01 .johnny-frame {
+      mix-blend-mode: plus-lighter;
+      animation: johnny-pose linear both;
+      animation-timeline: --chapitre-un;
+      animation-range:
+        contain calc((var(--frame) - 1) * 2.222222%)
+        contain calc((var(--frame) + 1) * 2.222222%);
+    }
+
+    div.imagesCh01 .johnny-frame.premiere {
+      animation-name: johnny-premiere;
+      animation-range: contain 0% contain 2.222222%;
+    }
+
+    div.imagesCh01 .johnny-frame.derniere {
+      animation-name: johnny-derniere;
+    }
+
+    .imageCh0102 {
+      animation: johnny-zoom ease-in both;
+      animation-timeline: --chapitre-un;
+      animation-range: contain 70% contain 98%;
+    }
+
+    .imagesCh01::after {
+      animation: johnny-fondu linear both;
+      animation-timeline: --chapitre-un;
+      animation-range: contain 92% contain 100%;
+    }
+
+    div.contentCh01 {
+      position: absolute;
+      inset: auto auto 10% 8%;
+      opacity: 0;
+      animation: johnny-texte linear both;
+      animation-timeline: --chapitre-un;
+    }
+
+    .Cha01 .texte-a {
+      animation-range: contain 0% contain 30%;
+    }
+
+    .Cha01 .texte-b {
+      animation-range: contain 30% contain 60%;
+    }
+
+    .Cha01 .texte-c {
+      animation-range: contain 60% contain 90%;
+    }
+  }
+}
+
+@keyframes johnny-pose {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes johnny-premiere {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes johnny-derniere {
+  0% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+@keyframes johnny-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(16); }
+}
+
+@keyframes johnny-fondu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes johnny-texte {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  13.333%, 86.667% {
     opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
   }
 }

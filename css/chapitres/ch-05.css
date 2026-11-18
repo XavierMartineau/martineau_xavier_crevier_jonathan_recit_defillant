@@ -1,72 +1,82 @@
-/* Chapitre 5 : scène fixée de 1000vh. Le chapitre commence à 1600vh de
-   défilement (0 : 100, 1 : 700, 2 : 100, 3 : 600, 4 : 100), donc la scène
-   est active de 1600vh à 2500vh. Quatre cycles de 225vh : le pistolet tourne,
-   on zoome dans une scène, un texte apparaît, puis on revient au pistolet. */
 section.Cha05 {
   display: block;
-  height: 1000vh;
-  overflow: clip;
+  height: auto;
   background: #10080b;
 }
 
 div.imagesCh05 {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 0;
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  padding: 2rem 5%;
+  flex-direction: column;
+  gap: 1rem;
   isolation: isolate;
-  perspective: 1200px;
-  background: radial-gradient(
-    ellipse at center,
-    #3a0c18 0%,
-    #10080b 70%
-  );
+  background: radial-gradient(ellipse at center, #3a0c18 0%, #10080b 70%);
 }
 
-.imageCh0501,
-.imageCh0502,
-.imageCh0503,
-.imageCh0504 {
-  z-index: 2;
-  opacity: 0;
-  background: #10080b;
-}
-
-.imageCh0503,
-.imageCh0504 {
-  object-fit: contain !important;
+.Cha05 .imagesCh05 > img {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 50vh;
+  margin: 0;
+  object-fit: contain;
 }
 
 .imageCh0505 {
-  z-index: 3;
-  width: min(62vw, 900px) !important;
-  height: auto !important;
-  inset: 0 !important;
-  margin: auto;
-  object-fit: contain !important;
-  transform-style: preserve-3d;
+  position: relative;
+  order: -1;
+  width: min(100vw, 125vh, 1050px);
+  aspect-ratio: 80 / 51;
+  flex: none;
 }
 
-.imagesCh05::after {
+.malorian-pose {
   position: absolute;
-  z-index: 4;
-  background: linear-gradient(0deg, rgba(10, 4, 8, 0.85), transparent 45%);
-  content: "";
   inset: 0;
-  pointer-events: none;
+  background-size: 1000% 500%;
+  background-repeat: no-repeat;
+  opacity: 0;
 }
+
+.pose-un {
+  background-image: url("../../assets/video/scene_05/malorian-rotation-01.webp");
+  opacity: 1;
+}
+
+.pose-deux {
+  background-image: url("../../assets/video/scene_05/malorian-rotation-02.webp");
+}
+
+.pose-trois {
+  background-image: url("../../assets/video/scene_05/malorian-rotation-03.webp");
+}
+
+.pose-quatre {
+  background-image: url("../../assets/video/scene_05/malorian-rotation-04.webp");
+}
+
+.imageCh0501 { order: 1; }
+.Cha05 .texte-a { order: 2; }
+.imageCh0502 { order: 3; }
+.Cha05 .texte-b { order: 4; }
+.imageCh0503 { order: 5; }
+.Cha05 .texte-c { order: 6; }
+.imageCh0504 { order: 7; }
+.Cha05 .texte-d { order: 8; }
 
 div.contentCh05 {
-  position: absolute;
+  position: relative;
   z-index: 10;
-  inset: auto auto 8% 50%;
-  width: min(86vw, 640px);
-  margin-left: calc(min(86vw, 640px) / -2);
+  inset: auto;
+  width: 100%;
+  margin: 0;
   text-align: center;
   border-left: none;
   border-bottom: 3px solid #ff3158;
   border-radius: 12px;
-  opacity: 0;
+  opacity: 1;
   animation: none;
 }
 
@@ -74,180 +84,191 @@ div.contentCh05 {
   color: #ff5272;
 }
 
-@supports (animation-timeline: view()) {
-  .Cha05 .imagesCh05 > img,
-  .Cha05 .contentCh05 {
-    animation-timeline: scroll(root block);
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-duration: 1s;
-  }
+@supports (view-timeline-name: --chapitre-cinq) and (animation-timeline: --chapitre-cinq) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha05 {
+      height: 1000vh;
+      overflow: clip;
+      view-timeline-name: --chapitre-cinq;
+      view-timeline-axis: block;
+    }
 
+    div.imagesCh05 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .Cha05 .imagesCh05 > img {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #10080b;
+      object-fit: cover;
+      opacity: 0;
+      pointer-events: none;
+      animation-duration: 1s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --chapitre-cinq;
+    }
+
+    .Cha05 .imagesCh05 > .imageCh0501 {
+      animation-name: scene-droite;
+      animation-range: contain 10% contain 25%;
+    }
+
+    .Cha05 .imagesCh05 > .imageCh0502 {
+      object-fit: cover;
+      animation-name: scene-fond;
+      animation-range: contain 35% contain 50%;
+    }
+
+    .Cha05 .imagesCh05 > .imageCh0503 {
+      animation-name: scene-gauche;
+      animation-range: contain 60% contain 75%;
+    }
+
+    .Cha05 .imagesCh05 > .imageCh0504 {
+      animation-name: scene-fond;
+      animation-range: contain 85% contain 100%;
+    }
+
+    .imageCh0505 {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      margin: auto;
+      pointer-events: none;
+      --malorian-decalage: -10vw;
+      animation: malorian-deplacement linear both;
+      animation-timeline: --chapitre-cinq;
+      animation-range: contain 0% contain 25%;
+    }
+
+    .malorian-pose {
+      animation-name: malorian-images, malorian-visible;
+      animation-duration: 1s, 1s;
+      animation-timing-function: linear, steps(1, end);
+      animation-fill-mode: both, none;
+      animation-timeline: --chapitre-cinq, --chapitre-cinq;
+      animation-range:
+        contain var(--rotation-debut) contain var(--rotation-fin),
+        contain var(--palier-debut) contain var(--palier-fin);
+    }
+
+    .pose-un {
+      --rotation-debut: 0%;
+      --rotation-fin: 10%;
+      --palier-debut: 0%;
+      --palier-fin: 25%;
+      opacity: 0;
+      animation-fill-mode: both, both;
+    }
+
+    .pose-deux {
+      --rotation-debut: 25%;
+      --rotation-fin: 35%;
+      --palier-debut: 25%;
+      --palier-fin: 50%;
+    }
+
+    .pose-trois {
+      --rotation-debut: 50%;
+      --rotation-fin: 60%;
+      --palier-debut: 50%;
+      --palier-fin: 75%;
+    }
+
+    .pose-quatre {
+      --rotation-debut: 75%;
+      --rotation-fin: 85%;
+      --palier-debut: 75%;
+      --palier-fin: 100%;
+    }
+
+    .imagesCh05::after {
+      position: absolute;
+      z-index: 5;
+      background: linear-gradient(0deg, rgba(10, 4, 8, 0.8), transparent 45%);
+      content: "";
+      inset: 0;
+      pointer-events: none;
+    }
+
+    div.contentCh05 {
+      position: absolute;
+      z-index: 6;
+      inset: auto 7% 7%;
+      width: min(86%, 640px);
+      margin-inline: auto;
+      opacity: 0;
+      animation: texte-guerre linear both;
+      animation-timeline: --chapitre-cinq;
+    }
+
+    .Cha05 .texte-a { animation-range: contain 12% contain 24%; }
+    .Cha05 .texte-b { animation-range: contain 37% contain 49%; }
+    .Cha05 .texte-c { animation-range: contain 62% contain 74%; }
+    .Cha05 .texte-d { animation-range: contain 87% contain 99%; }
+  }
+}
+
+/* Chaque planche contient 46 images disposées sur une grille de 10 par 5. */
+@keyframes malorian-images {
+  0% { background-position: 0% 0%; animation-timing-function: steps(9, end); }
+  20% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
+  22.222222% { background-position: 0% 25%; animation-timing-function: steps(9, end); }
+  42.222222% { background-position: 100% 25%; animation-timing-function: steps(1, end); }
+  44.444444% { background-position: 0% 50%; animation-timing-function: steps(9, end); }
+  64.444444% { background-position: 100% 50%; animation-timing-function: steps(1, end); }
+  66.666667% { background-position: 0% 75%; animation-timing-function: steps(9, end); }
+  86.666667% { background-position: 100% 75%; animation-timing-function: steps(1, end); }
+  88.888889% { background-position: 0% 100%; animation-timing-function: steps(5, end); }
+  100% { background-position: 55.555556% 100%; }
+}
+
+@keyframes malorian-visible {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes malorian-deplacement {
+  0%, 40% { transform: translateX(0); }
+  56%, 80% { transform: translateX(var(--malorian-decalage)); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes scene-droite {
+  0% { opacity: 0; transform: translateX(100%); }
+  20%, 75% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(10%); }
+}
+
+@keyframes scene-fond {
+  0% { opacity: 0; transform: scale(1.4); }
+  25%, 75% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes scene-gauche {
+  0% { opacity: 0; transform: translateX(-100%) scale(0.45); }
+  25%, 75% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@keyframes texte-guerre {
+  0% { opacity: 0; transform: translateY(30px); }
+  20%, 75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+@media (max-width: 768px) {
   .Cha05 .imageCh0505 {
-    animation-name: pistolet-cycles;
-    animation-range: 1600vh 2500vh;
-  }
-
-  .Cha05 .imageCh0501,
-  .Cha05 .imageCh0502,
-  .Cha05 .imageCh0503,
-  .Cha05 .imageCh0504 {
-    animation-name: zoom-scene;
-  }
-
-  .Cha05 .imageCh0501 {
-    animation-range: 1660vh 1825vh;
-  }
-
-  .Cha05 .imageCh0502 {
-    animation-range: 1885vh 2050vh;
-  }
-
-  .Cha05 .imageCh0503 {
-    animation-range: 2110vh 2275vh;
-  }
-
-  .Cha05 .imageCh0504 {
-    animation-range: 2335vh 2500vh;
-  }
-
-  .Cha05 .contentCh05 {
-    animation-name: texte-guerre;
-  }
-
-  .Cha05 .texte-a {
-    animation-range: 1695vh 1815vh;
-  }
-
-  .Cha05 .texte-b {
-    animation-range: 1920vh 2040vh;
-  }
-
-  .Cha05 .texte-c {
-    animation-range: 2145vh 2265vh;
-  }
-
-  .Cha05 .texte-d {
-    animation-range: 2370vh 2490vh;
-  }
-
-  @keyframes zoom-scene {
-    0% {
-      opacity: 0;
-      transform: scale(2.8);
-    }
-    25%,
-    80% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    100% {
-      opacity: 0;
-      transform: scale(1.15);
-    }
-  }
-
-  @keyframes texte-guerre {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    20%,
-    80% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    100% {
-      opacity: 0;
-      transform: translateY(-30px);
-    }
-  }
-
-  @keyframes pistolet-cycles {
-    0% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
-    4% { opacity: 1; transform: translateX(-20vw) rotateY(0deg) scale(1); }
-    8% { opacity: 1; transform: translateX(-20vw) rotateY(360deg) scale(1); }
-    11% { opacity: 0; transform: translateX(-20vw) rotateY(360deg) scale(3); }
-    24% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
-    25% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
-    29% { opacity: 1; transform: translateX(20vw) rotateY(180deg) scale(1); }
-    33% { opacity: 1; transform: translateX(20vw) rotateY(540deg) scale(1); }
-    36% { opacity: 0; transform: translateX(20vw) rotateY(540deg) scale(3); }
-    49% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
-    50% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
-    54% { opacity: 1; transform: translateX(-20vw) rotateY(0deg) scale(1); }
-    58% { opacity: 1; transform: translateX(-20vw) rotateY(360deg) scale(1); }
-    61% { opacity: 0; transform: translateX(-20vw) rotateY(360deg) scale(3); }
-    74% { opacity: 0; transform: translateX(-70vw) rotateY(0deg) scale(1); }
-    75% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
-    79% { opacity: 1; transform: translateX(20vw) rotateY(180deg) scale(1); }
-    83% { opacity: 1; transform: translateX(20vw) rotateY(540deg) scale(1); }
-    86% { opacity: 0; transform: translateX(20vw) rotateY(540deg) scale(3); }
-    100% { opacity: 0; transform: translateX(70vw) rotateY(180deg) scale(1); }
-  }
-}
-
-@supports not (animation-timeline: view()) {
-  section.Cha05 {
-    height: auto;
-  }
-
-  div.imagesCh05 {
-    height: auto;
-    padding: 2rem 5%;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .Cha05 .imagesCh05 > img {
-    position: relative;
-    inset: auto !important;
-    width: 100% !important;
-    height: 50vh !important;
-    margin: 0;
-    opacity: 1;
-  }
-
-  div.contentCh05 {
-    position: relative;
-    inset: auto;
-    width: auto;
-    margin: 0;
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  section.Cha05 {
-    height: auto;
-  }
-
-  .Cha05 .imagesCh05 > img,
-  .Cha05 .contentCh05 {
-    animation: none;
-  }
-
-  div.imagesCh05 {
-    height: auto;
-    padding: 2rem 5%;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .Cha05 .imagesCh05 > img {
-    position: relative;
-    inset: auto !important;
-    width: 100% !important;
-    height: 50vh !important;
-    margin: 0;
-    opacity: 1;
-  }
-
-  div.contentCh05 {
-    position: relative;
-    inset: auto;
-    width: auto;
-    margin: 0;
-    opacity: 1;
+    --malorian-decalage: -8vw;
   }
 }

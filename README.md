@@ -25,3 +25,10 @@
 | Porsche 911 Turbo | 6 | [Fandom](https://static.wikia.nocookie.net/cyberpunk/images/4/48/Porsche_911_Turbo_%28930%29_Database_CP2077.png/revision/latest?cb=20210222110630) | CD Projekt Red / Porsche | CC-BY-SA (Wiki Fandom) |
 | This was the last time Rogue saw Johnny alive | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/1st53k7/this_was_the_last_time_rogue_saw_johnny_alive/) | CD Projekt Red | Usage équitable / Droits réservés |
 | Théorie sur la scène de Johnny | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/y41r06/i_have_a_theory_that_in_this_scene_johnny_was/#lightbox) | CD Projekt Red | Usage équitable / Droits réservés |
+
+## Animation du chapitre 5
+
+La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
+`assets/video/scene_05`. Comme cette vidéo ne contient pas de transparence, les
+planches reprennent le masque alpha de `assets/images/scene_05/malorian_360_transparent.webm`.
+Leur dernière image reprend la pose initiale pour fermer la rotation.
