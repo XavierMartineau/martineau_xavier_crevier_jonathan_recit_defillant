@@ -32,6 +32,16 @@ Les 45 images disponibles de Johnny défilent au scroll. Le zoom commence
 lorsqu'il touche ses lunettes et continue pendant qu'il les retire. La source
 ne contient pas de frame 41 : la transition relie les images 40 et 42.
 
+## Animation du chapitre 3
+
+Le verre et les lunettes utilisent cinq planches WebP transparentes extraites
+de `assets/video/scene_03/verre_whisky_4K_alpha.webm`. Elles couvrent 0 à 15 s
+à 10 images par seconde, avec 31 images de 640 × 480 par planche (grille 8 × 4).
+Le scroll marque les six arrêts aux images de 0, 3, 6, 9, 12 et 15 s ; les
+souvenirs et les dialogues de Johnny et Alt apparaissent à chaque palier.
+En animations réduites ou sans prise en charge des timelines CSS, les souvenirs
+et leurs dialogues restent accessibles en défilement normal.
+
 ## Animation du chapitre 5
 
 La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
@@ -39,8 +49,9 @@ La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
 planches reprennent le masque alpha de `assets/images/scene_05/malorian_360_transparent.webm`.
 Chaque planche contient 46 images de 960 × 612 pixels, disposées sur une grille
 de 10 × 5. La dernière image reprend la pose initiale pour fermer la rotation.
-Le titre et une introduction de Johnny apparaissent sur `Background_07.png`
-avant la première rotation. Les deux souvenirs de combat
+Le titre et les trois textes de l'introduction de Johnny apparaissent
+progressivement dans une ambiance bleutée sur `Background_07.png`, avant la
+première rotation. Les deux souvenirs de combat
 `Araska-johny.jpg` et `Johny_fight.png` se superposent ensuite au défilement.
 Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
 depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.

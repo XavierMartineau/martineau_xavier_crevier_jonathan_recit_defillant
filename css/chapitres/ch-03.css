@@ -1,267 +1,290 @@
-/* Chapitre 3 : scène fixée de 600vh. Le chapitre commence à 900vh de défilement
-   (0 : 100vh, 1 : 700vh, 2 : 100vh), donc la scène est active de 900vh à 1400vh. */
 section.Cha03 {
   display: block;
-  height: 600vh;
-  overflow: clip;
-  background: #071311;
+  height: auto;
+  background: #100b1b;
 }
 
 div.imagesCh03 {
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  position: relative;
+  height: auto;
+  min-height: 100vh;
   padding: 0;
+  flex-direction: column;
   isolation: isolate;
-  perspective: 1100px;
+  background: radial-gradient(ellipse at center, #34203d, #100b1b 70%);
 }
 
-.imageCh0301 {
-  z-index: 1;
+.verreCh03 {
+  position: relative;
+  width: min(90vw, 110vh, 880px);
+  aspect-ratio: 4 / 3;
+  flex: none;
 }
 
-/* Images du bar : révélées de gauche à droite */
-.imageCh0302 {
-  z-index: 2;
-}
-
-.imageCh0303 {
-  z-index: 3;
-}
-
-.imagesCh03::after {
+.verre-pose {
   position: absolute;
-  z-index: 4;
-  background: linear-gradient(
-    90deg,
-    rgba(4, 12, 10, 0.72),
-    rgba(4, 12, 10, 0.1) 60%,
-    rgba(4, 12, 10, 0.35)
-  );
-  content: "";
   inset: 0;
+  background-repeat: no-repeat;
+  background-size: 800% 400%;
+  opacity: 0;
+}
+
+.verre-un {
+  background-image: url("../../assets/video/scene_03/verre-rotation-01.webp");
+  opacity: 1;
+}
+
+.verre-deux { background-image: url("../../assets/video/scene_03/verre-rotation-02.webp"); }
+.verre-trois { background-image: url("../../assets/video/scene_03/verre-rotation-03.webp"); }
+.verre-quatre { background-image: url("../../assets/video/scene_03/verre-rotation-04.webp"); }
+.verre-cinq { background-image: url("../../assets/video/scene_03/verre-rotation-05.webp"); }
+
+.souvenirCh03 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 5vh 6%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #100b1b;
+}
+
+.Cha03 .souvenirCh03 .fondCh03 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: auto;
+}
+
+.souvenirCh03::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 7, 24, 0.9), rgba(13, 7, 26, 0.35) 70%),
+    linear-gradient(0deg, rgba(10, 7, 24, 0.7), transparent 70%);
+  content: "";
   pointer-events: none;
 }
 
-/* Johnny à gauche, Alt à droite */
-.imageCh0304 {
-  z-index: 6;
-  width: 24vw !important;
-  height: 82vh !important;
-  inset: auto auto 0 2% !important;
-  object-fit: contain !important;
-  object-position: bottom left;
-}
-
-.imageCh0305 {
-  z-index: 6;
-  width: 28vw !important;
-  height: 86vh !important;
-  inset: auto 2% 0 auto !important;
-  object-fit: contain !important;
-  object-position: bottom right;
-}
-
-.imageCh0306 {
-  z-index: 7;
-  width: clamp(160px, 20vw, 300px) !important;
-  height: auto !important;
-  inset: auto 30% 6% auto !important;
-  object-fit: contain !important;
-}
-
-/* Textes de Johnny, à sa droite */
-div.contentCh03 {
+.Cha03 .souvenirCh03 .personnageCh03 {
   position: absolute;
-  z-index: 10;
-  inset: 18% auto auto 27%;
-  width: min(38vw, 520px);
-  border-color: #00f0c8;
-  opacity: 0;
-  animation: none;
+  z-index: 2;
+  inset: auto 3% 0 auto;
+  width: 48%;
+  height: 86%;
+  object-fit: contain;
+  object-position: bottom right;
+  will-change: auto;
+}
+
+.parolesCh03 {
+  position: relative;
+  z-index: 3;
+  width: min(48%, 560px);
 }
 
 .Cha03 .Title03 {
-  color: #6affdc;
+  margin: 0 0 1rem;
+  color: #ffe3b3;
+  font-size: clamp(1.35rem, 3vw, 2.6rem);
+  text-shadow: 0 2px 20px #000;
 }
 
-@supports (animation-timeline: view()) {
-  .Cha03 .imageCh0302,
-  .Cha03 .imageCh0303,
-  .Cha03 .imageCh0304,
-  .Cha03 .imageCh0305,
-  .Cha03 .imageCh0306,
-  .Cha03 .contentCh03 {
-    animation-timeline: scroll(root block);
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-duration: 1s;
-  }
-
-  .Cha03 .imageCh0301 {
-    animation: alt-fond linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 900vh 1400vh;
-  }
-
-  .Cha03 .imageCh0302 {
-    animation-name: revele-gauche-droite;
-    animation-range: 930vh 1030vh;
-  }
-
-  .Cha03 .imageCh0303 {
-    animation-name: revele-gauche-droite;
-    animation-range: 1060vh 1160vh;
-  }
-
-  .Cha03 .imageCh0304 {
-    animation-name: entre-gauche;
-    animation-range: 900vh 960vh;
-  }
-
-  .Cha03 .imageCh0305 {
-    animation-name: entre-droite;
-    animation-range: 1000vh 1080vh;
-  }
-
-  .Cha03 .imageCh0306 {
-    animation-name: alt-cocktail;
-    animation-range: 1250vh 1400vh;
-  }
-
-  .Cha03 .contentCh03 {
-    animation-name: texte-alt;
-  }
-
-  .Cha03 .texte-a {
-    animation-range: 940vh 1060vh;
-  }
-
-  .Cha03 .texte-b {
-    animation-range: 1100vh 1220vh;
-  }
-
-  .Cha03 .texte-c {
-    animation-range: 1250vh 1390vh;
-  }
-
-  @keyframes revele-gauche-droite {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @keyframes entre-gauche {
-    from {
-      opacity: 0;
-      transform: translateX(-60%);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes entre-droite {
-    from {
-      opacity: 0;
-      transform: translateX(60%);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes texte-alt {
-    0% {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    20%,
-    80% {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-  }
-
-  @keyframes alt-fond {
-    to {
-      transform: scale(1.1);
-    }
-  }
-
-  @keyframes alt-cocktail {
-    from {
-      opacity: 0;
-      transform: rotateY(0deg) scale(0.8);
-    }
-    15% {
-      opacity: 1;
-    }
-    to {
-      opacity: 1;
-      transform: rotateY(360deg) scale(1.05);
-    }
-  }
+.repliqueCh03 {
+  margin: 0 0 0.7rem;
+  padding: 0.7rem 1rem;
+  color: #fff3e5;
+  background: rgba(15, 11, 26, 0.92);
+  border-left: 3px solid #ffc37a;
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
 }
 
-@supports not (animation-timeline: view()) {
-  section.Cha03 {
-    height: auto;
-  }
+.repliqueCh03.alt {
+  margin-left: 1.5rem;
+  color: #f8edff;
+  border-color: #e2a2ff;
+  background: rgba(35, 18, 47, 0.94);
+}
 
-  div.imagesCh03 {
-    height: auto;
-    min-height: 100vh;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 1rem;
-    padding: 2rem 5%;
-  }
+.repliqueCh03 span {
+  display: block;
+  color: #ffc37a;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 
-  div.contentCh03 {
-    position: relative;
-    inset: auto;
-    width: auto;
-    opacity: 1;
+.repliqueCh03.alt span {
+  color: #e2a2ff;
+}
+
+@supports (view-timeline-name: --chapitre-trois) and (animation-timeline: --chapitre-trois) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha03 {
+      height: 3600vh;
+      overflow: clip;
+      view-timeline-name: --chapitre-trois;
+      view-timeline-axis: block;
+    }
+
+    div.imagesCh03 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      overflow: clip;
+    }
+
+    .verreCh03 {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      margin: auto;
+      animation: verre-entree linear both;
+      animation-timeline: --chapitre-trois;
+      animation-range: contain 0% contain 1%;
+    }
+
+    .verre-pose {
+      animation-name: verre-images, verre-visible;
+      animation-duration: 1s, 1s;
+      animation-timing-function: linear, steps(1, end);
+      animation-fill-mode: both, none;
+      animation-timeline: --chapitre-trois, --chapitre-trois;
+      animation-range:
+        contain var(--rotation-debut) contain var(--rotation-fin),
+        contain var(--visible-debut) contain var(--visible-fin);
+    }
+
+    .verre-un {
+      --rotation-debut: 16.6667%;
+      --rotation-fin: 19.8667%;
+      --visible-debut: 0%;
+      --visible-fin: 33.3333%;
+      opacity: 0;
+      animation-fill-mode: both, both;
+    }
+
+    .verre-deux {
+      --rotation-debut: 33.3333%;
+      --rotation-fin: 36.5333%;
+      --visible-debut: 33.3333%;
+      --visible-fin: 50%;
+    }
+
+    .verre-trois {
+      --rotation-debut: 50%;
+      --rotation-fin: 53.2%;
+      --visible-debut: 50%;
+      --visible-fin: 66.6667%;
+    }
+
+    .verre-quatre {
+      --rotation-debut: 66.6667%;
+      --rotation-fin: 69.8667%;
+      --visible-debut: 66.6667%;
+      --visible-fin: 83.3333%;
+    }
+
+    .verre-cinq {
+      --rotation-debut: 83.3333%;
+      --rotation-fin: 86.5333%;
+      --visible-debut: 83.3333%;
+      --visible-fin: 100%;
+    }
+
+    .souvenirCh03 {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      min-height: 0;
+      opacity: 0;
+      animation: souvenir-alt linear both;
+      animation-timeline: --chapitre-trois;
+      animation-range: contain var(--debut) contain var(--fin);
+    }
+
+    .souvenir-un { --debut: 0%; --fin: 16.6667%; }
+    .souvenir-deux { --debut: 19.8667%; --fin: 33.3333%; }
+    .souvenir-trois { --debut: 36.5333%; --fin: 50%; }
+    .souvenir-quatre { --debut: 53.2%; --fin: 66.6667%; }
+    .souvenir-cinq { --debut: 69.8667%; --fin: 83.3333%; }
+    .souvenir-six { --debut: 86.5333%; --fin: 100%; }
+
+    .repliqueCh03 {
+      animation: replique-alt ease-out both;
+      animation-timeline: --chapitre-trois;
+      animation-range:
+        contain calc(var(--debut) + var(--apparition))
+        contain calc(var(--debut) + var(--apparition) + 1.5%);
+    }
+
+    .repliqueCh03:nth-of-type(1) { --apparition: 2%; }
+    .repliqueCh03:nth-of-type(2) { --apparition: 5%; animation-name: replique-alt-droite; }
+    .repliqueCh03:nth-of-type(3) { --apparition: 8%; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  section.Cha03 {
-    height: auto;
+@keyframes verre-images {
+  0% { background-position: 0% 0%; animation-timing-function: steps(7, end); }
+  23.333333% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
+  26.666667% { background-position: 0% 33.333333%; animation-timing-function: steps(7, end); }
+  50% { background-position: 100% 33.333333%; animation-timing-function: steps(1, end); }
+  53.333333% { background-position: 0% 66.666667%; animation-timing-function: steps(7, end); }
+  76.666667% { background-position: 100% 66.666667%; animation-timing-function: steps(1, end); }
+  80% { background-position: 0% 100%; animation-timing-function: steps(6, end); }
+  100% { background-position: 85.714286% 100%; }
+}
+
+@keyframes verre-visible {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes verre-entree {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes souvenir-alt {
+  0% { opacity: 0; transform: scale(1.04); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes replique-alt {
+  from { opacity: 0; transform: translateX(-45px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes replique-alt-droite {
+  from { opacity: 0; transform: translateX(45px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .souvenirCh03 {
+    padding: 4vh 5%;
   }
 
-  .Cha03 .imageCh0302,
-  .Cha03 .imageCh0303,
-  .Cha03 .imageCh0304,
-  .Cha03 .imageCh0305,
-  .Cha03 .imageCh0306,
-  .Cha03 .contentCh03 {
-    animation: none;
+  .Cha03 .souvenirCh03 .personnageCh03 {
+    right: 2%;
+    width: 68%;
+    height: 78%;
   }
 
-  div.imagesCh03 {
-    height: auto;
-    min-height: 100vh;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 1rem;
-    padding: 2rem 5%;
+  .parolesCh03 {
+    width: 100%;
   }
 
-  div.contentCh03 {
-    position: relative;
-    inset: auto;
-    width: auto;
-    opacity: 1;
+  .repliqueCh03 {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.87rem;
   }
 }
