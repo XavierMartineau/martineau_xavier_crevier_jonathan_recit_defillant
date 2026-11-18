@@ -11,19 +11,48 @@
       <!-- CHAPITRE 0 (Xavier) : Prologue -->
       <section class="Cha00" id="Chap00">
         <div class="imagesCh00">
-          <canvas
-            id="sequence-canvas"
+          <video
+            id="prologue-video"
             class="imageCh0001 layer-bg"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            poster="assets/images/scene_00/menu_principal/frame_000006.webp"
             role="img"
             aria-label="Séquence d'ouverture aux néons de Night City"
-          ></canvas>
+          >
+            <source
+              src="assets/images/scene_00/references/Intro-acceuil-v2.mp4"
+              type="video/mp4"
+            />
+          </video>
           <div class="contentCh00">
-            <h1 class="Title00">Avant le premier souvenir</h1>
-            <p>
-              Night City s'éveille dans un déluge de néons. Johnny se tient
-              au-dessus de son propre cadavre et s'apprête à raconter une
-              histoire fictive de sa vie. Défile pour l'écouter.
-            </p>
+            <div class="prologue-titre">
+              <h1 class="Title00">Avant le premier souvenir</h1>
+              <p>Night City s'éveille dans un déluge de néons.</p>
+            </div>
+            <div class="prologue-textes">
+              <div class="prologue-texte">
+                <p>
+                  Johnny se tient au-dessus de son propre cadavre et s'apprête
+                  à raconter une histoire fictive de sa vie.
+                </p>
+              </div>
+              <div class="prologue-texte">
+                <p>
+                  Derrière les lumières de la ville se cachent des souvenirs,
+                  des rencontres et des choix impossibles à oublier.
+                </p>
+              </div>
+              <div class="prologue-texte">
+                <p>
+                  Défile pour suivre Johnny à travers son récit, un souvenir
+                  à la fois.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -249,6 +278,10 @@
     <!-- GSAP + ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Animations des chapitres 0 et 1 -->
+    <script type="module" src="js/chapitre/chapitre_0.js"></script>
+    <script type="module" src="js/chapitre/chapitre_1.js"></script>
 
     <!-- Script principal -->
     <script type="module" src="js/main.js"></script>
