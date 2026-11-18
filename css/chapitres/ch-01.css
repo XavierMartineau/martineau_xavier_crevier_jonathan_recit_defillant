@@ -20,11 +20,13 @@ div.imagesCh01 {
 }
 
 .imageCh0102 {
+  --regard-x: calc(49.5% + min(1.6vw, 1.96vh));
+  --regard-y: calc(50% - min(22vh, 17.94vw));
   position: absolute;
   z-index: 2;
   inset: 0;
   isolation: isolate;
-  transform-origin: 49.5% 36.5%;
+  transform-origin: var(--regard-x) var(--regard-y);
   pointer-events: none;
 }
 
@@ -32,6 +34,7 @@ div.imagesCh01 .johnny-frame {
   object-fit: contain;
   object-position: 49.5% 50%;
   opacity: 0;
+  will-change: auto;
 }
 
 div.imagesCh01 .johnny-frame.premiere {
@@ -84,13 +87,13 @@ div.contentCh01 {
       animation: johnny-pose linear both;
       animation-timeline: --chapitre-un;
       animation-range:
-        contain calc((var(--frame) - 1) * 2.222222%)
-        contain calc((var(--frame) + 1) * 2.222222%);
+        contain calc((var(--frame) - 1) * 2.136364%)
+        contain calc((var(--frame) + 1) * 2.136364%);
     }
 
     div.imagesCh01 .johnny-frame.premiere {
       animation-name: johnny-premiere;
-      animation-range: contain 0% contain 2.222222%;
+      animation-range: contain 0% contain 2.136364%;
     }
 
     div.imagesCh01 .johnny-frame.derniere {
@@ -98,15 +101,15 @@ div.contentCh01 {
     }
 
     .imageCh0102 {
-      animation: johnny-zoom ease-in both;
+      animation: johnny-zoom ease-in-out both;
       animation-timeline: --chapitre-un;
-      animation-range: contain 70% contain 98%;
+      animation-range: contain 64% contain 100%;
     }
 
     .imagesCh01::after {
       animation: johnny-fondu linear both;
       animation-timeline: --chapitre-un;
-      animation-range: contain 92% contain 100%;
+      animation-range: contain 96% contain 100%;
     }
 
     div.contentCh01 {
@@ -148,7 +151,10 @@ div.contentCh01 {
 
 @keyframes johnny-zoom {
   from { transform: scale(1); }
-  to { transform: scale(16); }
+  83.333% {
+    transform: translate(calc((50% - var(--regard-x)) / 2), calc((50% - var(--regard-y)) / 2)) scale(4);
+  }
+  to { transform: translate(calc(50% - var(--regard-x)), calc(50% - var(--regard-y))) scale(8); }
 }
 
 @keyframes johnny-fondu {

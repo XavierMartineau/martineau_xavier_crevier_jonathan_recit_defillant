@@ -26,9 +26,22 @@
 | This was the last time Rogue saw Johnny alive | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/1st53k7/this_was_the_last_time_rogue_saw_johnny_alive/) | CD Projekt Red | Usage équitable / Droits réservés |
 | Théorie sur la scène de Johnny | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/y41r06/i_have_a_theory_that_in_this_scene_johnny_was/#lightbox) | CD Projekt Red | Usage équitable / Droits réservés |
 
+## Animation du chapitre 1
+
+Les 45 images disponibles de Johnny défilent au scroll. Le zoom commence
+lorsqu'il touche ses lunettes et continue pendant qu'il les retire. La source
+ne contient pas de frame 41 : la transition relie les images 40 et 42.
+
 ## Animation du chapitre 5
 
 La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
 `assets/video/scene_05`. Comme cette vidéo ne contient pas de transparence, les
 planches reprennent le masque alpha de `assets/images/scene_05/malorian_360_transparent.webm`.
-Leur dernière image reprend la pose initiale pour fermer la rotation.
+Chaque planche contient 46 images de 960 × 612 pixels, disposées sur une grille
+de 10 × 5. La dernière image reprend la pose initiale pour fermer la rotation.
+Le titre et une introduction de Johnny apparaissent sur `Background_07.png`
+avant la première rotation. Les deux souvenirs de combat
+`Araska-johny.jpg` et `Johny_fight.png` se superposent ensuite au défilement.
+Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
+depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.
+En mode animations réduites, les bulles restent affichées sous les images.
