@@ -227,6 +227,16 @@ div.imagesCh03 {
     .souvenir-cinq { --debut: 69.8667%; --fin: 83.3333%; }
     .souvenir-six { --debut: 86.5333%; --fin: 100%; }
 
+    .Cha03 .souvenir-un {
+      animation-range: entry 50% contain 16.6667%;
+    }
+
+    .Cha03 .souvenir-un .Title03 {
+      animation: replique-alt ease-out both;
+      animation-timeline: --chapitre-trois;
+      animation-range: contain 1% contain 2%;
+    }
+
     .Cha03 .souvenirCh03 .personnageCh03 {
       opacity: 0;
       animation: personnage-reponse linear both;
