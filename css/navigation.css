@@ -156,3 +156,78 @@ body {
   }
 }
 
+/* DÉBUT barre de progression */
+body {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+
+.reading-progress-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  min-height: 2.35rem;
+  padding: 0.45rem clamp(1rem, 3vw, 2.5rem);
+  border-top: 1px solid rgb(240 242 248 / 10%);
+}
+
+.reading-progress__chapter {
+  overflow: hidden;
+  color: rgb(240 242 248 / 55%);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.reading-progress__chapter #chapter-current {
+  color: var(--chapter-color, var(--couleur-accent));
+}
+
+.reading-progress__chapter #chapter-title {
+  color: var(--couleur-texte);
+  letter-spacing: 0.03em;
+}
+
+.reading-progress {
+  overflow: hidden;
+  height: 0.3rem;
+  border: 1px solid rgb(240 242 248 / 14%);
+  background: rgb(240 242 248 / 8%);
+}
+
+.reading-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--chapter-color, var(--couleur-accent));
+  box-shadow: 0 0 0.8rem var(--chapter-color, var(--couleur-accent));
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left center;
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (max-width: 48rem) {
+  body {
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
+
+  .reading-progress-row {
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+    gap: 0.7rem;
+    min-height: 2.2rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress__fill {
+    transition-duration: 0.01ms;
+  }
+}
+/* FIN barre de progression */
+
