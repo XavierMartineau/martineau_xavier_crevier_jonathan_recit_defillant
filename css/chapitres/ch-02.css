@@ -105,7 +105,7 @@ div.imagesCh02 {
 @supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha02 {
-      height: 1800vh;
+      height: 400vh;
       overflow: clip;
       view-timeline-name: --chapitre-deux;
       view-timeline-axis: block;
