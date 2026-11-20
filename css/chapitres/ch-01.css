@@ -1,0 +1,211 @@
+/* Section Cha01 de xavier */
+
+section.Cha01 {
+  display: block;
+  height: auto;
+  background: #080b12;
+}
+
+div.imagesCh01 {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 2rem 5% 3rem;
+  isolation: isolate;
+}
+
+.imageCh0101 {
+  z-index: 1;
+}
+
+.imageCh0102 {
+  --regard-x: calc(49.5% + min(1.6vw, 1.96vh));
+  --regard-y: calc(50% - min(22vh, 17.94vw));
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  isolation: isolate;
+  transform-origin: var(--regard-x) var(--regard-y);
+  pointer-events: none;
+}
+
+div.imagesCh01 .johnny-frame {
+  object-fit: contain;
+  object-position: 49.5% 50%;
+  opacity: 0;
+  will-change: auto;
+}
+
+div.imagesCh01 .johnny-frame.premiere {
+  opacity: 1;
+}
+
+.imagesCh01::after {
+  position: absolute;
+  z-index: 20;
+  background: #080b12;
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+div.contentCh01 {
+  position: relative;
+  z-index: 10;
+  inset: auto;
+  max-width: 520px;
+  border-color: #00e5ff;
+  opacity: 1;
+  animation: none;
+}
+
+.Cha01 .Title01 {
+  color: #00e5ff;
+}
+
+@supports (animation-timeline: --chapitre-un) and
+  (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha01 {
+      height: 700vh;
+      overflow: clip;
+      view-timeline-name: --chapitre-un;
+      view-timeline-axis: block;
+    }
+
+    div.imagesCh01 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      padding: 0;
+    }
+
+    div.imagesCh01 .johnny-frame {
+      mix-blend-mode: plus-lighter;
+      animation: johnny-pose linear both;
+      animation-timeline: --chapitre-un;
+      animation-range: contain calc((var(--frame) - 1) * 2.136364%) contain
+        calc((var(--frame) + 1) * 2.136364%);
+    }
+
+    div.imagesCh01 .johnny-frame.premiere {
+      animation-name: johnny-premiere;
+      animation-range: contain 0% contain 2.136364%;
+    }
+
+    div.imagesCh01 .johnny-frame.derniere {
+      animation-name: johnny-derniere;
+    }
+
+    .imageCh0102 {
+      animation: johnny-zoom ease-in-out both;
+      animation-timeline: --chapitre-un;
+      animation-range: contain 64% contain 100%;
+    }
+
+    .imagesCh01::after {
+      animation: johnny-fondu linear both;
+      animation-timeline: --chapitre-un;
+      animation-range: contain 96% contain 100%;
+    }
+
+    div.contentCh01 {
+      position: absolute;
+      inset: auto auto 10% 8%;
+      opacity: 0;
+      animation: johnny-texte linear both;
+      animation-timeline: --chapitre-un;
+    }
+
+    .Cha01 .texte-a {
+      animation-range: contain 0% contain 30%;
+    }
+
+    .Cha01 .texte-b {
+      animation-range: contain 30% contain 60%;
+    }
+
+    .Cha01 .texte-c {
+      animation-range: contain 60% contain 90%;
+    }
+  }
+}
+
+@keyframes johnny-pose {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes johnny-premiere {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes johnny-derniere {
+  0% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes johnny-zoom {
+  from {
+    transform: scale(1);
+  }
+  83.333% {
+    transform: translate(
+        calc((50% - var(--regard-x)) / 2),
+        calc((50% - var(--regard-y)) / 2)
+      )
+      scale(4);
+  }
+  to {
+    transform: translate(
+        calc(50% - var(--regard-x)),
+        calc(50% - var(--regard-y))
+      )
+      scale(8);
+  }
+}
+
+@keyframes johnny-fondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes johnny-texte {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  13.333%,
+  86.667% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}

@@ -1,0 +1,59 @@
+.imagesCh06 {
+  display: grid;
+  grid-template-areas: "stack";
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Propriétés communes à toutes les images et au bloc de texte */
+.imagesCh06 img,
+.contentCh06 {
+  grid-area: stack;
+}
+
+.imagesCh06 img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Z-INDEX DES CALQUES DU CHAPITRE 6 --- */
+
+/* 1. Le fond de base */
+.imageCh0601 {
+  z-index: 1;
+  width: 100%;
+}
+
+/* 2. Éventuelle deuxième image de fond (si tu l'ajoutes) */
+.imageCh0602 {
+  z-index: 2;
+}
+
+/* 3. Le personnage à droite (identique au chapitre 2) */
+.imageCh0603 {
+  z-index: 3;
+  width: 30%;
+  justify-self: end;
+  align-self: end;
+}
+
+/* 4. Le Bloc Texte et Titre au premier plan */
+.contentCh06 {
+  z-index: 4; /* Au-dessus des images et du personnage */
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  padding: 2rem;
+  
+  justify-self: center;
+  align-self: start;
+  text-align: center;
+}
+
+/* Style optionnel pour le titre à l'intérieur */
+.contentCh06 .Title06 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}

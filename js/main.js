@@ -7,6 +7,12 @@ import * as ch04 from "./chapitres/ch-04.js";
 import * as ch05 from "./chapitres/ch-05.js";
 import * as ch06 from "./chapitres/ch-06.js";
 
+// Importation de GSAP et ScrollTrigger (assure-toi qu'ils sont installés ou chargés)
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const chapterModules = [ch00, ch01, ch02, ch03, ch04, ch05, ch06];
 
 // Fonction pour simuler le chargement du JSON (ou fetch ton fichier .json ici)
@@ -18,7 +24,7 @@ async function loadChapters() {
 function createChapter(chapter, chapterModule) {
   // Transformation du tableau de textes en chaînes de balises <p>
   const paragraphs = chapter.texte
-    .map(paragraphe => `<p>${paragraphe}</p>`)
+    .map((paragraphe) => `<p>${paragraphe}</p>`)
     .join("");
 
   return `
@@ -40,9 +46,42 @@ async function init() {
 
   chapters.forEach((chapter, index) => {
     const section = document.getElementById(chapter.id);
-    if (chapterModules[index] && typeof chapterModules[index].animate === "function") {
+    if (
+      chapterModules[index] &&
+      typeof chapterModules[index].animate === "function"
+    ) {
       chapterModules[index].animate(section, chapter);
     }
+  });
+
+  // =========================================================================
+  // ANIMATION GLOBALE AU DÉFILEMENT (GSAP + ScrollTrigger) POUR TOUS LES CHAPITRES
+  // =========================================================================
+  document.querySelectorAll("#recit .chapitre").forEach((section) => {
+    const elementsToAnimate = section.querySelectorAll(
+      "h2, p, img, canvas, .image-bubble",
+    );
+
+    gsap.fromTo(
+      elementsToAnimate,
+      {
+        opacity: 0,
+        y: 40,
+        scale: 0.95,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        stagger: 0.12, // Fait apparaître les éléments un par un avec un léger décalage
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%", // Déclenche l'animation quand le haut de la section atteint 80% de l'écran
+          toggleActions: "play none none reverse",
+        },
+      },
+    );
   });
 }
 
