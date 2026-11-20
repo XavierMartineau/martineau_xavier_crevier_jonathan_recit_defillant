@@ -33,6 +33,11 @@ Les 45 images disponibles de Johnny défilent au scroll. Le zoom commence
 lorsqu'il touche ses lunettes et continue pendant qu'il les retire. La source
 ne contient pas de frame 41 : la transition relie les images 40 et 42.
 
+## Navigation des chapitres
+
+La navigation et la barre de progression restent en bas de l'écran. Les scènes
+épinglées réservent leur hauteur pour garder les dialogues au-dessus des commandes.
+
 ## Animation du chapitre 3
 
 Le verre et les lunettes utilisent cinq planches WebP transparentes extraites

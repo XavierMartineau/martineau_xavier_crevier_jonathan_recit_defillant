@@ -2,6 +2,24 @@ const chapters = Array.from(document.querySelectorAll("#recit > .chapter"));
 const chapterLinks = Array.from(
   document.querySelectorAll("[data-chapter-link]"),
 );
+const readingHeader = document.querySelector(".reading-header");
+
+if (readingHeader) {
+  function updateReadingHeaderHeight() {
+    document.documentElement.style.setProperty(
+      "--hauteur-navigation",
+      `${readingHeader.getBoundingClientRect().height}px`,
+    );
+  }
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(updateReadingHeaderHeight).observe(readingHeader, {
+      box: "border-box",
+    });
+  }
+  window.addEventListener("resize", updateReadingHeaderHeight);
+  updateReadingHeaderHeight();
+}
 
 if (chapters.length && chapterLinks.length) {
   let scheduled = false;

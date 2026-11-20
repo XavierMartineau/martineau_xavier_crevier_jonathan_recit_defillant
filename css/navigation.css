@@ -231,3 +231,127 @@ body {
 }
 /* FIN barre de progression */
 
+:root {
+  --hauteur-navigation: 8rem;
+}
+
+html {
+  scroll-padding-bottom: var(--hauteur-navigation);
+}
+
+body {
+  padding-bottom: var(--hauteur-navigation);
+}
+
+.chapter {
+  scroll-margin-bottom: var(--hauteur-navigation);
+}
+
+/* Les scènes épinglées doivent rester au-dessus du navigateur. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --chapitre-zero) and (animation-range: contain 0% contain 100%) {
+    div.imagesCh00 {
+      height: calc(100vh - var(--hauteur-navigation));
+      min-height: 0;
+    }
+  }
+
+  @media (max-height: 36rem) and (max-width: 48rem) {
+    .chapter-nav {
+      padding-block: 0.25rem;
+    }
+
+    .chapter-nav__list {
+      padding-bottom: 0.2rem;
+    }
+
+    .chapter-nav__link {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 2rem;
+    }
+
+    .reading-progress-row {
+      min-height: 1.65rem;
+      padding-block: 0.2rem;
+    }
+
+    .prologue-texte {
+      padding: 0.4rem 0.6rem;
+    }
+
+    div.contentCh00 .prologue-texte p {
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+
+    .souvenirCh02,
+    .souvenirCh03,
+    .souvenirCh04 {
+      padding-block: 2vh;
+    }
+
+    .repliqueCh02,
+    .repliqueCh03,
+    .repliqueCh04 {
+      margin-bottom: 0.35rem;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .Cha02 .Title02,
+    .Cha03 .Title03,
+    .Cha04 .Title04 {
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    .introCh05 {
+      padding-block: 0.75rem;
+    }
+
+    .introCh05 .Title05 {
+      margin-bottom: 0.5rem;
+    }
+
+    .introCh05 .intro-dialogue {
+      margin-bottom: 0.35rem;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+  }
+
+  @supports (animation-timeline: --chapitre-un) and (animation-range: contain 0% contain 100%) {
+    div.imagesCh01 {
+      height: calc(100vh - var(--hauteur-navigation));
+    }
+  }
+
+  @supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+    div.imagesCh02 {
+      height: calc(100vh - var(--hauteur-navigation));
+    }
+  }
+
+  @supports (view-timeline-name: --chapitre-trois) and (animation-timeline: --chapitre-trois) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+    div.imagesCh03 {
+      height: calc(100vh - var(--hauteur-navigation));
+    }
+  }
+
+  @supports (view-timeline-name: --chapitre-quatre) and (animation-timeline: --chapitre-quatre) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+    div.imagesCh04 {
+      height: calc(100vh - var(--hauteur-navigation));
+    }
+  }
+
+  @supports (view-timeline-name: --chapitre-cinq) and (animation-timeline: --chapitre-cinq) and (animation-range: contain calc(5.75% + 0%) contain calc(5.75% + 2.15625%)) {
+    div.imagesCh05 {
+      height: calc(100vh - var(--hauteur-navigation));
+    }
+  }
+}
+

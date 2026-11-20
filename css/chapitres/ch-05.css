@@ -434,14 +434,14 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
 
 @keyframes defilement-dialogues {
   0%, 20% { opacity: 1; transform: translateY(7vh); }
-  75%, 97% { opacity: 1; transform: translateY(min(7vh, calc(93vh - 100%))); }
-  100% { opacity: 0; transform: translateY(min(7vh, calc(93vh - 100%))); }
+  75%, 97% { opacity: 1; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
+  100% { opacity: 0; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
 }
 
 @keyframes defilement-dialogues-mobile {
   0%, 10% { opacity: 1; transform: translateY(7vh); }
-  70%, 97% { opacity: 1; transform: translateY(min(7vh, calc(93vh - 100%))); }
-  100% { opacity: 0; transform: translateY(min(7vh, calc(93vh - 100%))); }
+  70%, 97% { opacity: 1; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
+  100% { opacity: 0; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
 }
 
 @media (max-width: 768px) {

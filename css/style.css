@@ -1,6 +1,5 @@
 /* Le CSS commun, puis un fichier par chapitre */
 @import url("commun.css");
-@import url("navigation.css");
 @import url("chapitres/ch-00.css");
 @import url("chapitres/ch-01.css");
 @import url("chapitres/ch-02.css");
@@ -8,3 +7,4 @@
 @import url("chapitres/ch-04.css");
 @import url("chapitres/ch-05.css");
 @import url("chapitres/ch-06.css");
+@import url("navigation.css");
