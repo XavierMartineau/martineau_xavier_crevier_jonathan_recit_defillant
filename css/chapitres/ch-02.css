@@ -1,0 +1,207 @@
+section.Cha02 {
+  display: block;
+  height: auto;
+  background: #0a0d12;
+}
+
+div.imagesCh02 {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+  padding: 0;
+  flex-direction: column;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #16242e, #0a0d12 70%);
+}
+
+.souvenirCh02 {
+  order: 2;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 5vh 6%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a0d12;
+}
+
+.souvenir-un { order: 0; }
+
+.Cha02 .souvenirCh02 .fondCh02 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: auto;
+}
+
+.souvenirCh02::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(4, 12, 10, 0.9), rgba(4, 12, 10, 0.35) 70%),
+    linear-gradient(0deg, rgba(4, 12, 10, 0.7), transparent 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.Cha02 .souvenirCh02 .personnageCh02 {
+  position: absolute;
+  z-index: 2;
+  inset: auto 3% 0 auto;
+  width: 48%;
+  height: 86%;
+  object-fit: contain;
+  object-position: bottom right;
+  will-change: auto;
+}
+
+.parolesCh02 {
+  position: relative;
+  z-index: 3;
+  width: min(48%, 560px);
+}
+
+.Cha02 .Title02 {
+  margin: 0 0 1rem;
+  color: #6affdc;
+  font-size: clamp(1.35rem, 3vw, 2.6rem);
+  text-shadow: 0 2px 20px #000;
+}
+
+.repliqueCh02 {
+  margin: 0 0 0.7rem;
+  padding: 0.7rem 1rem;
+  color: #eafff9;
+  background: rgba(6, 14, 16, 0.92);
+  border-left: 3px solid #00f0c8;
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
+}
+
+.repliqueCh02.alt {
+  margin-left: 1.5rem;
+  color: #ffe9f4;
+  border-color: #ff5f9e;
+  background: rgba(26, 8, 16, 0.94);
+}
+
+.repliqueCh02 span {
+  display: block;
+  color: #6affdc;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.repliqueCh02.alt span {
+  color: #ff5f9e;
+}
+
+@supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    section.Cha02 {
+      height: 400vh;
+      overflow: clip;
+      view-timeline-name: --chapitre-deux;
+      view-timeline-axis: block;
+    }
+
+    div.imagesCh02 {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 0;
+      overflow: clip;
+    }
+
+    .souvenirCh02 {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      min-height: 0;
+      opacity: 0;
+      animation: ch02-souvenir linear both;
+      animation-timeline: --chapitre-deux;
+      animation-range: contain var(--debut) contain var(--fin);
+    }
+
+    .souvenir-un { --debut: 0%; --fin: 33.3333%; }
+    .souvenir-deux { --debut: 36.5333%; --fin: 66.6667%; }
+    .souvenir-trois { --debut: 69.8667%; --fin: 100%; }
+
+    .Cha02 .souvenirCh02 .personnageCh02 {
+      opacity: 0;
+      animation: ch02-personnage linear both;
+      animation-timeline: --chapitre-deux;
+      animation-range: contain var(--debut) contain var(--fin);
+    }
+
+    .repliqueCh02 {
+      animation: ch02-replique ease-out both;
+      animation-timeline: --chapitre-deux;
+      animation-range:
+        contain calc(var(--debut) + 2%)
+        contain calc(var(--debut) + 5%);
+    }
+
+    .repliqueCh02.alt {
+      animation-name: ch02-replique-droite;
+    }
+  }
+}
+
+@keyframes ch02-souvenir {
+  0% { opacity: 0; transform: scale(1.04); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
+
+@keyframes ch02-personnage {
+  0%, 3% { opacity: 0; }
+  10%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ch02-replique {
+  from { opacity: 0; transform: translateX(-45px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ch02-replique-droite {
+  from { opacity: 0; transform: translateX(45px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .souvenirCh02 {
+    padding: 4vh 5%;
+  }
+
+  .Cha02 .souvenirCh02 .personnageCh02 {
+    right: 2%;
+    width: 48%;
+    height: 78%;
+  }
+
+  .parolesCh02 {
+    width: 100%;
+  }
+
+  @supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
+    @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+      .Cha02 .souvenirCh02 .personnageCh02 {
+        width: 68%;
+      }
+    }
+  }
+
+  .repliqueCh02 {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.87rem;
+  }
+}
