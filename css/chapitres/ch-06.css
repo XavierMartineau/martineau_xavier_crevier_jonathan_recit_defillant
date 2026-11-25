@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Chapitre 06 — Base & fallback (au-dessus de l'interface de navigation)
+   Chapitre 06 — Base & fallback (scène unique, personnage Johnny)
    ========================================================================== */
 .Cha06 {
   display: block;
@@ -38,7 +38,7 @@
   background: var(--couleur-fond, #090a0f);
 }
 
-/* Surcharge du position:absolute / object-fit:cover commun pour les fonds */
+/* Surcharge du position:absolute / object-fit:cover commun pour le décor */
 .Cha06 .imagesCh06 .fondCh06 {
   position: absolute;
   inset: 0;
@@ -61,7 +61,7 @@
     linear-gradient(0deg, rgba(10, 7, 24, 0.72), transparent 70%);
 }
 
-/* Surcharge du style commun .imagesCh img pour garder le personnage détouré */
+/* Surcharge du style commun .imagesCh img pour garder Johnny détouré */
 .Cha06 .imagesCh06 .personnageCh06 {
   position: absolute;
   inset: auto 3% var(--hauteur-navigation, 8rem) auto;
@@ -73,13 +73,11 @@
   pointer-events: none;
 }
 
-.Cha06 .imagesCh06 .personnageCh06.portrait-johnny {
-  right: 51%;
-}
-
 .parolesCh06 {
   position: relative;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
   width: min(48%, 35rem);
 }
 
@@ -112,24 +110,14 @@
   letter-spacing: 0.04em;
 }
 
-.repliqueCh06.alt {
-  margin-left: 1.5rem;
-  color: #f8edff;
-  background: rgba(35, 18, 47, 0.94);
-  border-left-color: #e2a2ff;
-}
-
-.repliqueCh06.alt span {
-  color: #e2a2ff;
-}
-
 /* ==========================================================================
-   Version pilotée au scroll (Scroll-driven animations)
+   Version pilotée au scroll (répliques successives cumulatives)
    ========================================================================== */
 @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
     .Cha06 {
-      height: 1800vh;
+      /* Hauteur de défilement proportionnée aux répliques successives */
+      height: 1200vh;
       overflow: clip;
       view-timeline-name: --chapitre-six;
       view-timeline-axis: block;
@@ -138,7 +126,8 @@
     .Cha06 .imagesCh06 {
       position: sticky;
       top: 0;
-      display: block;
+      display: flex;
+      align-items: flex-end;
       height: calc(100vh - var(--hauteur-navigation, 8rem));
       height: calc(100svh - var(--hauteur-navigation, 8rem));
       min-height: 0;
@@ -146,73 +135,40 @@
     }
 
     .souvenirCh06 {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
+      position: relative;
       height: 100%;
-      min-height: 0;
+      min-height: 100%;
       padding-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
-      opacity: 0;
-      animation: ch06-scene linear both;
-      animation-timeline: --chapitre-six;
-      animation-range: contain var(--debut) contain var(--fin);
-    }
-
-    .souvenir-un {
-      --debut: 0%;
-      --fin: 33.3333%;
-    }
-
-    .souvenir-deux {
-      --debut: 33.3333%;
-      --fin: 66.6667%;
-    }
-
-    .souvenir-trois {
-      --debut: 66.6667%;
-      --fin: 100%;
     }
 
     .Cha06 .imagesCh06 .personnageCh06 {
       bottom: 0;
       height: 86%;
-      opacity: 0;
-      animation: ch06-perso-reponse linear both;
-      animation-timeline: --chapitre-six;
-      animation-range: contain var(--debut) contain calc(var(--debut) + 10%);
     }
 
-    .Cha06 .imagesCh06 .personnageCh06.portrait-johnny {
-      right: 3%;
-    }
-
-    .souvenir-un .portrait-johnny,
-    .souvenir-trois .portrait-johnny,
-    .souvenir-deux .portrait-alt {
-      animation-name: ch06-perso-premier;
-    }
-
+    /* Les répliques apparaissent les unes après les autres et restent visibles */
     .repliqueCh06 {
       opacity: 0;
-      animation: ch06-replique-gauche ease-out both;
+      transform: translate3d(-36px, 14px, 0);
+      animation: ch06-replique-cumul ease-out both;
       animation-timeline: --chapitre-six;
-      animation-range:
-        contain calc(var(--debut) + var(--apparition))
-        contain calc(var(--debut) + var(--apparition) + 1.5%);
     }
 
-    .repliqueCh06.alt,
+    .repliqueCh06:nth-of-type(1) {
+      animation-range: contain 8% contain 24%;
+    }
+
     .repliqueCh06:nth-of-type(2) {
-      --apparition: 5%;
-      animation-name: ch06-replique-droite;
+      animation-range: contain 34% contain 50%;
     }
 
-    .souvenirCh06 .repliqueCh06:first-of-type {
-      --apparition: 2%;
+    .repliqueCh06:nth-of-type(3) {
+      animation-range: contain 60% contain 76%;
     }
 
-    .souvenirCh06 .repliqueCh06:nth-of-type(3) {
-      --apparition: 8%;
+    /* Si tu ajoutes d'autres répliques (.repliqueCh06), elles s'enchaînent automatiquement */
+    .repliqueCh06:nth-of-type(4) {
+      animation-range: contain 78% contain 92%;
     }
   }
 }
@@ -220,54 +176,15 @@
 /* ==========================================================================
    Keyframes
    ========================================================================== */
-@keyframes ch06-scene {
-  0% {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-  12%, 86% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-}
-
-@keyframes ch06-replique-gauche {
+@keyframes ch06-replique-cumul {
   from {
     opacity: 0;
-    transform: translate3d(-45px, 0, 0);
+    transform: translate3d(-36px, 14px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-}
-
-@keyframes ch06-replique-droite {
-  from {
-    opacity: 0;
-    transform: translate3d(45px, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes ch06-perso-premier {
-  0%, 19% { opacity: 0; }
-  20%, 49% { opacity: 1; }
-  50%, 79% { opacity: 0; }
-  80%, 100% { opacity: 1; }
-}
-
-@keyframes ch06-perso-reponse {
-  0%, 49% { opacity: 0; }
-  50%, 79% { opacity: 1; }
-  80%, 100% { opacity: 0; }
 }
 
 /* ==========================================================================
@@ -281,12 +198,8 @@
 
   .Cha06 .imagesCh06 .personnageCh06 {
     right: 2%;
-    width: 48%;
+    width: 58%;
     height: 78%;
-  }
-
-  .Cha06 .imagesCh06 .personnageCh06.portrait-johnny {
-    right: 50%;
   }
 
   .parolesCh06 {
@@ -297,19 +210,12 @@
     padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
   }
-
-  .repliqueCh06.alt {
-    margin-left: 0.75rem;
-  }
 }
 
 @media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
     .Cha06 .imagesCh06 .personnageCh06 {
       width: 68%;
-    }
-
-    .Cha06 .imagesCh06 .personnageCh06.portrait-johnny {
       right: 2%;
     }
   }
