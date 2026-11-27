@@ -1,55 +1,44 @@
-const section = document.getElementById("Chap00");
-const scene = section?.querySelector(".imagesCh00");
-const video = section?.querySelector("#prologue-video");
-const texts = section?.querySelectorAll(".prologue-texte");
+// ============================================================================
+// chapitre_0.js — Prologue : vidéo de fond + titres + textes
+// ============================================================================
 
-if (!section || !scene || !(video instanceof HTMLVideoElement) || !texts?.length) {
-  throw new Error("Les éléments du prologue sont introuvables.");
+export function createMedia(chapter) {
+  const m = chapter.medias[0];
+
+  const wrap = document.createElement("div");
+  wrap.className = "imagesCh imagesCh00";
+
+  wrap.innerHTML = `
+    <video id="prologue-video" class="imageCh0001 layer-bg"
+      autoplay loop muted playsinline preload="auto"
+      poster="${m.poster}" role="img" aria-label="${m.alt}">
+      <source src="${m.src}" type="video/mp4" />
+    </video>
+    <div class="chapter-content contentCh00">
+      <div class="prologue-titre">
+        <h1 class="chapter-title Title00">${chapter.titre}</h1>
+        <p>${chapter.texte[0]}</p>
+      </div>
+      <div class="prologue-textes">
+        ${chapter.texte
+          .slice(1)
+          .map((t) => `<div class="prologue-texte"><p>${t}</p></div>`)
+          .join("")}
+      </div>
+    </div>`;
+  return wrap;
 }
 
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let frameRequest = 0;
-
-function updateFromScroll() {
-  frameRequest = 0;
-  if (motion.matches) {
-    texts.forEach((text) => {
-      text.style.opacity = "";
-      text.style.transform = "";
-    });
-    return;
-  }
-
-  const distance = section.offsetHeight - scene.offsetHeight;
-  const progress = distance > 0
-    ? Math.min(Math.max(-section.getBoundingClientRect().top / distance, 0), 1)
-    : 0;
-  texts.forEach((text, index) => {
-    const reveal = Math.min(Math.max((progress - 0.08 - index * 0.25) / 0.2, 0), 1);
-    text.style.opacity = String(reveal);
-    text.style.transform = `translateX(${(1 - reveal) * 100}px)`;
-  });
-}
-
-function requestUpdate() {
-  if (!frameRequest) {
-    frameRequest = window.requestAnimationFrame(updateFromScroll);
-  }
-}
-
-function updateMotionPreference() {
-  if (motion.matches) {
-    video.pause();
-    video.currentTime = 0;
-  } else {
-    video.play().catch((error) => {
-      console.error("La vidéo du prologue ne peut pas être lancée :", error);
+export function animate(section) {
+  // Met la vidéo en pause quand le chapitre sort de l'écran
+  const v = section.querySelector("video");
+  if (v && window.ScrollTrigger) {
+    window.ScrollTrigger.create({
+      trigger: section,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) =>
+        self.isActive ? v.play().catch(() => {}) : v.pause(),
     });
   }
-  requestUpdate();
 }
-
-window.addEventListener("scroll", requestUpdate, { passive: true });
-window.addEventListener("resize", requestUpdate);
-motion.addEventListener("change", updateMotionPreference);
-updateMotionPreference();

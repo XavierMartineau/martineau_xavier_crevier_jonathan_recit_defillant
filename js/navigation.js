@@ -1,131 +1,139 @@
-const chapters = Array.from(document.querySelectorAll("#recit > .chapter"));
-const chapterLinks = Array.from(
-  document.querySelectorAll("[data-chapter-link]"),
-);
+// ============================================================================
+// navigation.js — Nav des chapitres + barre de progression
+// S'initialise dès que main.js a injecté les chapitres dans #recit
+// (les chapitres étant construits après un fetch, on ne peut PAS lire le DOM
+// immédiatement : on attend l'injection via MutationObserver).
+// ============================================================================
+
+const recit = document.querySelector("#recit");
+const chapterLinks = Array.from(document.querySelectorAll("[data-chapter-link]"));
 const readingHeader = document.querySelector(".reading-header");
 
-if (readingHeader) {
-  function updateReadingHeaderHeight() {
-    document.documentElement.style.setProperty(
-      "--hauteur-navigation",
-      `${readingHeader.getBoundingClientRect().height}px`,
-    );
-  }
+const currentChapter = document.querySelector("#chapter-current");
+const currentChapterTitle = document.querySelector("#chapter-title");
+const progressRow = document.querySelector(".reading-progress-row");
+const progressBar = document.querySelector("#reading-progress");
+const progressFill = progressBar?.querySelector(".reading-progress__fill");
 
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(updateReadingHeaderHeight).observe(readingHeader, {
-      box: "border-box",
-    });
-  }
-  window.addEventListener("resize", updateReadingHeaderHeight);
-  updateReadingHeaderHeight();
+let scheduled = false;
+let chapters = [];
+
+// ---------------------------------------------------------------------------
+// Hauteur du header exposée en variable CSS (pour les ancres / offsets)
+// ---------------------------------------------------------------------------
+function updateReadingHeaderHeight() {
+  if (!readingHeader) return;
+  document.documentElement.style.setProperty(
+    "--hauteur-navigation",
+    `${readingHeader.getBoundingClientRect().height}px`,
+  );
 }
 
-if (chapters.length && chapterLinks.length) {
-  let scheduled = false;
+// ---------------------------------------------------------------------------
+// Chapitre actif : celui qui traverse le milieu du viewport
+// ---------------------------------------------------------------------------
+function getActiveIndex() {
+  const middle = window.innerHeight / 2;
 
-  // NAVIGATION DES CHAPITRES : met en évidence le lien du chapitre actif.
-  function updateChapterLinks(activeIndex) {
-    chapterLinks.forEach((link, index) => {
-      if (index === activeIndex) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
+  let index = chapters.findIndex((chapter) => {
+    const b = chapter.getBoundingClientRect();
+    return b.top <= middle && b.bottom > middle;
+  });
+
+  if (index === -1) {
+    index =
+      window.scrollY < chapters[0].offsetTop ? 0 : chapters.length - 1;
+  }
+  return index;
+}
+
+// ---------------------------------------------------------------------------
+// Mise à jour unique : liens actifs + label + couleur + progression
+// ---------------------------------------------------------------------------
+function update() {
+  scheduled = false;
+  if (!chapters.length) return;
+
+  const index = getActiveIndex();
+
+  // 1. Lien actif dans la nav
+  chapterLinks.forEach((link, i) => {
+    if (i === index) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+
+  // 2. Label du chapitre courant + couleur
+  const link = chapterLinks[index];
+  if (link) {
+    if (currentChapter) currentChapter.textContent = String(index);
+    if (currentChapterTitle) {
+      currentChapterTitle.textContent =
+        link.querySelector(".chapter-nav__label")?.textContent ?? "";
+    }
+    if (progressRow) {
+      const color = getComputedStyle(link).getPropertyValue("--chapter-color");
+      progressRow.style.setProperty("--chapter-color", color.trim());
+    }
   }
 
-  function updateNavigation() {
-    scheduled = false;
-    const viewportMiddle = window.innerHeight / 2;
-    let activeIndex = chapters.findIndex((chapter) => {
-      const bounds = chapter.getBoundingClientRect();
-      return bounds.top <= viewportMiddle && bounds.bottom > viewportMiddle;
-    });
+  // 3. Barre de progression globale
+  if (progressBar && progressFill) {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0
+      ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+      : 0;
 
-    if (activeIndex === -1) {
-      activeIndex =
-        window.scrollY < chapters[0].offsetTop ? 0 : chapters.length - 1;
-    }
-
-    updateChapterLinks(activeIndex);
+    progressBar.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    progressFill.style.setProperty("--reading-progress", String(progress));
   }
+}
 
-  function scheduleUpdate() {
-    if (!scheduled) {
-      scheduled = true;
-      window.requestAnimationFrame(updateNavigation);
+// Throttle : un seul calcul par frame d'animation
+function scheduleUpdate() {
+  if (!scheduled) {
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Initialisation — appelée quand les chapitres existent dans le DOM
+// ---------------------------------------------------------------------------
+function init() {
+  chapters = Array.from(recit.querySelectorAll(":scope > .chapter"));
+
+  if (!chapters.length || chapterLinks.length !== chapters.length) return false;
+
+  // Hauteur du header (recalculée au resize)
+  if (readingHeader) {
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(updateReadingHeaderHeight).observe(readingHeader, {
+        box: "border-box",
+      });
     }
+    updateReadingHeaderHeight();
   }
 
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
-  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("resize", () => {
+    updateReadingHeaderHeight();
+    scheduleUpdate();
+  });
   window.addEventListener("load", scheduleUpdate, { once: true });
-  updateNavigation();
+  update();
+  return true;
 }
 
-// DÉBUT barre de progression
-{
-  const sections = Array.from(document.querySelectorAll("#recit > .chapter"));
-  const links = Array.from(document.querySelectorAll("[data-chapter-link]"));
-  const currentChapter = document.querySelector("#chapter-current");
-  const currentChapterTitle = document.querySelector("#chapter-title");
-  const progressRow = document.querySelector(".reading-progress-row");
-  const progressBar = document.querySelector("#reading-progress");
-  const progressFill = progressBar?.querySelector(".reading-progress__fill");
-
-  if (
-    sections.length &&
-    links.length === sections.length &&
-    currentChapter &&
-    currentChapterTitle &&
-    progressRow &&
-    progressBar &&
-    progressFill
-  ) {
-    let scheduled = false;
-
-    function updateProgressBar() {
-      scheduled = false;
-      const viewportMiddle = window.innerHeight / 2;
-      let activeIndex = sections.findIndex((section) => {
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= viewportMiddle && bounds.bottom > viewportMiddle;
-      });
-
-      if (activeIndex === -1) {
-        activeIndex = window.scrollY < sections[0].offsetTop ? 0 : sections.length - 1;
-      }
-
-      currentChapter.textContent = String(activeIndex);
-      currentChapterTitle.textContent =
-        links[activeIndex].querySelector(".chapter-nav__label").textContent;
-      const chapterColor = getComputedStyle(links[activeIndex])
-        .getPropertyValue("--chapter-color");
-      progressRow.style.setProperty("--chapter-color", chapterColor.trim());
-
-      const scrollableHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollableHeight > 0
-        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
-        : 0;
-
-      progressBar.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
-      progressFill.style.setProperty("--reading-progress", String(progress));
-    }
-
-    function scheduleProgressUpdate() {
-      if (!scheduled) {
-        scheduled = true;
-        window.requestAnimationFrame(updateProgressBar);
-      }
-    }
-
-    window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
-    window.addEventListener("resize", scheduleProgressUpdate);
-    window.addEventListener("load", scheduleProgressUpdate, { once: true });
-    updateProgressBar();
+// ---------------------------------------------------------------------------
+// Attente de l'injection des chapitres par main.js
+// ---------------------------------------------------------------------------
+if (recit) {
+  // Cas 1 : les chapitres sont déjà là (script rechargé, cache, etc.)
+  if (!init()) {
+    // Cas 2 : on attend que main.js les injecte
+    const observer = new MutationObserver(() => {
+      if (init()) observer.disconnect();
+    });
+    observer.observe(recit, { childList: true });
   }
 }
-// FIN barre de progression
-
