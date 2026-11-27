@@ -38,6 +38,17 @@ ne contient pas de frame 41 : la transition relie les images 40 et 42.
 La navigation et la barre de progression restent en bas de l'écran. Les scènes
 épinglées réservent leur hauteur pour garder les dialogues au-dessus des commandes.
 
+## Contenu des chapitres
+
+Les titres et identifiants viennent de `data/data.json`. Les modules de
+`js/chapitres/` fournissent les textes et médias repris de la phase 1 ; leurs
+animations restent définies dans les feuilles CSS des chapitres.
+Les paragraphes du JSON sont également affichés avant ces contenus.
+
+GSAP et ScrollTrigger sont chargés depuis jsDelivr : une connexion Internet
+est nécessaire. L'animation globale est désactivée en mode mouvement réduit ;
+sinon, elle anime les titres, textes et médias au défilement.
+
 ## Animation du chapitre 3
 
 Le verre et les lunettes utilisent cinq planches WebP transparentes extraites
