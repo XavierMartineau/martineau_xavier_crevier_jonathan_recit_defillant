@@ -17,7 +17,10 @@ const chapterModules = [ch00, ch01, ch02, ch03, ch04, ch05, ch06];
 
 // Fonction pour simuler le chargement du JSON (ou fetch ton fichier .json ici)
 async function loadChapters() {
-  const response = await fetch("chemin/vers/ton/fichier.json");
+  const response = await fetch("data/data.json");
+  if (!response.ok) {
+    throw new Error(`Impossible de charger data/data.json (${response.status})`);
+  }
   return await response.json();
 }
 
