@@ -28,45 +28,16 @@ function buildDialogue(d, classe) {
 
 function buildScrollFrames(media) {
   const wrap = document.createElement("div");
-  wrap.className = "scroll-anim" + (media.classe ? " " + media.classe : "");
+  wrap.className = media.classe;
   wrap.setAttribute("role", "img");
   wrap.setAttribute("aria-label", media.alt || "");
 
   for (let i = 0; i < media.nombre_images; i++) {
-    const img = document.createElement("img");
-    img.className = "scroll-frame malorian-pose pose-" + SUFFIXES[i];
-    img.src =
-      media.dossier +
-      (media.prefixe || "") +
-      String(i + 1) +
-      (media.suffixe || "") +
-      (media.extension || ".png");
-    img.alt = "";
-    img.loading = "lazy";
-    wrap.appendChild(img);
+    const pose = document.createElement("div");
+    pose.className = "malorian-pose pose-" + SUFFIXES[i];
+    wrap.appendChild(pose);
   }
   return wrap;
-}
-
-function animateScrollFrames(container) {
-  if (!(window.gsap && window.ScrollTrigger)) return;
-  const frames = container.querySelectorAll(".scroll-frame");
-  if (!frames.length) return;
-
-  window.ScrollTrigger.create({
-    trigger: container,
-    start: "top top",
-    end: "+=" + frames.length * 25 + "%",
-    pin: true,
-    scrub: true,
-    onUpdate(self) {
-      const i = Math.min(
-        frames.length - 1,
-        Math.round(self.progress * (frames.length - 1)),
-      );
-      frames.forEach((f, idx) => f.classList.toggle("active", idx === i));
-    },
-  });
 }
 
 export function createMedia(chapter) {
@@ -114,9 +85,4 @@ export function createMedia(chapter) {
   });
 
   return wrap;
-}
-
-export function animate(section) {
-  const cont = section.querySelector(".scroll-anim");
-  if (cont) animateScrollFrames(cont);
 }

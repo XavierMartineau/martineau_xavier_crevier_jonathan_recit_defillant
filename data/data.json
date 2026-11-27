@@ -186,7 +186,7 @@
         {
           "id": "tournee",
           "titre": true,
-          "fond": { "src": "assets/images/scene_04/Background_01.png", "alt": "Vue de Night City sous les néons" },
+          "fond": { "src": "assets/images/scene_04/Background_02.png", "alt": "Vue de Night City sous les néons" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai tournait de salle en salle, et à chaque concert la foule grossissait. Night City commençait à entendre notre nom." },
@@ -206,7 +206,7 @@
         },
         {
           "id": "decision",
-          "fond": { "src": "assets/images/scene_04/Background_01.png", "alt": "La tour Arasaka à l'horizon de Night City" },
+          "fond": { "src": "assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp", "alt": "La tour Arasaka à l'horizon de Night City" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "On a arrêté de jouer pour répondre à ceux qui nous menaçaient. La guerre n'était plus une métaphore." },
@@ -263,7 +263,6 @@
       {
         "type": "scroll_animation",
         "classe": "imageCh0505",
-        "dossier": "assets/images/scene_05/malorian/",
         "alt": "Le pistolet Malorian Arms 3516 de Johnny Silverhand tourne sur lui-même",
         "nombre_images": 4
       }

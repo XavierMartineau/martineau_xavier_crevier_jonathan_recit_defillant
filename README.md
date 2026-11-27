@@ -40,14 +40,14 @@ La navigation et la barre de progression restent en bas de l'écran. Les scènes
 
 ## Contenu des chapitres
 
-Les titres et identifiants viennent de `data/data.json`. Les modules de
-`js/chapitres/` fournissent les textes et médias repris de la phase 1 ; leurs
-animations restent définies dans les feuilles CSS des chapitres.
-Les paragraphes du JSON sont également affichés avant ces contenus.
+Les titres, textes, médias et identifiants viennent de `data/data.json`. Les
+modules de `js/chapitre/` construisent les scènes et les feuilles CSS des
+chapitres pilotent leurs animations.
 
-GSAP et ScrollTrigger sont chargés depuis jsDelivr : une connexion Internet
-est nécessaire. L'animation globale est désactivée en mode mouvement réduit ;
-sinon, elle anime les titres, textes et médias au défilement.
+GSAP et ScrollTrigger sont chargés depuis jsDelivr pour les effets de
+défilement complémentaires : une connexion Internet est nécessaire pour ces
+effets. Le contenu et les animations CSS restent disponibles sans GSAP. Les
+animations au défilement sont désactivées en mode mouvement réduit.
 
 ## Animation du chapitre 3
 

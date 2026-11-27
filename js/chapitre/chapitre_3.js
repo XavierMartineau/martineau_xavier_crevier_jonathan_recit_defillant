@@ -71,7 +71,7 @@ export function createMedia(chapter) {
   const wrap = document.createElement("div");
   wrap.className = `imagesCh imagesCh0${N}`;
   wrap.appendChild(buildVerre());
-  chapter.contenu.plans.forEach((plan, i) =>
+  chapter.medias.filter((media) => media.type === "souvenir").forEach((plan, i) =>
     wrap.appendChild(buildSouvenir(chapter, plan, SUFFIXES[i] ?? String(i + 1))),
   );
   return wrap;

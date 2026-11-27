@@ -43,7 +43,10 @@ export function createMedia(chapter) {
   });
 
   bloc.appendChild(paroles);
-  return bloc;
+  const wrap = document.createElement("div");
+  wrap.className = `imagesCh imagesCh0${N}`;
+  wrap.appendChild(bloc);
+  return wrap;
 }
 
 export function animate(section) {

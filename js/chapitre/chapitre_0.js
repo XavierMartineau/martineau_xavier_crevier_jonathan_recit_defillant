@@ -38,7 +38,9 @@ export function animate(section) {
       start: "top bottom",
       end: "bottom top",
       onToggle: (self) =>
-        self.isActive ? v.play().catch(() => {}) : v.pause(),
+        self.isActive
+          ? v.play().catch((error) => console.warn("Lecture de la vidéo impossible :", error))
+          : v.pause(),
     });
   }
 }

@@ -1,5 +1,5 @@
 // ============================================================================
-// chapitre_1.js — Fond + animation de Johnny (46 frames) pilotée au scroll
+// chapitre_1.js — Fond + animation de Johnny pilotée au scroll
 // ============================================================================
 
 function blocTexte(classe, titre, paragraphes) {
@@ -21,18 +21,22 @@ function blocTexte(classe, titre, paragraphes) {
 
 function buildScrollFrames(media) {
   const wrap = document.createElement("div");
-  wrap.className = "scroll-anim imageCh0102";
+  wrap.className = "imageCh0102";
   wrap.setAttribute("role", "img");
   wrap.setAttribute("aria-label", media.alt || "");
 
   for (let i = 0; i < media.nombre_images; i++) {
+    if (i === 41) continue;
     const img = document.createElement("img");
-    img.className = "scroll-frame johnny-frame" + (i === 0 ? " premiere" : "");
-    img.style.setProperty("--frame", String(i));
+    const frame = i > 41 ? i - 1 : i;
+    img.className = "johnny-frame" +
+      (i === 0 ? " premiere" : "") +
+      (i === media.nombre_images - 1 ? " derniere" : "");
+    img.style.setProperty("--frame", String(frame));
     img.src =
       media.dossier +
       media.prefixe +
-      String(i) +
+      String(i).padStart(2, "0") +
       (media.suffixe || "") +
       (media.extension || ".png");
     img.alt = "";
@@ -40,27 +44,6 @@ function buildScrollFrames(media) {
     wrap.appendChild(img);
   }
   return wrap;
-}
-
-function animateScrollFrames(container) {
-  if (!(window.gsap && window.ScrollTrigger)) return;
-  const frames = container.querySelectorAll(".scroll-frame");
-  if (!frames.length) return;
-
-  window.ScrollTrigger.create({
-    trigger: container,
-    start: "top top",
-    end: "+=" + frames.length * 25 + "%",
-    pin: true,
-    scrub: true,
-    onUpdate(self) {
-      const i = Math.min(
-        frames.length - 1,
-        Math.round(self.progress * (frames.length - 1)),
-      );
-      frames.forEach((f, idx) => f.classList.toggle("active", idx === i));
-    },
-  });
 }
 
 export function createMedia(chapter) {
@@ -88,9 +71,4 @@ export function createMedia(chapter) {
   if (scroll) wrap.appendChild(buildScrollFrames(scroll));
 
   return wrap;
-}
-
-export function animate(section) {
-  const cont = section.querySelector(".scroll-anim");
-  if (cont) animateScrollFrames(cont);
 }
