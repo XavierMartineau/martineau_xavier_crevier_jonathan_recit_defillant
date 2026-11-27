@@ -1,149 +1,345 @@
 [
   {
-    "id": "chapitre_0",
+    "id": "Chap00",
     "numero": 0,
-    "titre": "Menu Principal",
+    "titre": "Avant le premier souvenir",
     "responsable": "Xavier",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "texte": [
+      "Night City s'éveille dans un déluge de néons.",
+      "Johnny se tient au-dessus de son propre cadavre et s'apprête à raconter une histoire fictive de sa vie.",
+      "Derrière les lumières de la ville se cachent des souvenirs, des rencontres et des choix impossibles à oublier.",
+      "Défile pour suivre Johnny à travers son récit, un souvenir à la fois."
+    ],
     "medias": [
       {
-        "type": "scroll_animation",
-        "dossier": "assets/images/scene_00/menu_principal/",
-        "prefixe": "frame_",
-        "extension": ".webp",
-        "nombre_images": 180,
-        "alt": "Animation du menu principal cyberpunk"
+        "type": "video",
+        "src": "assets/video/scene_0/Intro-acceuil-v2.mp4",
+        "poster": "assets/images/scene_00/menu_principal/frame_000006.webp",
+        "alt": "Séquence d'ouverture aux néons de Night City"
       }
     ]
   },
   {
-    "id": "chapitre_1",
+    "id": "Chap01",
     "numero": 1,
     "titre": "Laisse-moi te raconter une histoire",
     "responsable": "Xavier",
-    "texte": ["..."],
+    "texte": [
+      "Johnny vient d'arriver sur le lieu de sa mort. Il se penche au-dessus de son propre corps et le regarde en silence.",
+      "Puis il prend la parole. Son récit fictif remonte le fil de sa vie et de ses choix, un souvenir après l'autre.",
+      "Il relève la tête, retire ses lunettes, et le souvenir s'ouvre devant nous : plonge dans son regard."
+    ],
     "medias": [
       {
         "type": "image",
+        "classe": "imageCh0101",
         "src": "assets/images/scene_01/Fond.webp",
-        "alt": "Fond de la scène 1"
+        "alt": "Pylône électrique sous le ciel nocturne"
       },
       {
         "type": "scroll_animation",
         "dossier": "assets/images/scene_01/johny-silver glass/",
         "prefixe": "frame_",
         "suffixe": "_delay-0.07s",
-        "extension": ".webp",
+        "extension": ".png",
         "nombre_images": 46,
-        "alt": "Animation de Johnny avec ses lunettes"
+        "alt": "Johnny Silverhand apparaît dans la séquence"
       }
     ]
   },
   {
-    "id": "chapitre_2",
+    "id": "Chap02",
     "numero": 2,
     "titre": "Le band",
     "responsable": "Jonathan",
-    "texte": ["..."],
     "contenu": {
       "plans": [
         {
-          "id": "...",
-          "texte": "Un éclair déchire le ciel.",
-          "media": {
-            "src": "assets/images/scene_02/Fond.webp",
-            "alt": "Un éclair zèbre le ciel"
-          }
+          "id": "concert",
+          "titre": true,
+          "fond": { "src": "assets/images/scene_02/Background_06.png", "alt": "Scène de concert avec Johnny sur scène" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "repliques": [
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Les amplis hurlent et la foule frappe le sol en rythme. Je prends la scène comme un champ de bataille." }
+          ]
         },
         {
-          "id": "...",
-          "texte": "...",
-          "media": {
-            "src": "assets/images/scene_02/Fond.webp",
-            "alt": "Un bateau secoué par les vagues"
-          }
+          "id": "lumieres",
+          "fond": { "src": "assets/images/scene_02/Background_06.png", "alt": "Lumières rouges et fumée du concert" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" },
+          "repliques": [
+            { "auteur": "alt", "nom": "Alt", "texte": "Entre les lumières rouges et les éclats de fumée, le concert devient une déclaration de guerre contre Night City." }
+          ]
+        },
+        {
+          "id": "instruments",
+          "fond": { "src": "assets/images/scene_02/Background_08.png", "alt": "Vitrine d'instruments du groupe" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "repliques": [
+            { "auteur": "johnny", "nom": "Johnny", "texte": "À gauche et à droite, les visages qui m'entourent me rappellent que cette nuit va laisser une cicatrice dans chaque souvenir." }
+          ]
         }
       ]
     }
   },
   {
-    "id": "chapitre_3",
+    "id": "Chap03",
     "numero": 3,
-    "titre": "L'Afterlife",
+    "titre": "Alt",
     "responsable": "Xavier",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
     "medias": [
+      { "type": "verre" },
       {
-        "type": "dossier_scene",
-        "src": "assets/images/scene_03/",
-        "alt": "Tous les éléments de la scène Afterlife"
+        "type": "souvenir",
+        "titre": true,
+        "id": "un",
+        "fond": { "src": "assets/images/scene_03/Afterlife-bar.png", "alt": "L'entrée de l'Afterlife à Night City" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Night City brillait dehors. Moi, je cherchais juste un endroit où oublier le bruit." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Tu faisais assez de bruit pour qu'on te remarque, même sans ta guitare." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Et toi, tu m'as regardé comme si tu savais déjà que je n'avais pas toutes les réponses." }
+        ]
+      },
+      {
+        "type": "souvenir",
+        "id": "deux",
+        "fond": { "src": "assets/images/scene_03/Atlentis.png", "alt": "Le comptoir du bar The Atlantis" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "alt", "nom": "Alt", "texte": "Je voulais simplement prendre un verre. Puis tu t'es installé à côté de moi." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "J'avais une réplique toute prête. Elle s'est évaporée dès que tu as commencé à parler." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Pour une fois, tu as écouté. C'est peut-être ça qui m'a donné envie de rester." }
+        ]
+      },
+      {
+        "type": "souvenir",
+        "id": "trois",
+        "fond": { "src": "assets/images/scene_03/LizzBar.png", "alt": "Les néons du Lizzie's Bar" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Les néons se reflétaient dans nos verres, et la conversation refusait de s'arrêter." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Tu parlais de liberté comme si une chanson pouvait changer toute la ville." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Peut-être que j'y croyais. Toi, tu voulais savoir ce qu'on ferait après la dernière note." }
+        ]
+      },
+      {
+        "type": "souvenir",
+        "id": "quatre",
+        "fond": { "src": "assets/images/scene_03/Background_11.png", "alt": "La façade illuminée du Lizzie's Bar" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "alt", "nom": "Alt", "texte": "Dans le réseau, je voyais des portes que les corporations préféraient garder fermées." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Je ne comprenais pas tout ton travail, mais je reconnaissais cette envie de repousser les limites." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Alors je t'ai raconté ce que je pouvais, et tu as cessé de prétendre tout savoir." }
+        ]
+      },
+      {
+        "type": "souvenir",
+        "id": "cinq",
+        "fond": { "src": "assets/images/scene_03/Afterlife_Drink.webp", "alt": "Un verre servi au comptoir de l'Afterlife" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Je t'ai offert mon verre préféré. Je pensais t'impressionner avec le piment." },
+          { "auteur": "alt", "nom": "Alt", "texte": "J'ai ri, puis j'y ai goûté. Tu avais l'air surpris que je te laisse une chance." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Autour de nous, le bar continuait à vivre. Pour une fois, je n'étais pas pressé de partir." }
+        ]
+      },
+      {
+        "type": "souvenir",
+        "id": "six",
+        "fond": { "src": "assets/images/scene_03/Afterlife.png", "alt": "L'intérieur du bar Afterlife" },
+        "portraits": [
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+        ],
+        "repliques": [
+          { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture, sans savoir où cette rencontre nous mènerait." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Je me souviens de ton rire et de la lumière sur ton visage quand on est sortis." },
+          { "auteur": "alt", "nom": "Alt", "texte": "On ne pouvait pas prévoir la suite. Cette nuit-là, on avait encore le temps de se découvrir." }
+        ]
       }
     ]
   },
-   {
-    "id": "chapitre_4",
-    "numero": 2,
-    "titre": "La sédition",
+  {
+    "id": "Chap04",
+    "numero": 4,
+    "titre": "Avant la tour",
     "responsable": "Jonathan",
-    "texte": ["..."],
     "contenu": {
       "plans": [
         {
-          "id": "...",
-          "texte": "Un éclair déchire le ciel.",
-          "media": {
-            "src": "assets/images/scene_04/Fond.webp",
-            "alt": "Un éclair zèbre le ciel"
-          }
+          "id": "tournee",
+          "titre": true,
+          "fond": { "src": "assets/images/scene_04/Background_01.png", "alt": "Vue de Night City sous les néons" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "repliques": [
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai tournait de salle en salle, et à chaque concert la foule grossissait. Night City commençait à entendre notre nom." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Ton nom, surtout. Les affiches étaient à ta gloire, les ennuis aussi." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je croyais qu'on chantait pour changer les choses. En réalité, on préparait la ville à autre chose." }
+          ]
         },
         {
-          "id": "...",
-          "texte": "...",
-          "media": {
-            "src": "assets/images/scene_04/Fond.webp",
-            "alt": "Un bateau secoué par les vagues"
-          }
+          "id": "corpos",
+          "fond": { "src": "assets/images/scene_04/Background_02.png", "alt": "Rues sombres de Night City plongées dans la brume" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" },
+          "repliques": [
+            { "auteur": "alt", "nom": "Alt", "texte": "Les corpos ont commencé à s'intéresser de près. Nos contrats ont disparu, nos contacts ont coupé." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Kang Tao, Militech, Arasaka… peu importe le logo, c'était la même main sur nos épaules." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Ce soir-là, j'ai compris que la musique ne serait plus jamais notre seul champ de bataille." }
+          ]
+        },
+        {
+          "id": "decision",
+          "fond": { "src": "assets/images/scene_04/Background_01.png", "alt": "La tour Arasaka à l'horizon de Night City" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "repliques": [
+            { "auteur": "johnny", "nom": "Johnny", "texte": "On a arrêté de jouer pour répondre à ceux qui nous menaçaient. La guerre n'était plus une métaphore." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Si tu descends dans cette tour, tu n'en remonteras peut-être pas." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je le savais. Mais laisser Arasaka gagner sans riposter, c'était une autre forme de mourir." }
+          ]
         }
       ]
     }
   },
   {
-    "id": "chapitre_5",
+    "id": "Chap05",
     "numero": 5,
-    "titre": "Tour Arasaka",
+    "titre": "La guerre",
     "responsable": "Xavier",
-    "texte": ["Premier paragraphe...", "Deuxième paragraphe..."],
+    "intro": {
+      "dialogues": [
+        { "portrait": true, "nom": "Johnny Silverhand", "texte": "Cette ville porte encore les traces de notre guerre." },
+        { "nom": null, "texte": "Arasaka croyait que ses murs la protégeraient pour toujours." },
+        { "nom": null, "texte": "Moi, j'avais des comptes à régler. Laisse-moi te raconter comment tout a basculé." }
+      ]
+    },
     "medias": [
       {
-        "type": "dossier_scene",
-        "src": "assets/images/scene_05/",
-        "alt": "Tous les éléments de la scène de la Tour Arasaka"
+        "type": "image",
+        "classe": "imageCh0501",
+        "src": "assets/images/scene_05/Araska-johny.jpg",
+        "alt": "Johnny pointe son pistolet vers Adam Smasher dans la tour Arasaka"
+      },
+      {
+        "type": "image",
+        "classe": "imageCh0501b",
+        "src": "assets/images/scene_05/Johny_fight.png",
+        "alt": "Adam Smasher domine Johnny sous la pluie"
+      },
+      {
+        "type": "image",
+        "classe": "imageCh0502",
+        "src": "assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp",
+        "alt": "Tour Arasaka dominant Night City"
+      },
+      {
+        "type": "image",
+        "classe": "imageCh0503",
+        "src": "assets/images/scene_05/Personnage_03.png",
+        "alt": "Saburo Arasaka, dirigeant de la corporation"
+      },
+      {
+        "type": "image",
+        "classe": "imageCh0504",
+        "src": "assets/images/images_communes/Personnage_02.png",
+        "alt": "Adam Smasher, le bras armé de la corporation"
+      },
+      {
+        "type": "scroll_animation",
+        "classe": "imageCh0505",
+        "dossier": "assets/images/scene_05/malorian/",
+        "alt": "Le pistolet Malorian Arms 3516 de Johnny Silverhand tourne sur lui-même",
+        "nombre_images": 4
+      }
+    ],
+    "textes": [
+      {
+        "classe": "texte-a",
+        "dialogues": [
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Je revois ce couloir d'Arasaka. Au bout, Smasher avançait vers moi pendant que je serrais mon Malorian dans ma main." },
+          { "nom": "Johnny Silverhand", "texte": "Autour de nous, les étincelles et la fumée remplissaient la pièce. J'avais beau connaître sa réputation, le voir en face changeait tout." },
+          { "nom": "Johnny Silverhand", "texte": "Il était là pour protéger Arasaka. Moi, je voulais atteindre leur tour et faire tomber le symbole de leur pouvoir." },
+          { "nom": "Johnny Silverhand", "texte": "J'ai levé mon arme. Derrière cette machine de guerre, je pensais à Alt, à mes alliés et à toutes les vies qu'Arasaka avait brisées." },
+          { "nom": "Johnny Silverhand", "texte": "Puis le souvenir change. Je suis à terre, sous la pluie, et sa silhouette se dresse au-dessus de moi." },
+          { "nom": "Johnny Silverhand", "texte": "Je tends la main, mais je ne sais plus si je cherche à me relever ou simplement à comprendre ce qui vient de se passer." },
+          { "nom": "Johnny Silverhand", "texte": "La douleur, les néons et la pluie se mélangent. Les souvenirs ne suivent pas toujours le même ordre lorsque je repense à cette nuit." },
+          { "nom": "Johnny Silverhand", "texte": "Pour comprendre comment j'en suis arrivé là, il faut revenir à cette tour et à la guerre que nous avions décidé de mener." }
+        ]
+      },
+      {
+        "classe": "texte-b",
+        "dialogues": [
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "La tour Arasaka dominait Night City. De loin, elle ressemblait à une promesse de sécurité ; de près, je n'y voyais que le monument de leur pouvoir." },
+          { "nom": "Johnny Silverhand", "texte": "Chaque fenêtre brillait au-dessus des rues. À l'intérieur, la corporation gardait ses secrets derrière des murs que la plupart des habitants ne franchiraient jamais." },
+          { "nom": "Johnny Silverhand", "texte": "Je me souviens de notre assaut, du bruit et de la confusion. On avançait ensemble, étage après étage, vers le cœur de leur empire." },
+          { "nom": "Johnny Silverhand", "texte": "Au milieu du vacarme, je cherchais les autres du regard. Il fallait rester ensemble, garder notre objectif en tête et ne pas se perdre dans les couloirs." },
+          { "nom": "Johnny Silverhand", "texte": "On avait apporté une bombe pour faire tomber leur symbole. Je voulais que toute la ville voie qu'Arasaka pouvait être touchée, même derrière ses murs." },
+          { "nom": "Johnny Silverhand", "texte": "À ce moment-là, je croyais qu'un geste assez fort pouvait réveiller Night City. Je ne pensais pas à ce que les décombres laisseraient derrière nous." },
+          { "nom": "Johnny Silverhand", "texte": "Je revois la tour par fragments : les lumières, les portes, les regards de mes alliés. Avec le temps, certains souvenirs deviennent plus nets et d'autres se mélangent." },
+          { "nom": "Johnny Silverhand", "texte": "Je savais ce que cette décision pouvait nous coûter. Pourtant, à chaque pas dans cette tour, reculer me semblait plus difficile que continuer." }
+        ]
+      },
+      {
+        "classe": "texte-c",
+        "dialogues": [
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Saburo Arasaka tenait les fils depuis l'ombre. Son nom était partout, gravé sur les bâtiments et dans les peurs de ceux qui y travaillaient." },
+          { "nom": "Johnny Silverhand", "texte": "Il avait bâti un empire capable de traverser les guerres et les générations. À ses yeux, Night City n'était qu'une pièce de plus sur son échiquier." },
+          { "nom": "Johnny Silverhand", "texte": "Pour lui, les gens n'étaient que des ressources. Sa corporation achetait leur travail, leurs secrets et parfois jusqu'à leurs souvenirs." },
+          { "nom": "Johnny Silverhand", "texte": "Ils appelaient ça le progrès. Moi, j'y voyais une façon de posséder les gens jusque dans ce qu'ils avaient de plus intime." },
+          { "nom": "Johnny Silverhand", "texte": "Je pensais à Alt et à tout ce qu'Arasaka lui avait pris. Cette guerre n'était pas seulement une question de colère : elle était devenue personnelle." },
+          { "nom": "Johnny Silverhand", "texte": "Je me souvenais de nos conversations, de son intelligence et de sa façon de voir plus loin que moi. J'aurais voulu lui dire tant de choses avant qu'il soit trop tard." },
+          { "nom": "Johnny Silverhand", "texte": "Ma rage ne réparait rien, je le sais maintenant. Mais ce jour-là, elle me donnait une direction : affronter ceux qui se croyaient au-dessus de tout." },
+          { "nom": "Johnny Silverhand", "texte": "Je voulais abattre son empire, lui arracher ce pouvoir et rappeler à la ville qu'on pouvait encore résister. Mais il restait quelqu'un entre nous et notre objectif." }
+        ]
+      },
+      {
+        "classe": "texte-d",
+        "dialogues": [
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Et puis il y avait Adam Smasher. Arasaka l'avait placé sur notre chemin : une machine de guerre qui ne reculait devant rien." },
+          { "nom": "Johnny Silverhand", "texte": "Je connaissais sa réputation avant de le voir. Pour la corporation, il était une arme ; pour ceux qui se dressaient contre elle, il était un avertissement." },
+          { "nom": "Johnny Silverhand", "texte": "Quand je l'ai vu, j'ai compris qu'il ne nous laisserait pas partir tranquillement. Il était là pour protéger les intérêts de la corporation, quel qu'en soit le prix." },
+          { "nom": "Johnny Silverhand", "texte": "Il y avait un instant de silence au milieu du chaos. Derrière moi, mes alliés continuaient ; devant moi se dressait le bras armé d'Arasaka." },
+          { "nom": "Johnny Silverhand", "texte": "Je savais qu'il faudrait l'arrêter pour continuer. J'ai levé mon Malorian et je lui ai fait face, en pensant à ceux qui comptaient sur nous." },
+          { "nom": "Johnny Silverhand", "texte": "Je voulais croire qu'une arme et assez de volonté suffiraient. Je n'avais pas pris le temps de penser à ce qui arriverait si je me trompais." },
+          { "nom": "Johnny Silverhand", "texte": "Les souvenirs qui suivent sont flous. Je me rappelle surtout la peur de laisser les autres derrière moi et la colère de voir Arasaka gagner encore du terrain." },
+          { "nom": "Johnny Silverhand", "texte": "Ce combat allait marquer la fin de mon histoire, ou du moins celle dont je me souviens. À Night City, même les souvenirs ont parfois leurs propres mensonges." }
+        ]
       }
     ]
   },
-    {
-    "id": "chapitre_6",
-    "numero": 2,
+  {
+    "id": "Chap06",
+    "numero": 6,
     "titre": "Voilà mon histoire",
     "responsable": "Jonathan",
-    "texte": ["..."],
     "contenu": {
       "plans": [
         {
-          "id": "...",
-          "texte": "Un éclair déchire le ciel.",
-          "media": {
-            "src": "assets/images/scene_06/Fond.webp",
-            "alt": "Un éclair zèbre le ciel"
-          }
-        },
-        {
-          "id": "...",
-          "texte": "...",
-          "media": {
-            "src": "assets/images/scene_06/Fond.webp",
-            "alt": "Un bateau secoué par les vagues"
-          }
+          "id": "epilogue",
+          "titre": true,
+          "fond": { "src": "assets/images/scene_06/Background_04.png", "alt": "Décor principal du chapitre 6" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "repliques": [
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Première réplique d'ouverture du chapitre six." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Deuxième réplique qui s'ajoute juste en dessous au fil du défilement." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Troisième réplique qui complète le récit sans effacer les précédentes." }
+          ]
         }
       ]
     }
