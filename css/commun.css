@@ -77,6 +77,16 @@ body {
   text-transform: uppercase;
 }
 
+.chapter-heading {
+  position: absolute;
+  z-index: 30;
+  top: 1rem;
+  left: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.5rem 1rem;
+  background: var(--fond-texte);
+}
+
 .chapter-content p {
   color: var(--couleur-texte-secondaire);
   font-size: clamp(1rem, 1.5vw, 1.05rem);
