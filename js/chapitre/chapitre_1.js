@@ -22,8 +22,6 @@ function blocTexte(classe, titre, paragraphes) {
 function buildScrollFrames(media) {
   const wrap = document.createElement("div");
   wrap.className = "imageCh0102";
-  wrap.setAttribute("role", "img");
-  wrap.setAttribute("aria-label", media.alt || "");
 
   for (let i = 0; i < media.nombre_images; i++) {
     if (i === 41) continue;
@@ -39,7 +37,7 @@ function buildScrollFrames(media) {
       String(i).padStart(2, "0") +
       (media.suffixe || "") +
       (media.extension || ".png");
-    img.alt = "";
+    img.alt = `${media.alt || "Johnny Silverhand apparaît dans la séquence"} — pose ${i + 1}`;
     img.loading = "lazy";
     wrap.appendChild(img);
   }
