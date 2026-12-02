@@ -58,7 +58,7 @@
           "id": "concert",
           "titre": true,
           "fond": { "src": "assets/images/scene_02/Background_06.png", "alt": "Scène de concert avec Johnny sur scène" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "Les amplis hurlent et la foule frappe le sol en rythme. Je prends la scène comme un champ de bataille." }
           ]
@@ -66,7 +66,7 @@
         {
           "id": "lumieres",
           "fond": { "src": "assets/images/scene_02/Background_06.png", "alt": "Lumières rouges et fumée du concert" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
             { "auteur": "alt", "nom": "Alt", "texte": "Entre les lumières rouges et les éclats de fumée, le concert devient une déclaration de guerre contre Night City." }
           ]
@@ -74,7 +74,7 @@
         {
           "id": "instruments",
           "fond": { "src": "assets/images/scene_02/Background_08.png", "alt": "Vitrine d'instruments du groupe" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "À gauche et à droite, les visages qui m'entourent me rappellent que cette nuit va laisser une cicatrice dans chaque souvenir." }
           ]
@@ -95,8 +95,8 @@
         "id": "un",
         "fond": { "src": "assets/images/scene_03/Afterlife-bar.png", "alt": "L'entrée de l'Afterlife à Night City" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "johnny", "nom": "Johnny", "texte": "Night City brillait dehors. Moi, je cherchais juste un endroit où oublier le bruit." },
@@ -109,8 +109,8 @@
         "id": "deux",
         "fond": { "src": "assets/images/scene_03/Atlentis.png", "alt": "Le comptoir du bar The Atlantis" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "alt", "nom": "Alt", "texte": "Je voulais simplement prendre un verre. Puis tu t'es installé à côté de moi." },
@@ -123,8 +123,8 @@
         "id": "trois",
         "fond": { "src": "assets/images/scene_03/LizzBar.png", "alt": "Les néons du Lizzie's Bar" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "johnny", "nom": "Johnny", "texte": "Les néons se reflétaient dans nos verres, et la conversation refusait de s'arrêter." },
@@ -137,8 +137,8 @@
         "id": "quatre",
         "fond": { "src": "assets/images/scene_03/Background_11.png", "alt": "La façade illuminée du Lizzie's Bar" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "alt", "nom": "Alt", "texte": "Dans le réseau, je voyais des portes que les corporations préféraient garder fermées." },
@@ -151,8 +151,8 @@
         "id": "cinq",
         "fond": { "src": "assets/images/scene_03/Afterlife_Drink.webp", "alt": "Un verre servi au comptoir de l'Afterlife" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "johnny", "nom": "Johnny", "texte": "Je t'ai offert mon verre préféré. Je pensais t'impressionner avec le piment." },
@@ -165,8 +165,8 @@
         "id": "six",
         "fond": { "src": "assets/images/scene_03/Afterlife.png", "alt": "L'intérieur du bar Afterlife" },
         "portraits": [
-          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
-          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" }
+          { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
+          { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
           { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture, sans savoir où cette rencontre nous mènerait." },
@@ -187,7 +187,7 @@
           "id": "tournee",
           "titre": true,
           "fond": { "src": "assets/images/scene_04/Background_02.png", "alt": "Vue de Night City sous les néons" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai tournait de salle en salle, et à chaque concert la foule grossissait. Night City commençait à entendre notre nom." },
             { "auteur": "alt", "nom": "Alt", "texte": "Ton nom, surtout. Les affiches étaient à ta gloire, les ennuis aussi." },
@@ -197,7 +197,7 @@
         {
           "id": "corpos",
           "fond": { "src": "assets/images/scene_04/Background_02.png", "alt": "Rues sombres de Night City plongées dans la brume" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_06.png", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
             { "auteur": "alt", "nom": "Alt", "texte": "Les corpos ont commencé à s'intéresser de près. Nos contrats ont disparu, nos contacts ont coupé." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Kang Tao, Militech, Arasaka… peu importe le logo, c'était la même main sur nos épaules." },
@@ -207,7 +207,7 @@
         {
           "id": "decision",
           "fond": { "src": "assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp", "alt": "La tour Arasaka à l'horizon de Night City" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "On a arrêté de jouer pour répondre à ceux qui nous menaçaient. La guerre n'était plus une métaphore." },
             { "auteur": "alt", "nom": "Alt", "texte": "Si tu descends dans cette tour, tu n'en remonteras peut-être pas." },
@@ -333,7 +333,7 @@
           "id": "epilogue",
           "titre": true,
           "fond": { "src": "assets/images/scene_06/Background_04.png", "alt": "Décor principal du chapitre 6" },
-          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny" },
+          "portrait": { "src": "assets/images/images_communes/Personnage_01.png", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "Première réplique d'ouverture du chapitre six." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Deuxième réplique qui s'ajoute juste en dessous au fil du défilement." },

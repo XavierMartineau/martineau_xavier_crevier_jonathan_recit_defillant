@@ -11,7 +11,7 @@ function buildDialogue(d, classe) {
     const img = document.createElement("img");
     img.className = "johnny-portrait";
     img.src = "assets/images/images_communes/Personnage_01.png";
-    img.alt = "";
+    img.alt = "Portrait de Johnny Silverhand";
     div.appendChild(img);
   }
   if (d.nom) {
