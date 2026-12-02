@@ -27,6 +27,11 @@ async function init() {
     section.appendChild(module.createMedia(chapter));
     return section;
   });
+  sections.forEach((section) => {
+    section.querySelectorAll("img").forEach((img) => {
+      img.loading = "lazy";
+    });
+  });
   recit.replaceChildren(...sections);
 
   const gsap = window.gsap;

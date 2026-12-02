@@ -36,7 +36,7 @@ function buildScrollFrames(media) {
       media.prefixe +
       String(i).padStart(2, "0") +
       (media.suffixe || "") +
-      (media.extension || ".png");
+      (media.extension || ".webp");
     img.alt = `${media.alt || "Johnny Silverhand apparaît dans la séquence"} — pose ${i + 1}`;
     img.loading = "lazy";
     wrap.appendChild(img);

@@ -1,0 +1,47 @@
+name: Synchronisation des branches
+
+on:
+  push:
+    branches: [xav, jo, main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-branches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurer git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fusionner la branche poussée dans main
+        if: github.ref_name != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BR="${GITHUB_REF_NAME}"
+          if [ "$(git rev-list --count origin/main..origin/$BR)" = "0" ]; then
+            echo "Rien à fusionner."
+            exit 0
+          fi
+          PR=$(gh pr list --head "$BR" --base main --state open --json number --jq '.[0].number')
+          if [ -z "$PR" ]; then
+            gh pr create --base main --head "$BR" \
+              --title "Fusion de $BR dans main" \
+              --body "Pull request automatique créée à chaque push sur $BR."
+            PR=$(gh pr list --head "$BR" --base main --state open --json number --jq '.[0].number')
+          fi
+          if ! gh pr merge "$PR" --merge; then
+            echo "Fusion impossible (conflit ?). Pull request #$PR laissée ouverte."
+          fi
