@@ -69,9 +69,9 @@ planches reprennent le masque alpha de `assets/images/scene_05/malorian_360_tran
 Chaque planche contient 46 images de 960 × 612 pixels, disposées sur une grille
 de 10 × 5. La dernière image reprend la pose initiale pour fermer la rotation.
 Le titre et les trois textes de l'introduction de Johnny apparaissent
-progressivement dans une ambiance bleutée sur `Background_07.png`, avant la
+progressivement dans une ambiance bleutée sur `Background_07.webp`, avant la
 première rotation. Les deux souvenirs de combat
-`Araska-johny.jpg` et `Johny_fight.png` se superposent ensuite au défilement.
+`Araska-johny.jpg` et `Johny_fight.webp` se superposent ensuite au défilement.
 Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
 depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.
 En mode animations réduites, les bulles restent affichées sous les images.
