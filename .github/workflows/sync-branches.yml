@@ -45,18 +45,3 @@ jobs:
           if ! gh pr merge "$PR" --merge; then
             echo "Fusion impossible (conflit ?). Pull request #$PR laissée ouverte."
           fi
-
-      - name: Redistribuer main vers xav et jo (commit de fusion)
-        run: |
-          git fetch origin
-          for b in xav jo; do
-            [ "$b" = "${GITHUB_REF_NAME}" ] && continue
-            [ "$(git rev-list --count origin/$b..origin/main)" = "0" ] && continue
-            git checkout -B "$b" "origin/$b"
-            if git merge --no-ff origin/main -m "Fusion de main dans $b"; then
-              git push origin "$b"
-            else
-              git merge --abort
-              echo "Conflit sur $b : à résoudre manuellement."
-            fi
-          done
