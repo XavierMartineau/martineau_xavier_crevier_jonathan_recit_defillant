@@ -1,0 +1,56 @@
+name: Synchronisation des branches
+
+on:
+  push:
+    branches: [xav, jo, main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-branches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurer git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fusionner la branche poussée dans main
+        if: github.ref_name != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git checkout main
+          if ! git merge --no-ff "origin/${GITHUB_REF_NAME}" -m "Fusion automatique de ${GITHUB_REF_NAME} dans main"; then
+            git merge --abort
+            echo "Conflit : fusion manuelle requise via pull request."
+            gh pr create --base main --head "${GITHUB_REF_NAME}" \
+              --title "Fusion de ${GITHUB_REF_NAME} dans main" \
+              --body "Conflit détecté lors de la fusion automatique." || true
+            exit 0
+          fi
+          git push origin main
+
+      - name: Redistribuer main vers xav et jo
+        run: |
+          git fetch origin
+          for b in xav jo; do
+            [ "$b" = "${GITHUB_REF_NAME}" ] && continue
+            git checkout -B "$b" "origin/$b"
+            if git merge --no-edit origin/main; then
+              git push origin "$b"
+            else
+              git merge --abort
+              echo "Conflit sur $b : à résoudre manuellement."
+            fi
+          done
