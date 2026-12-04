@@ -8,6 +8,7 @@
 const recit = document.querySelector("#recit");
 const chapterLinks = Array.from(document.querySelectorAll("[data-chapter-link]"));
 const chapterNav = document.querySelector(".chapter-nav");
+const chapterNavToggle = document.querySelector(".chapter-nav__toggle");
 const readingHeader = document.querySelector(".reading-header");
 
 const currentChapter = document.querySelector("#chapter-current");
@@ -18,6 +19,17 @@ const progressFill = progressBar?.querySelector(".reading-progress__fill");
 
 let scheduled = false;
 let chapters = [];
+
+function setChapterMenuOpen(isOpen) {
+  if (!chapterNav || !chapterNavToggle) return;
+
+  chapterNav.classList.toggle("is-open", isOpen);
+  chapterNavToggle.setAttribute("aria-expanded", String(isOpen));
+  chapterNavToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fermer les chapitres" : "Ouvrir les chapitres",
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Hauteur du header exposée en variable CSS (pour les ancres / offsets)
@@ -98,6 +110,16 @@ function scheduleUpdate() {
 }
 
 function handleChapterNavigationKeydown(event) {
+  if (
+    event.key === "Escape" &&
+    chapterNavToggle?.getAttribute("aria-expanded") === "true"
+  ) {
+    event.preventDefault();
+    setChapterMenuOpen(false);
+    chapterNavToggle.focus();
+    return;
+  }
+
   const currentIndex = chapterLinks.indexOf(document.activeElement);
   if (
     currentIndex === -1 ||
@@ -135,6 +157,42 @@ function handleChapterNavigationKeydown(event) {
   chapterLinks[nextIndex].focus();
 }
 
+chapterNav?.addEventListener("keydown", handleChapterNavigationKeydown);
+
+chapterNavToggle?.addEventListener("click", () => {
+  const isOpen = chapterNavToggle.getAttribute("aria-expanded") === "true";
+  setChapterMenuOpen(!isOpen);
+});
+
+chapterNav?.addEventListener("click", (event) => {
+  const chapterLink =
+    event.target instanceof Element
+      ? event.target.closest("[data-chapter-link]")
+      : null;
+
+  if (!chapterLink) return;
+
+  setChapterMenuOpen(false);
+  if (window.matchMedia("(max-width: 48rem)").matches) {
+    window.setTimeout(() => chapterNavToggle?.focus(), 0);
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (
+    chapterNavToggle?.getAttribute("aria-expanded") === "true" &&
+    !chapterNav?.contains(event.target)
+  ) {
+    setChapterMenuOpen(false);
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (!window.matchMedia("(max-width: 48rem)").matches) {
+    setChapterMenuOpen(false);
+  }
+});
+
 // ---------------------------------------------------------------------------
 // Initialisation — appelée quand les chapitres existent dans le DOM
 // ---------------------------------------------------------------------------
@@ -142,8 +200,6 @@ function init() {
   chapters = Array.from(recit.querySelectorAll(":scope > .chapter"));
 
   if (!chapters.length || chapterLinks.length !== chapters.length) return false;
-
-  chapterNav?.addEventListener("keydown", handleChapterNavigationKeydown);
 
   // Hauteur du header (recalculée au resize)
   if (readingHeader) {

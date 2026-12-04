@@ -15,11 +15,20 @@
         aria-describedby="chapter-nav-instructions"
       >
         <span class="chapter-nav__instructions" id="chapter-nav-instructions">
-          Utilisez les flèches gauche et droite pour passer d’un chapitre à
-          l’autre, Début et Fin pour aller au premier ou au dernier, puis
-          Entrée pour ouvrir le chapitre.
+          Ouvrez le menu, utilisez les flèches gauche et droite pour passer
+          d’un chapitre à l’autre, Début et Fin pour aller au premier ou au
+          dernier, puis Entrée pour ouvrir le chapitre.
         </span>
-        <ol class="chapter-nav__list">
+        <button
+          class="chapter-nav__toggle"
+          type="button"
+          aria-label="Ouvrir les chapitres"
+          aria-controls="chapter-nav-list"
+          aria-expanded="false"
+        >
+          <span class="chapter-nav__toggle-icon" aria-hidden="true"></span>
+        </button>
+        <ol class="chapter-nav__list" id="chapter-nav-list">
           <li>
             <a
               class="chapter-nav__link"
