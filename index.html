@@ -7,8 +7,18 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#recit">Passer la navigation et aller au récit</a>
     <header class="reading-header">
-      <nav class="chapter-nav" aria-label="Navigation des chapitres">
+      <nav
+        class="chapter-nav"
+        aria-label="Navigation des chapitres"
+        aria-describedby="chapter-nav-instructions"
+      >
+        <span class="chapter-nav__instructions" id="chapter-nav-instructions">
+          Utilisez les flèches gauche et droite pour passer d’un chapitre à
+          l’autre, Début et Fin pour aller au premier ou au dernier, puis
+          Entrée pour ouvrir le chapitre.
+        </span>
         <ol class="chapter-nav__list">
           <li>
             <a
@@ -88,7 +98,7 @@
         <span class="reading-progress__chapter">
           CHAPITRE <span id="chapter-current">0</span>
           <span aria-hidden="true"> — </span>
-          <span id="chapter-title">Menu Principal</span>
+          <span id="chapter-title" aria-live="polite" aria-atomic="true">Menu Principal</span>
         </span>
         <div
           class="reading-progress"
@@ -104,7 +114,7 @@
       </div>
     </header>
 
-    <main id="recit"></main>
+    <main id="recit" tabindex="-1"></main>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
     <script type="module" src="js/main.js"></script>

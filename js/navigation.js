@@ -7,6 +7,7 @@
 
 const recit = document.querySelector("#recit");
 const chapterLinks = Array.from(document.querySelectorAll("[data-chapter-link]"));
+const chapterNav = document.querySelector(".chapter-nav");
 const readingHeader = document.querySelector(".reading-header");
 
 const currentChapter = document.querySelector("#chapter-current");
@@ -96,6 +97,44 @@ function scheduleUpdate() {
   }
 }
 
+function handleChapterNavigationKeydown(event) {
+  const currentIndex = chapterLinks.indexOf(document.activeElement);
+  if (
+    currentIndex === -1 ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey
+  ) {
+    return;
+  }
+
+  const direction =
+    window.getComputedStyle(chapterNav).direction === "rtl" ? -1 : 1;
+  let nextIndex;
+
+  switch (event.key) {
+    case "ArrowRight":
+      nextIndex = currentIndex + direction;
+      break;
+    case "ArrowLeft":
+      nextIndex = currentIndex - direction;
+      break;
+    case "Home":
+      nextIndex = 0;
+      break;
+    case "End":
+      nextIndex = chapterLinks.length - 1;
+      break;
+    default:
+      return;
+  }
+
+  if (nextIndex < 0 || nextIndex >= chapterLinks.length) return;
+
+  event.preventDefault();
+  chapterLinks[nextIndex].focus();
+}
+
 // ---------------------------------------------------------------------------
 // Initialisation — appelée quand les chapitres existent dans le DOM
 // ---------------------------------------------------------------------------
@@ -103,6 +142,8 @@ function init() {
   chapters = Array.from(recit.querySelectorAll(":scope > .chapter"));
 
   if (!chapters.length || chapterLinks.length !== chapters.length) return false;
+
+  chapterNav?.addEventListener("keydown", handleChapterNavigationKeydown);
 
   // Hauteur du header (recalculée au resize)
   if (readingHeader) {
