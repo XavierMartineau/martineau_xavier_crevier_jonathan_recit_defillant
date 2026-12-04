@@ -12,6 +12,7 @@ export function createMedia(chapter) {
     <video id="prologue-video" class="imageCh0001 layer-bg"
       autoplay loop muted playsinline preload="auto"
       poster="${m.poster}" role="img" aria-label="${m.alt}">
+      ${m.srcWebm ? `<source src="${m.srcWebm}" type="video/webm" />` : ""}
       <source src="${m.src}" type="video/mp4" />
     </video>
     <div class="chapter-content contentCh00">
