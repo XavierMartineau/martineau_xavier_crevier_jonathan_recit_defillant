@@ -1,3 +1,4 @@
+/* Point d'entrée CSS : chaque fichier reste spécialisé pour sa zone du récit. */
 /* Le CSS commun, puis un fichier par chapitre */
 @import url("commun.css");
 @import url("chapitres/ch-00.css");

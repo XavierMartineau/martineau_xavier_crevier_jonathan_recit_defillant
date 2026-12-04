@@ -5,6 +5,7 @@
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 function buildDialogue(d, classe) {
+  // Dialogue réutilisable : ajoute un portrait et un nom seulement si les données les fournissent.
   const div = document.createElement("div");
   div.className = classe;
   if (d.portrait) {

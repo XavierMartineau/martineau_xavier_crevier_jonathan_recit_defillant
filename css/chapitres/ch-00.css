@@ -1,5 +1,10 @@
-/* Section Cha00 de xavier */
+/* ==========================================================================
+   Chapitre 00 — Menu principal
+   Structure fixe, puis séquence textuelle pilotée au scroll.
+   ==========================================================================
+*/
 
+/* Section normale par défaut ; l'override animation allonge uniquement l'écran. */
 section.Cha00 {
   display: block;
   height: auto;
@@ -7,6 +12,7 @@ section.Cha00 {
   overflow: visible;
 }
 
+/* Décor plein écran affiché derrière la vidéo et les blocs de texte. */
 div.imagesCh00 {
   position: relative;
   height: auto;
@@ -17,6 +23,7 @@ div.imagesCh00 {
     center / cover no-repeat;
 }
 
+/* Superposition vidéo : elle couvre toute la scène sans bloquer les interactions. */
 .imageCh0001 {
   position: absolute;
   z-index: 1;
@@ -27,6 +34,7 @@ div.imagesCh00 {
   pointer-events: none;
 }
 
+/* Voile sombre améliorant le contraste sur le décor en mouvement. */
 .imagesCh00::after {
   position: absolute;
   z-index: 2;
@@ -36,6 +44,7 @@ div.imagesCh00 {
   pointer-events: none;
 }
 
+/* Grille desktop séparant le titre à gauche des souvenirs à droite. */
 div.contentCh00 {
   position: relative;
   z-index: 10;
@@ -54,23 +63,28 @@ div.contentCh00 {
   animation: none;
 }
 
+/* Animation d'entrée du titre au chargement du chapitre. */
 .prologue-titre {
   animation: prologue-apparition 1.2s ease-out both;
 }
 
+/* Taille adaptative du titre principal du prologue. */
 .prologue-titre .Title00 {
   font-size: clamp(2.5rem, 6vw, 5.5rem);
 }
 
+/* Première phrase placée immédiatement sous le titre. */
 div.contentCh00 .prologue-titre p {
   font-size: clamp(1.15rem, 2vw, 1.6rem);
 }
 
+/* Conteneur empilant les textes du prologue. */
 .prologue-textes {
   display: grid;
   gap: 1rem;
 }
 
+/* Carte translucide pour chaque phrase successive. */
 .prologue-texte {
   padding: 1.5rem;
   background: rgba(10, 12, 18, 0.82);
@@ -79,6 +93,7 @@ div.contentCh00 .prologue-titre p {
   opacity: 1;
 }
 
+/* Timeline native : agrandit la scène pour synchroniser trois textes au scroll. */
 @supports (animation-timeline: --chapitre-zero) and
   (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
@@ -112,6 +127,7 @@ div.contentCh00 .prologue-titre p {
   }
 }
 
+/* Keyframe du titre : entrée depuis le bas avec fondu. */
 @keyframes prologue-apparition {
   from {
     opacity: 0;
@@ -123,6 +139,7 @@ div.contentCh00 .prologue-titre p {
   }
 }
 
+/* Keyframe des cartes : elles entrent depuis la droite. */
 @keyframes prologue-texte {
   from {
     opacity: 0;
@@ -134,6 +151,7 @@ div.contentCh00 .prologue-titre p {
   }
 }
 
+/* Mobile : tout passe sur une seule colonne pour conserver la lisibilité. */
 @media (max-width: 768px) {
   div.imagesCh00 {
     align-items: center;

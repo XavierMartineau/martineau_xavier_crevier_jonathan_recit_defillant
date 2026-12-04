@@ -5,6 +5,7 @@
 const N = 2;
 
 function buildSouvenir(chapter, plan, suffixe, index) {
+  // Chaque plan représente un souvenir distinct avec décor, portrait et répliques.
   const bloc = document.createElement("div");
   bloc.className = `souvenirCh0${N} souvenir-${suffixe}`;
 

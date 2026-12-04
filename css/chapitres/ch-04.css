@@ -1,9 +1,17 @@
+/* ==========================================================================
+   Chapitre 04 — La sédition
+   Trois souvenirs superposés et dialogues alternés avant la tour.
+   ==========================================================================
+*/
+
+/* Section du chapitre dans son état normal. */
 section.Cha04 {
   display: block;
   height: auto;
   background: #100b1b;
 }
 
+/* Fond commun à tous les plans du chapitre. */
 div.imagesCh04 {
   position: relative;
   height: auto;
@@ -14,6 +22,7 @@ div.imagesCh04 {
   background: radial-gradient(ellipse at center, #34203d, #100b1b 70%);
 }
 
+/* Bloc plein écran pour un souvenir individuel. */
 .souvenirCh04 {
   order: 2;
   position: relative;
@@ -31,6 +40,7 @@ div.imagesCh04 {
   order: 0;
 }
 
+/* Décor derrière les personnages du plan. */
 .Cha04 .souvenirCh04 .fondCh04 {
   position: absolute;
   inset: 0;
@@ -40,6 +50,7 @@ div.imagesCh04 {
   will-change: auto;
 }
 
+/* Voile sombre pour préserver le contraste. */
 .souvenirCh04::after {
   position: absolute;
   z-index: 1;
@@ -50,6 +61,7 @@ div.imagesCh04 {
   pointer-events: none;
 }
 
+/* Portrait détaché placé dans la partie droite de la scène. */
 .Cha04 .souvenirCh04 .personnageCh04 {
   position: absolute;
   z-index: 2;
@@ -65,6 +77,7 @@ div.imagesCh04 {
   right: 51%;
 }
 
+/* Zone gauche contenant les répliques. */
 .parolesCh04 {
   position: relative;
   z-index: 3;

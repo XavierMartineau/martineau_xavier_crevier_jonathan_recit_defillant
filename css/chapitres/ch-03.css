@@ -1,9 +1,17 @@
+/* ==========================================================================
+   Chapitre 03 — Alt
+   Rotation du verre, puis six scènes avec Johnny et Alt.
+   ==========================================================================
+*/
+
+/* Fond général violet sombre du chapitre. */
 section.Cha03 {
   display: block;
   height: auto;
   background: #100b1b;
 }
 
+/* Conteneur des images superposées : verre puis souvenirs. */
 div.imagesCh03 {
   position: relative;
   height: auto;
@@ -14,6 +22,7 @@ div.imagesCh03 {
   background: radial-gradient(ellipse at center, #34203d, #100b1b 70%);
 }
 
+/* Bloc d'animation du verre avec proportion 4/3. */
 .verreCh03 {
   order: 1;
   position: relative;
@@ -22,6 +31,7 @@ div.imagesCh03 {
   flex: none;
 }
 
+/* Chaque div contient une planche horizontale animée par background-position. */
 .verre-pose {
   position: absolute;
   inset: 0;
@@ -30,11 +40,13 @@ div.imagesCh03 {
   opacity: 0;
 }
 
+/* Première pose visible même avant le début de la timeline. */
 .verre-un {
   background-image: url("../../assets/video/scene_03/verre-rotation-01.webp");
   opacity: 1;
 }
 
+/* Autres poses chargées comme arrière-plans séparés. */
 .verre-deux { background-image: url("../../assets/video/scene_03/verre-rotation-02.webp"); }
 .verre-trois { background-image: url("../../assets/video/scene_03/verre-rotation-03.webp"); }
 .verre-quatre { background-image: url("../../assets/video/scene_03/verre-rotation-04.webp"); }
@@ -53,10 +65,12 @@ div.imagesCh03 {
   background: #100b1b;
 }
 
+/* Premier souvenir placé devant pour respecter l'ordre de lecture. */
 .souvenir-un {
   order: 0;
 }
 
+/* Décor fixe du plan mémoriel. */
 .Cha03 .souvenirCh03 .fondCh03 {
   position: absolute;
   inset: 0;
@@ -66,6 +80,7 @@ div.imagesCh03 {
   will-change: auto;
 }
 
+/* Voile violet améliorant la lisibilité des répliques. */
 .souvenirCh03::after {
   position: absolute;
   z-index: 1;
@@ -76,6 +91,7 @@ div.imagesCh03 {
   pointer-events: none;
 }
 
+/* Portrait droit de chaque souvenir. */
 .Cha03 .souvenirCh03 .personnageCh03 {
   position: absolute;
   z-index: 2;
@@ -87,10 +103,12 @@ div.imagesCh03 {
   will-change: auto;
 }
 
+/* Repositionnement spécial pour les plans où Johnny doit être à gauche. */
 .Cha03 .souvenirCh03 .portrait-johnny {
   right: 51%;
 }
 
+/* Zone centrale des paroles et du titre. */
 .parolesCh03 {
   position: relative;
   z-index: 3;
@@ -134,6 +152,7 @@ div.imagesCh03 {
   color: #e2a2ff;
 }
 
+/* Timeline native : verre puis alternance entre six souvenirs. */
 @supports (view-timeline-name: --chapitre-trois) and (animation-timeline: --chapitre-trois) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha03 {
@@ -209,6 +228,7 @@ div.imagesCh03 {
       --visible-fin: 100%;
     }
 
+    /* Chaque souvenir combine décor, personnages et dialogue. */
     .souvenirCh03 {
       position: absolute;
       z-index: 1;

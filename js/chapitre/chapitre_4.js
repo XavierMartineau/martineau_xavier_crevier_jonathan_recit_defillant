@@ -6,6 +6,7 @@ const N = 4;
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 function buildSouvenir(chapter, plan, suffixe) {
+  // Assemble le décor, le portrait et toutes les répliques d'un plan.
   const bloc = document.createElement("div");
   bloc.className = `souvenirCh0${N} souvenir-${suffixe}`;
 

@@ -3,8 +3,10 @@
 // ============================================================================
 
 export function createMedia(chapter) {
+  // Premier média du chapitre : il contient la vidéo et sa vignette de secours.
   const m = chapter.medias[0];
 
+  // Le conteneur couvre toute la scène et accueille la vidéo puis les blocs texte.
   const wrap = document.createElement("div");
   wrap.className = "imagesCh imagesCh00";
 
@@ -31,7 +33,7 @@ export function createMedia(chapter) {
 }
 
 export function animate(section) {
-  // Met la vidéo en pause quand le chapitre sort de l'écran
+  // Met la vidéo en pause hors écran pour économiser les ressources.
   const v = section.querySelector("video");
   if (v && window.ScrollTrigger) {
     window.ScrollTrigger.create({

@@ -1,11 +1,17 @@
-/* Section Cha01 de xavier */
+/* ==========================================================================
+   Chapitre 01 — Séquence Johnny
+   Fond fixe, sprites au scroll et trois blocs narratifs successifs.
+   ==========================================================================
+*/
 
+/* Section de base : fond sombre et forme normale hors animation native. */
 section.Cha01 {
   display: block;
   height: auto;
   background: #080b12;
 }
 
+/* Zone de la scène : elle fusionne les blocs texte avec l'image de Johnny. */
 div.imagesCh01 {
   position: relative;
   height: auto;
@@ -17,10 +23,12 @@ div.imagesCh01 {
   isolation: isolate;
 }
 
+/* Décor stable placé sous la séquence animée. */
 .imageCh0101 {
   z-index: 1;
 }
 
+/* Conteneur des poses : les coordonnées proviennent du regard de Johnny. */
 .imageCh0102 {
   --regard-x: calc(49.5% + min(1.6vw, 1.96vh));
   --regard-y: calc(50% - min(22vh, 17.94vw));
@@ -32,6 +40,7 @@ div.imagesCh01 {
   pointer-events: none;
 }
 
+/* Chaque frame commence masquée et ne devient visible qu'à sa plage de scroll. */
 div.imagesCh01 .johnny-frame {
   object-fit: contain;
   object-position: 49.5% 50%;
@@ -39,10 +48,12 @@ div.imagesCh01 .johnny-frame {
   will-change: auto;
 }
 
+/* Première pose visible pour éviter une scène vide avant l'initialisation. */
 div.imagesCh01 .johnny-frame.premiere {
   opacity: 1;
 }
 
+/* Voile de fin utilisé pour faire disparaître Johnny vers le chapitre suivant. */
 .imagesCh01::after {
   position: absolute;
   z-index: 20;
@@ -53,6 +64,7 @@ div.imagesCh01 .johnny-frame.premiere {
   pointer-events: none;
 }
 
+/* Panneau narratif placé au premier plan. */
 div.contentCh01 {
   position: relative;
   z-index: 10;
@@ -63,10 +75,12 @@ div.contentCh01 {
   animation: none;
 }
 
+/* Accent cyan propre à ce chapitre. */
 .Cha01 .Title01 {
   color: #00e5ff;
 }
 
+/* Timeline native : chaque pose devient visible pendant une courte portion. */
 @supports (animation-timeline: --chapitre-un) and
   (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {

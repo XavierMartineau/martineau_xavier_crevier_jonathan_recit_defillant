@@ -1,7 +1,11 @@
+/* ========================================================================== */
+/* Liens d'accessibilité et navigation fixe au bas de l'écran. */
+/* ========================================================================== */
 body {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
 
+/* Lien caché hors-focus : visible immédiatement au clavier avec Tab. */
 .skip-link {
   position: fixed;
   z-index: 101;
@@ -20,6 +24,7 @@ body {
   transform: translateY(0);
 }
 
+/* Position fixe : la barre reste disponible pendant tout le défilement. */
 .reading-header {
   position: fixed;
   z-index: 100;
@@ -33,16 +38,19 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Menu regroupant les sept liens de chapitre. */
 .chapter-nav {
   max-width: 100rem;
   margin: 0 auto;
   padding: 0.6rem clamp(0.75rem, 3vw, 2.5rem) 0.45rem;
 }
 
+/* Sur grand écran, le bouton hamburger reste entièrement masqué. */
 .chapter-nav__toggle {
   display: none;
 }
 
+/* Les deux pseudo-éléments créent les lignes du hamburger animé. */
 .chapter-nav__toggle-icon {
   position: relative;
   width: 1.15rem;
@@ -72,6 +80,7 @@ body {
   top: 0.35rem;
 }
 
+/* Instructions réservées aux technologies d'assistance. */
 .chapter-nav__instructions {
   position: absolute;
   overflow: hidden;
@@ -82,6 +91,7 @@ body {
   clip-path: inset(50%);
 }
 
+/* Grille desktop : une colonne égale par chapitre. */
 .chapter-nav__list {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -91,6 +101,7 @@ body {
   list-style: none;
 }
 
+/* Couleurs distinctes associées à chaque chapitre. */
 .chapter-nav__list li:nth-child(1) {
   --chapter-color: #fcee09;
 }
@@ -119,6 +130,7 @@ body {
   --chapter-color: #45e6a8;
 }
 
+/* Apparence interactive des liens : état normal, survol et actif. */
 .chapter-nav__link {
   display: flex;
   flex-direction: column;
@@ -142,6 +154,7 @@ body {
     transform 180ms ease;
 }
 
+/* Petit identifiant numérique affiché au-dessus du titre du chapitre. */
 .chapter-nav__number {
   color: var(--chapter-color);
   font-size: 0.62rem;
@@ -150,6 +163,7 @@ body {
   line-height: 1;
 }
 
+/* Nom court visible dans le bouton de chapitre. */
 .chapter-nav__label {
   overflow: hidden;
   font-size: clamp(0.68rem, 0.9vw, 0.82rem);
@@ -158,6 +172,7 @@ body {
   text-overflow: ellipsis;
 }
 
+/* Les trois états mettent visuellement en évidence la destination courante. */
 .chapter-nav__link:hover,
 .chapter-nav__link:focus-visible,
 .chapter-nav__link[aria-current="location"] {
@@ -175,10 +190,12 @@ body {
   outline-offset: 3px;
 }
 
+/* Offset résistant aux navigateurs afin que l'ancre évite la barre fixe. */
 .chapter {
   scroll-margin-bottom: 5rem;
 }
 
+/* Mobile : le menu devient une grille compacte ouverte depuis le hamburger. */
 @media (max-width: 48rem) {
   body {
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
@@ -276,6 +293,7 @@ body {
   }
 }
 
+/* Désactivation des transitions lorsque l'utilisateur réduit les animations. */
 @media (prefers-reduced-motion: reduce) {
   .chapter-nav__link,
   .chapter-nav__toggle-icon,
@@ -285,11 +303,15 @@ body {
   }
 }
 
+/* ========================================================================== */
 /* DÉBUT barre de progression */
+/* Affichage du chapitre courant, puis ligne globale basée sur scrollY. */
+/* ========================================================================== */
 body {
   padding-bottom: calc(7rem + env(safe-area-inset-bottom));
 }
 
+/* Ligne dédiée au texte courant et à la barre de progression. */
 .reading-progress-row {
   display: grid;
   grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr);
@@ -300,6 +322,7 @@ body {
   border-top: 1px solid rgb(240 242 248 / 10%);
 }
 
+/* Texte condensé servant d'indicateur secondaire. */
 .reading-progress__chapter {
   overflow: hidden;
   color: rgb(240 242 248 / 55%);
@@ -311,6 +334,7 @@ body {
   white-space: nowrap;
 }
 
+/* Couleur actuelle et titre restent lisibles sur fond sombre. */
 .reading-progress__chapter #chapter-current {
   color: var(--chapter-color, var(--couleur-accent));
 }
@@ -320,6 +344,7 @@ body {
   letter-spacing: 0.03em;
 }
 
+/* Conteneur de la progression : conserve une hauteur stable. */
 .reading-progress {
   overflow: hidden;
   height: 0.3rem;
@@ -327,6 +352,7 @@ body {
   background: rgb(240 242 248 / 8%);
 }
 
+/* Le remplissage horizontal est piloté par une variable CSS mise à jour en JS. */
 .reading-progress__fill {
   display: block;
   width: 100%;
@@ -340,6 +366,7 @@ body {
     box-shadow 200ms ease;
 }
 
+/* Sur mobile, la barre partage la ligne du header avec le numéro de chapitre. */
 @media (max-width: 48rem) {
   body {
     padding-bottom: calc(8rem + env(safe-area-inset-bottom));
@@ -356,6 +383,7 @@ body {
   }
 }
 
+/* Réduit aussi la transition de la barre de lecture. */
 @media (prefers-reduced-motion: reduce) {
   .reading-progress__fill {
     transition-duration: 0.01ms;
@@ -363,18 +391,22 @@ body {
 }
 /* FIN barre de progression */
 
+/* Variable centrale calculée dynamiquement selon la hauteur réelle du header. */
 :root {
   --hauteur-navigation: 8rem;
 }
 
+/* Les ancres tiennent compte de l'espace occupé par la navigation fixe. */
 html {
   scroll-padding-bottom: var(--hauteur-navigation);
 }
 
+/* Décalage global pour éviter qu'un contenu soit caché sous la barre. */
 body {
   padding-bottom: var(--hauteur-navigation);
 }
 
+/* Même marge appliquée directement sur les sections de chapitre. */
 .chapter {
   scroll-margin-bottom: var(--hauteur-navigation);
 }

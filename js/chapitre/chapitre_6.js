@@ -5,6 +5,7 @@
 const N = 6;
 
 export function createMedia(chapter) {
+  // L'épilogue utilise un seul plan : ses répliques apparaîtront progressivement.
   const plan = chapter.contenu.plans[0];
 
   const bloc = document.createElement("div");

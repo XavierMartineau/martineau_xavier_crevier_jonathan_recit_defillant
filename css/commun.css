@@ -1,3 +1,6 @@
+/* ========================================================================== */
+/* Variables globales utilisées par tous les chapitres. */
+/* ========================================================================== */
 :root {
   --couleur-fond: #090a0f;
   --couleur-texte: #f0f2f8;
@@ -6,6 +9,7 @@
   --fond-texte: rgb(10 12 18 / 82%);
 }
 
+/* Réinitialisation universelle : dimensions prévisibles pour chaque élément. */
 *,
 *::before,
 *::after {
@@ -14,10 +18,12 @@
   padding: 0;
 }
 
+/* Défilement fluide vers les ancres internes. */
 html {
   scroll-behavior: smooth;
 }
 
+/* Fond général et typographie du récit. */
 body {
   overflow-x: hidden;
   background: var(--couleur-fond);
@@ -26,6 +32,7 @@ body {
   line-height: 1.65;
 }
 
+/* Conteneur de niveau chapitre : chaque section occupe au moins un écran. */
 .chapter {
   position: relative;
   display: flex;
@@ -35,6 +42,7 @@ body {
   overflow: hidden;
 }
 
+/* Zone médias commune : positionnement plein écran des décors et animations. */
 .imagesCh {
   position: relative;
   display: flex;
@@ -45,6 +53,7 @@ body {
   padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 8vw, 8rem);
 }
 
+/* Tous les éléments visuels sont superposés à la scène par .imagesCh. */
 .imagesCh img,
 .imagesCh canvas {
   position: absolute;
@@ -55,6 +64,7 @@ body {
   pointer-events: none;
 }
 
+/* Panneau texte commun avec accent latéral et effet de verre dépoli. */
 .chapter-content {
   position: relative;
   z-index: 10;
@@ -67,6 +77,7 @@ body {
   backdrop-filter: blur(8px);
 }
 
+/* Titres des chapitres et blocs de dialogue. */
 .chapter-title {
   margin-bottom: 1rem;
   color: var(--couleur-accent);
@@ -77,6 +88,7 @@ body {
   text-transform: uppercase;
 }
 
+/* Variante compacte permettant d'afficher un titre hors du panneau texte. */
 .chapter-heading {
   position: absolute;
   z-index: 30;
@@ -87,15 +99,18 @@ body {
   background: var(--fond-texte);
 }
 
+/* Couleur et taille des paragraphes du panneau commun. */
 .chapter-content p {
   color: var(--couleur-texte-secondaire);
   font-size: clamp(1rem, 1.5vw, 1.05rem);
 }
 
+/* Espacement vertical entre plusieurs paragraphes consécutifs. */
 .chapter-content p + p {
   margin-top: 1rem;
 }
 
+/* Adaptation tablette/mobile : textes en bas de scène et largeur complète. */
 @media (max-width: 48rem) {
   .imagesCh {
     align-items: flex-end;
@@ -107,6 +122,7 @@ body {
   }
 }
 
+/* L'accessibilité demande parfois d'éviter tout mouvement global. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

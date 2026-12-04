@@ -6,6 +6,7 @@ const N = 3;
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 function buildSouvenir(chapter, plan, suffixe) {
+  // Fabrique une scène de souvenir pouvant contenir Johnny et Alt simultanément.
   const bloc = document.createElement("div");
   bloc.className = `souvenirCh0${N} souvenir-${suffixe}`;
 
@@ -48,6 +49,7 @@ function buildSouvenir(chapter, plan, suffixe) {
 }
 
 function buildVerre() {
+  // Les cinq divs sont les poses successives de l'animation du verre.
   const verre = document.createElement("div");
   verre.className = "verreCh03";
   verre.setAttribute(

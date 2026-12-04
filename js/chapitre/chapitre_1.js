@@ -3,6 +3,7 @@
 // ============================================================================
 
 function blocTexte(classe, titre, paragraphes) {
+  // Fabrique un bloc accessible avec un titre optionnel.
   const div = document.createElement("div");
   div.className = classe;
   if (titre) {
@@ -20,6 +21,7 @@ function blocTexte(classe, titre, paragraphes) {
 }
 
 function buildScrollFrames(media) {
+  // Construit une succession de poses ; chaque pose reçoit son propre décalage CSS.
   const wrap = document.createElement("div");
   wrap.className = "imageCh0102";
 
@@ -45,6 +47,7 @@ function buildScrollFrames(media) {
 }
 
 export function createMedia(chapter) {
+  // La scène combine trois blocs de texte, un décor et une séquence d'images.
   const wrap = document.createElement("div");
   wrap.className = "imagesCh imagesCh01";
 

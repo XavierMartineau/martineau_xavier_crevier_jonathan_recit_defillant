@@ -1,9 +1,17 @@
+/* ==========================================================================
+   Chapitre 05 — Tour Arasaka / La guerre
+   Intro, quatre scènes fixes, Malorian animé et blocs de dialogue.
+   ==========================================================================
+*/
+
+/* Fond rouge sombre caractérisant la scène de guerre. */
 section.Cha05 {
   display: block;
   height: auto;
   background: #10080b;
 }
 
+/* Conteneur flexible empilant les éléments hors timeline native. */
 div.imagesCh05 {
   position: relative;
   height: auto;
@@ -15,6 +23,7 @@ div.imagesCh05 {
   background: radial-gradient(ellipse at center, #3a0c18 0%, #10080b 70%);
 }
 
+/* Images fixes utilisées comme décors alternatifs. */
 .Cha05 .imagesCh05 > img {
   position: relative;
   inset: auto;
@@ -24,6 +33,7 @@ div.imagesCh05 {
   object-fit: contain;
 }
 
+/* Cadrage du Malorian : planche de 46 poses en grille. */
 .imageCh0505 {
   position: relative;
   order: -1;
@@ -32,6 +42,7 @@ div.imagesCh05 {
   flex: none;
 }
 
+/* Chaque pose masque sa planche jusqu'au moment prévu. */
 .malorian-pose {
   position: absolute;
   inset: 0;
@@ -57,6 +68,7 @@ div.imagesCh05 {
   background-image: url("../../assets/video/scene_05/malorian-rotation-04.webp");
 }
 
+/* Ordre normal des blocs hors navigateur avec défilement natif activé. */
 .imageCh0501, .imageCh0501b { order: 1; }
 .Cha05 .texte-a { order: 2; --accent-dialogue: #ffb678; --texte-dialogue: #fff1e5; }
 .imageCh0502 { order: 3; }
@@ -81,6 +93,7 @@ div.contentCh05 {
   animation: none;
 }
 
+/* Accent local réutilisé par les titres, noms et bordures. */
 .Cha05 .Title05 {
   color: var(--accent-dialogue);
   font-size: clamp(0.55rem, 2.4vw, 1.15rem);
@@ -88,6 +101,7 @@ div.contentCh05 {
   white-space: nowrap;
 }
 
+/* Écran d'introduction couvrant toute la première portion du chapitre. */
 .introCh05 {
   --accent-dialogue: #83e2ff;
   --texte-dialogue: #e5f7ff;
@@ -103,6 +117,7 @@ div.contentCh05 {
   text-align: center;
 }
 
+/* Contenu centré de l'introduction. */
 .introCh05-contenu {
   width: min(100%, 560px);
 }
@@ -113,6 +128,7 @@ div.contentCh05 {
   text-shadow: 0 0 20px rgba(0, 180, 255, 0.5), 0 2px 12px #061724;
 }
 
+/* Bulles communes aux dialogues de guerre et à l'introduction. */
 .dialogue-ch05, .intro-dialogue {
   display: flow-root;
   container-type: inline-size;
@@ -136,6 +152,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4), 0 0 16px rgba(0, 180, 255, 0.12);
 }
 
+/* Portrait arrondi de Johnny placé dans les bulles concernées. */
 .Cha05 .introCh05 .johnny-portrait {
   width: 48px;
   height: 48px;
@@ -166,6 +183,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
   white-space: nowrap;
 }
 
+/* Timeline native : l'intro, les scènes et les dialogues sont synchronisés. */
 @supports (view-timeline-name: --chapitre-cinq) and (animation-timeline: --chapitre-cinq) and (animation-range: contain calc(5.75% + 0%) contain calc(5.75% + 2.15625%)) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha05 {
@@ -315,6 +333,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
       pointer-events: none;
     }
 
+    /* Panneau texte dépourvu de fond pour laisser les dialogues gérer leur apparence. */
     div.contentCh05 {
       --intervalle-dialogue: 1.60425%;
       --duree-dialogue: 16.0425%;

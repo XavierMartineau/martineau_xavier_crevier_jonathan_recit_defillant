@@ -1,9 +1,17 @@
+/* ==========================================================================
+   Chapitre 02 — Le band
+   Trois souvenirs superposés, portraits fixes et répliques alternées.
+   ==========================================================================
+*/
+
+/* Conteneur du chapitre dans sa forme normale (hors timeline native). */
 section.Cha02 {
   display: block;
   height: auto;
   background: #0a0d12;
 }
 
+/* Fond radial commun pour préparer le collage des trois plans. */
 div.imagesCh02 {
   position: relative;
   height: auto;
@@ -14,6 +22,7 @@ div.imagesCh02 {
   background: radial-gradient(ellipse at center, #16242e, #0a0d12 70%);
 }
 
+/* Chaque souvenir occupe tout l'écran lors de sa scène active. */
 .souvenirCh02 {
   order: 2;
   position: relative;
@@ -27,8 +36,10 @@ div.imagesCh02 {
   background: #0a0d12;
 }
 
+/* Premier plan placé en tête pour garantir un ordre logique de lecture. */
 .souvenir-un { order: 0; }
 
+/* Décor plein écran derrière le portrait et les paroles. */
 .Cha02 .souvenirCh02 .fondCh02 {
   position: absolute;
   inset: 0;
@@ -38,6 +49,7 @@ div.imagesCh02 {
   will-change: auto;
 }
 
+/* Voiles sombres servant à lisser le contraste du décor. */
 .souvenirCh02::after {
   position: absolute;
   z-index: 1;
@@ -48,6 +60,7 @@ div.imagesCh02 {
   pointer-events: none;
 }
 
+/* Portrait détaché placé à droite de la scène. */
 .Cha02 .souvenirCh02 .personnageCh02 {
   position: absolute;
   z-index: 2;
@@ -59,12 +72,14 @@ div.imagesCh02 {
   will-change: auto;
 }
 
+/* Zone gauche destinée au titre et aux répliques. */
 .parolesCh02 {
   position: relative;
   z-index: 3;
   width: min(48%, 560px);
 }
 
+/* Titre du band avec couleur turquoise et ombre portée. */
 .Cha02 .Title02 {
   margin: 0 0 1rem;
   color: #6affdc;
@@ -72,6 +87,7 @@ div.imagesCh02 {
   text-shadow: 0 2px 20px #000;
 }
 
+/* Style de base des bulles de dialogue. */
 .repliqueCh02 {
   margin: 0 0 0.7rem;
   padding: 0.7rem 1rem;
@@ -84,6 +100,7 @@ div.imagesCh02 {
   line-height: 1.45;
 }
 
+/* Variante pour les répliques attribuées à Alt. */
 .repliqueCh02.alt {
   margin-left: 1.5rem;
   color: #ffe9f4;
@@ -91,6 +108,7 @@ div.imagesCh02 {
   background: rgba(26, 8, 16, 0.94);
 }
 
+/* Nom de l'interlocuteur mis en évidence dans chaque bulle. */
 .repliqueCh02 span {
   display: block;
   color: #6affdc;
@@ -98,10 +116,12 @@ div.imagesCh02 {
   letter-spacing: 0.04em;
 }
 
+/* Couleur différente pour distinguer la prise de parole d'Alt. */
 .repliqueCh02.alt span {
   color: #ff5f9e;
 }
 
+/* Timeline native : trois plages de défilement correspondent aux trois plans. */
 @supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha02 {

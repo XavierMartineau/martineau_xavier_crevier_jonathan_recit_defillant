@@ -1,5 +1,6 @@
 /* ==========================================================================
    Chapitre 06 — Base & fallback (scène unique, personnage Johnny)
+   Le personnage reste fixe pendant l'apparition cumulée des répliques.
    ========================================================================== */
 .Cha06 {
   display: block;
