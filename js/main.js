@@ -112,9 +112,16 @@ async function init() {
     });
   });
 
-  // Chaque chargement de média peut modifier la hauteur disponible ; on rafraîchit.
-  // Déclare refresh pour conserver la valeur utilisée dans la suite de cette action.
-  const refresh = () => ScrollTrigger.refresh();
+  // Regroupe les chargements de médias d'une même frame en un seul recalcul.
+  let refreshScheduled = false;
+  const refresh = () => {
+    if (refreshScheduled) return;
+    refreshScheduled = true;
+    window.requestAnimationFrame(() => {
+      refreshScheduled = false;
+      ScrollTrigger.refresh();
+    });
+  };
   // Répète l’action pour chaque élément concerné.
   recit.querySelectorAll("img").forEach((img) => {
     // Vérifie cette condition avant de déclencher le traitement correspondant.

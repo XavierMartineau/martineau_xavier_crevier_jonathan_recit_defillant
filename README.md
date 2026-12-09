@@ -37,6 +37,8 @@ ne contient pas de frame 41 : la transition relie les images 40 et 42.
 
 La navigation et la barre de progression restent en bas de l'écran. Les scènes
 épinglées réservent leur hauteur pour garder les dialogues au-dessus des commandes.
+Les recalculs liés au chargement des médias sont regroupés par image d'animation ;
+la navigation actualise son chapitre seulement lorsque celui-ci change.
 
 ## Contenu des chapitres
 

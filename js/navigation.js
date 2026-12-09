@@ -31,6 +31,7 @@ const progressFill = progressBar?.querySelector(".reading-progress__fill");
 let scheduled = false;
 // Déclare chapters pour conserver la valeur utilisée dans la suite de cette action.
 let chapters = [];
+let activeIndex = -1;
 
 // Définit la fonction setChapterMenuOpen pour isoler cette étape du récit.
 function setChapterMenuOpen(isOpen) {
@@ -106,43 +107,37 @@ function update() {
   // Déclare index pour conserver la valeur utilisée dans la suite de cette action.
   const index = getActiveIndex();
 
+  // Lire les dimensions avant de modifier le DOM évite un recalcul de mise en page.
+  const scrollable = progressBar && progressFill
+    ? document.documentElement.scrollHeight - window.innerHeight
+    : 0;
+
   // 1. Lien actif dans la nav
   // Répète l’action pour chaque élément concerné.
-  chapterLinks.forEach((link, i) => {
-    // Vérifie cette condition avant de déclencher le traitement correspondant.
-    if (i === index) link.setAttribute("aria-current", "location");
-    // Applique ce traitement lorsque la condition précédente est fausse.
-    else link.removeAttribute("aria-current");
-  });
+  if (index !== activeIndex) {
+    // Le numéro, le titre et la couleur ne changent qu'au passage d'un chapitre.
+    const link = chapterLinks[index];
+    const title = link?.querySelector(".chapter-nav__label")?.textContent ?? "";
+    const color = link && progressRow
+      ? getComputedStyle(link).getPropertyValue("--chapter-color").trim()
+      : "";
 
-  // 2. Label du chapitre courant + couleur
-  // Déclare link pour conserver la valeur utilisée dans la suite de cette action.
-  const link = chapterLinks[index];
-  // Vérifie cette condition avant de déclencher le traitement correspondant.
-  if (link) {
-    // Vérifie cette condition avant de déclencher le traitement correspondant.
-    if (currentChapter) currentChapter.textContent = String(index);
-    // Vérifie cette condition avant de déclencher le traitement correspondant.
-    if (currentChapterTitle) {
-      // Insère le texte sans l’interpréter comme du HTML.
-      currentChapterTitle.textContent =
-        // Exécute cette fonction pour effectuer l’action prévue.
-        link.querySelector(".chapter-nav__label")?.textContent ?? "";
+    chapterLinks.forEach((chapterLink, i) => {
+      if (i === index) chapterLink.setAttribute("aria-current", "location");
+      else chapterLink.removeAttribute("aria-current");
+    });
+
+    if (link) {
+      if (currentChapter) currentChapter.textContent = String(index);
+      if (currentChapterTitle) currentChapterTitle.textContent = title;
+      if (progressRow) progressRow.style.setProperty("--chapter-color", color);
     }
-    // Vérifie cette condition avant de déclencher le traitement correspondant.
-    if (progressRow) {
-      // Déclare color pour conserver la valeur utilisée dans la suite de cette action.
-      const color = getComputedStyle(link).getPropertyValue("--chapter-color");
-      // Met à jour cette propriété CSS pour synchroniser l’apparence.
-      progressRow.style.setProperty("--chapter-color", color.trim());
-    }
+    activeIndex = index;
   }
 
   // 3. Barre de progression globale
   // Vérifie cette condition avant de déclencher le traitement correspondant.
   if (progressBar && progressFill) {
-    // Déclare scrollable pour conserver la valeur utilisée dans la suite de cette action.
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     // Déclare progress pour conserver la valeur utilisée dans la suite de cette action.
     const progress = scrollable > 0
       ? Math.min(1, Math.max(0, window.scrollY / scrollable))
