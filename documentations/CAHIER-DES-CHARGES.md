@@ -118,7 +118,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 | **Média animable 1 (Image en calques)** |            Xavier            | Découpage des calques, retouches et intégration de l'animation GSAP     |
 | **Média animable 2 (SVG animé)**        |           Jonathan           | Création/préparation vectorielle du SVG et animation CSS/GSAP           |
 | **Composant Vue : Navigation**          | Équipe _(Xavier & Jonathan)_ | Barre de progression et menu de navigation entre chapitres              |
-| **Fetch externe et Dataviz**            |            Xavier            | Requête API externe, traitement des données et rendu graphique          |
+| **Fetch externe et Dataviz**            |           Jonathan           | Requête API externe, traitement des données et rendu graphique          |
 | **Chargement des chapitres (JSON)**     | Équipe _(Xavier & Jonathan)_ | Création de la structure du JSON et fonction d'importation dynamique    |
 | **Structure commune**                   | Équipe _(Xavier & Jonathan)_ | Layout de base, réinitialisation CSS, grille responsive et typographies |
 
