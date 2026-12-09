@@ -10,6 +10,8 @@ if (!el.temps || !el.progression || !el.heure || !el.graphique) {
   // Arrête le module et indique que le HTML est incomplet.
   throw new Error("Dataviz : éléments HTML manquants.");
 }
+const panneau = el.graphique.closest("details");
+if (!panneau) throw new Error("Dataviz : panneau repliable manquant.");
 
 // Récupère le contexte de dessin ; le texte reste disponible sans contexte.
 const ctx = el.graphique.getContext("2d");
@@ -63,7 +65,7 @@ const heureToronto = () =>
 // Dessine les axes et la courbe de progression dans le canvas.
 function dessinerGraphique() {
   // Ne dessine pas sans contexte ou sans mesure à représenter.
-  if (!ctx || points.length === 0) return;
+  if (!ctx || points.length === 0 || !panneau.open) return;
 
   // Lit les dimensions internes du canvas utilisées pour les coordonnées.
   const largeur = el.graphique.width, hauteur = el.graphique.height;
@@ -130,6 +132,11 @@ function dessinerGraphique() {
   // Affiche la courbe ainsi construite.
   ctx.stroke();
 }
+
+// Dessine le graphique à son ouverture, après avoir évité les rendus cachés.
+panneau.addEventListener("toggle", () => {
+  if (panneau.open) dessinerGraphique();
+});
 
 // Actualise les mesures visibles et le graphique.
 function actualiser() {
