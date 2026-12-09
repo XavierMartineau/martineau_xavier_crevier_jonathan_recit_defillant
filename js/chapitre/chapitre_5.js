@@ -2,6 +2,8 @@
 // chapitre_5.js — La guerre : intro, images, Malorian au scroll, dialogues
 // ============================================================================
 
+import { initScrollSprites } from "../scroll-sprites.js";
+
 // Déclare SUFFIXES pour conserver la valeur utilisée dans la suite de cette action.
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
@@ -59,16 +61,21 @@ function buildScrollFrames(media) {
   // Met à jour cet attribut pour refléter l’état du contrôle.
   wrap.setAttribute("aria-label", media.alt || "");
 
-  // Répète l’action pour chaque élément concerné.
-  for (let i = 0; i < media.nombre_images; i++) {
-    // Déclare pose pour conserver la valeur utilisée dans la suite de cette action.
-    const pose = document.createElement("div");
-    // Les noms de classe associent chaque pose à sa planche et à son intervalle de scroll.
-    // Associe les classes CSS qui définissent l’apparence de cet élément.
-    pose.className = "malorian-pose pose-" + SUFFIXES[i];
-    // Ajoute le contenu construit au bon endroit dans le document.
-    wrap.appendChild(pose);
-  }
+  wrap.innerHTML = `<div class="malorian-pose"></div><canvas width="480" height="306" aria-hidden="true"></canvas>`;
+  initScrollSprites(wrap, {
+    timeline: "--chapitre-cinq",
+    rangeSupport: "contain calc(5.75% + 0%) contain calc(5.75% + 2.15625%)",
+    label: "l'animation du Malorian",
+    framesPerSheet: 46,
+    columns: 10,
+    stages: [
+      { start: 0, rotationStart: 0.095575, rotationEnd: 0.12115 },
+      { start: 0.3025, rotationStart: 0.3025, rotationEnd: 0.328075 },
+      { start: 0.535, rotationStart: 0.535, rotationEnd: 0.560575 },
+      { start: 0.7675, rotationStart: 0.7675, rotationEnd: 0.793075 },
+    ],
+    sheetPath: (index) => `assets/images/scene_05/malorian-rotation-0${index + 1}.webp`,
+  });
   // Renvoie ce résultat à la fonction ou à l’appelant.
   return wrap;
 }

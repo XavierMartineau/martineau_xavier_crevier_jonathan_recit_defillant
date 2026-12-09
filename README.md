@@ -70,9 +70,11 @@ et leurs dialogues restent accessibles en défilement normal.
 
 La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
 `assets/video/scene_05`. Comme cette vidéo ne contient pas de transparence, les
-planches reprennent le masque alpha de `assets/images/scene_05/malorian_360_transparent.webm`.
-Chaque planche contient 46 images de 960 × 612 pixels, disposées sur une grille
-de 10 × 5. La dernière image reprend la pose initiale pour fermer la rotation.
+planches reprennent le masque alpha de `assets/video/scene_05/malorian_360_transparent.webm`.
+Dans `assets/images/scene_05/`, chaque planche contient 46 images de
+480 × 306 pixels, disposées sur une grille de 10 × 5. Un canvas affiche
+uniquement la pose courante et charge les planches à la demande. La dernière
+image reprend la pose initiale pour fermer la rotation.
 Le titre et les trois textes de l'introduction de Johnny apparaissent
 progressivement dans une ambiance bleutée sur `Background_07.webp`, avant la
 première rotation. Les deux souvenirs de combat

@@ -42,30 +42,28 @@ div.imagesCh05 {
   flex: none;
 }
 
-/* Chaque pose masque sa planche jusqu'au moment prévu. */
 .malorian-pose {
   position: absolute;
   inset: 0;
-  background-size: 1000% 500%;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
-  opacity: 0;
+  background-image: url("../../assets/images/scene_05/malorian-pose-initiale.webp");
 }
 
-.pose-un {
-  background-image: url("../../assets/video/scene_05/malorian-rotation-01.webp");
-  opacity: 1;
+.imageCh0505 canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
 }
 
-.pose-deux {
-  background-image: url("../../assets/video/scene_05/malorian-rotation-02.webp");
+.imageCh0505.canvas-active .malorian-pose {
+  visibility: hidden;
 }
 
-.pose-trois {
-  background-image: url("../../assets/video/scene_05/malorian-rotation-03.webp");
-}
-
-.pose-quatre {
-  background-image: url("../../assets/video/scene_05/malorian-rotation-04.webp");
+.imageCh0505.canvas-active canvas {
+  visibility: visible;
 }
 
 /* Ordre normal des blocs hors navigateur avec défilement natif activé. */
@@ -262,48 +260,6 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
       animation-range: contain 0% contain 30.25%;
     }
 
-    .malorian-pose {
-      /* La première plage parcourt les sprites ; la seconde choisit la pose visible. */
-      animation-name: malorian-images, malorian-visible;
-      animation-duration: 1s, 1s;
-      animation-timing-function: linear, steps(1, end);
-      animation-fill-mode: both, none;
-      animation-timeline: --chapitre-cinq, --chapitre-cinq;
-      animation-range:
-        contain var(--rotation-debut) contain var(--rotation-fin),
-        contain var(--palier-debut) contain var(--palier-fin);
-    }
-
-    .pose-un {
-      --rotation-debut: 9.5575%;
-      --rotation-fin: 12.115%;
-      --palier-debut: 0%;
-      --palier-fin: 30.25%;
-      opacity: 0;
-      animation-fill-mode: both, both;
-    }
-
-    .pose-deux {
-      --rotation-debut: 30.25%;
-      --rotation-fin: 32.8075%;
-      --palier-debut: 30.25%;
-      --palier-fin: 53.5%;
-    }
-
-    .pose-trois {
-      --rotation-debut: 53.5%;
-      --rotation-fin: 56.0575%;
-      --palier-debut: 53.5%;
-      --palier-fin: 76.75%;
-    }
-
-    .pose-quatre {
-      --rotation-debut: 76.75%;
-      --rotation-fin: 79.3075%;
-      --palier-debut: 76.75%;
-      --palier-fin: 100%;
-    }
-
     .Cha05 .introCh05 {
       position: absolute;
       z-index: 8;
@@ -389,26 +345,6 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
       }
     }
   }
-}
-
-/* Chaque planche contient 46 images disposées sur une grille de 10 par 5. */
-@keyframes malorian-images {
-  /* Le mouvement avance par pas afin de ne jamais interpoler entre deux sprites. */
-  0% { background-position: 0% 0%; animation-timing-function: steps(9, end); }
-  20% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
-  22.222222% { background-position: 0% 25%; animation-timing-function: steps(9, end); }
-  42.222222% { background-position: 100% 25%; animation-timing-function: steps(1, end); }
-  44.444444% { background-position: 0% 50%; animation-timing-function: steps(9, end); }
-  64.444444% { background-position: 100% 50%; animation-timing-function: steps(1, end); }
-  66.666667% { background-position: 0% 75%; animation-timing-function: steps(9, end); }
-  86.666667% { background-position: 100% 75%; animation-timing-function: steps(1, end); }
-  88.888889% { background-position: 0% 100%; animation-timing-function: steps(5, end); }
-  100% { background-position: 55.555556% 100%; }
-}
-
-@keyframes malorian-visible {
-  from { opacity: 1; }
-  to { opacity: 0; }
 }
 
 @keyframes malorian-deplacement {
