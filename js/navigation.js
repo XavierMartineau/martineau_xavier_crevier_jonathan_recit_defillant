@@ -23,6 +23,7 @@ let chapters = [];
 function setChapterMenuOpen(isOpen) {
   if (!chapterNav || !chapterNavToggle) return;
 
+  // La classe pilote l'affichage CSS ; les attributs ARIA annoncent le même état.
   chapterNav.classList.toggle("is-open", isOpen);
   chapterNavToggle.setAttribute("aria-expanded", String(isOpen));
   chapterNavToggle.setAttribute(
@@ -48,12 +49,15 @@ function updateReadingHeaderHeight() {
 function getActiveIndex() {
   const middle = window.innerHeight / 2;
 
+  // Le chapitre actif est celui qui traverse la ligne médiane du viewport.
   let index = chapters.findIndex((chapter) => {
     const b = chapter.getBoundingClientRect();
     return b.top <= middle && b.bottom > middle;
   });
 
   if (index === -1) {
+    // En dehors des sections (avant la première ou après la dernière), choisir
+    // la section la plus proche évite de laisser un index sans correspondance.
     index =
       window.scrollY < chapters[0].offsetTop ? 0 : chapters.length - 1;
   }
@@ -110,6 +114,7 @@ function scheduleUpdate() {
 }
 
 function handleChapterNavigationKeydown(event) {
+  // Échap ferme le menu mobile et rend le focus à son bouton d'ouverture.
   if (
     event.key === "Escape" &&
     chapterNavToggle?.getAttribute("aria-expanded") === "true"
@@ -229,6 +234,7 @@ if (recit) {
   if (!init()) {
     // Cas 2 : on attend que main.js les injecte
     const observer = new MutationObserver(() => {
+      // Dès que les liens et les sections correspondent, l'observation devient inutile.
       if (init()) observer.disconnect();
     });
     observer.observe(recit, { childList: true });

@@ -93,6 +93,8 @@ div.contentCh00 .prologue-titre p {
   opacity: 1;
 }
 
+/* Sans prise en charge des timelines de vue, tout le texte reste visible
+   dans le flux normal : aucune information ne dépend de l'animation. */
 /* Timeline native : agrandit la scène pour synchroniser trois textes au scroll. */
 @supports (animation-timeline: --chapitre-zero) and
   (animation-range: contain 0% contain 100%) {
@@ -186,6 +188,7 @@ div.contentCh00 .prologue-titre p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Le mode sans mouvement privilégie une scène statique et masque la vidéo. */
   section.Cha00 {
     height: auto;
     min-height: 100vh;

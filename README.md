@@ -75,3 +75,37 @@ première rotation. Les deux souvenirs de combat
 Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
 depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.
 En mode animations réduites, les bulles restent affichées sous les images.
+
+## Repères dans le projet
+
+- `index.html` fournit le document, la navigation accessible et le conteneur vide
+  dans lequel les chapitres sont insérés.
+- `js/main.js` charge `data/data.json`, choisit le module correspondant à chaque
+  numéro de chapitre et construit les sections dans l'ordre des données.
+- `js/navigation.js` suit la section visible, synchronise le menu et actualise la
+  barre de progression. Il attend l'insertion des chapitres avant de s'initialiser.
+- `js/chapitre/chapitre_N.js` transforme les données d'un chapitre en éléments
+  HTML. La fonction `createMedia` construit son contenu ; certains modules
+  proposent aussi `animate` pour les effets GSAP facultatifs.
+- `css/style.css` importe les styles communs, les styles de chaque chapitre,
+  puis ceux de la navigation. Les règles propres à une scène se trouvent dans
+  `css/chapitres/ch-NN.css`.
+- `assets/images/`, `assets/video/` et `assets/fonts/` regroupent les médias
+  référencés par les données et les styles. Les chemins de médias sont relatifs
+  à la racine du site.
+- `documentations/` contient le cahier des charges et les journaux de projet ;
+  les crédits et les détails de certaines animations sont documentés dans ce fichier.
+
+## Modifier les données d'un chapitre
+
+Les textes, titres, identifiants et chemins de médias sont déclarés dans
+`data/data.json`. Chaque entrée possède un identifiant HTML (`id`) et un numéro
+(`numero`) : ce numéro doit correspondre à la position du module dans le tableau
+`chapterModules` de `js/main.js`. Les structures détaillées diffèrent selon le
+chapitre ; il faut donc conserver les noms de propriétés attendus par son module
+JavaScript (par exemple `medias`, `contenu.plans`, `repliques` ou `textes`).
+
+Le fichier de données est du JSON strict : les commentaires `//` et `/* ... */`
+ne sont pas permis et provoqueraient une erreur de chargement. Les explications
+sur sa structure se trouvent ici ; les libellés accessibles des images restent
+dans leur propriété `alt`.

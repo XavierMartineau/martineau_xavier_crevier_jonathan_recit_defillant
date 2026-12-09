@@ -30,6 +30,7 @@ async function init() {
   }
   const chapters = await response.json();
 
+  // Construire toutes les sections en mémoire limite les mises à jour successives du DOM.
   // Construction des sections avant toute animation ou écoute du défilement.
   const sections = chapters.map((chapter) => {
     const module = chapterModules[chapter.numero];
@@ -61,6 +62,7 @@ async function init() {
 
   gsap.registerPlugin(ScrollTrigger);
 
+  // matchMedia nettoie la configuration lorsque la préférence système change.
   // Les animations GSAP sont désactivées lorsque le mouvement est réduit.
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     chapters.forEach((chapter, index) => {

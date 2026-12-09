@@ -74,6 +74,8 @@
   pointer-events: none;
 }
 
+/* La scène unique superpose la photo et le texte ; l'empilement z-index
+   maintient les dialogues au premier plan sans intercepter les clics. */
 .parolesCh06 {
   position: relative;
   z-index: 3;
@@ -116,6 +118,8 @@
    ========================================================================== */
 @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
+    /* L'écran reste fixe pendant que la section fournit une longue progression
+       pour révéler les répliques l'une après l'autre. */
     .Cha06 {
       /* Hauteur de défilement proportionnée aux répliques successives */
       height: 1200vh;
@@ -192,6 +196,7 @@
    Mobile (<= 48rem / 768px) & écrans de faible hauteur
    ========================================================================== */
 @media (max-width: 48rem) {
+  /* Sur mobile, le texte gagne toute la largeur et le portrait reste en retrait. */
   .souvenirCh06 {
     padding: clamp(1rem, 4vh, 2rem) clamp(1rem, 5vw, 2.5rem)
       calc(clamp(1rem, 3vh, 1.75rem) + var(--hauteur-navigation, 8rem));

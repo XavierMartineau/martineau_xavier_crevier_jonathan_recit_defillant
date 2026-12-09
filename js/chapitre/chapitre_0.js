@@ -3,13 +3,16 @@
 // ============================================================================
 
 export function createMedia(chapter) {
-  // Premier média du chapitre : il contient la vidéo et sa vignette de secours.
+  // Les médias du prologue sont décrits dans data.json ; on utilise ici
+  // le premier élément, qui fournit la vidéo, son affiche et son texte alternatif.
   const m = chapter.medias[0];
 
-  // Le conteneur couvre toute la scène et accueille la vidéo puis les blocs texte.
+  // Le conteneur de scène sert de repère aux styles du chapitre 00.
   const wrap = document.createElement("div");
   wrap.className = "imagesCh imagesCh00";
 
+  // La vidéo est muette et intégrée à la page pour autoriser la lecture automatique.
+  // La version WebM est préférée si elle existe ; le MP4 reste le repli compatible.
   wrap.innerHTML = `
     <video id="prologue-video" class="imageCh0001 layer-bg"
       autoplay loop muted playsinline preload="auto"
@@ -23,6 +26,7 @@ export function createMedia(chapter) {
         <p>${chapter.texte[0]}</p>
       </div>
       <div class="prologue-textes">
+        <!-- La première phrase est déjà affichée avec le titre ; les suivantes défilent. -->
         ${chapter.texte
           .slice(1)
           .map((t) => `<div class="prologue-texte"><p>${t}</p></div>`)
@@ -33,7 +37,8 @@ export function createMedia(chapter) {
 }
 
 export function animate(section) {
-  // Met la vidéo en pause hors écran pour économiser les ressources.
+  // ScrollTrigger ne contrôle la vidéo que lorsqu'il est disponible.
+  // La lecture est suspendue hors écran afin d'éviter un décodage inutile.
   const v = section.querySelector("video");
   if (v && window.ScrollTrigger) {
     window.ScrollTrigger.create({

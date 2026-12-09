@@ -33,6 +33,7 @@ div.imagesCh03 {
 
 /* Chaque div contient une planche horizontale animée par background-position. */
 .verre-pose {
+  /* Les pourcentages de background-position parcourent la grille de sprites. */
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
@@ -152,6 +153,8 @@ div.imagesCh03 {
   color: #e2a2ff;
 }
 
+/* Même structure qu'au chapitre précédent, mais avec des paliers plus courts :
+   la rotation du verre précède les six souvenirs. */
 /* Timeline native : verre puis alternance entre six souvenirs. */
 @supports (view-timeline-name: --chapitre-trois) and (animation-timeline: --chapitre-trois) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
@@ -181,6 +184,7 @@ div.imagesCh03 {
     }
 
     .verre-pose {
+      /* Une animation choisit l'image de la planche, l'autre gère sa visibilité. */
       animation-name: verre-images, verre-visible;
       animation-duration: 1s, 1s;
       animation-timing-function: linear, steps(1, end);
@@ -292,6 +296,7 @@ div.imagesCh03 {
 }
 
 @keyframes verre-images {
+  /* Chaque ligne représente une rangée de la planche ; steps garde les sprites nets. */
   0% { background-position: 0% 0%; animation-timing-function: steps(7, end); }
   23.333333% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
   26.666667% { background-position: 0% 33.333333%; animation-timing-function: steps(7, end); }
@@ -342,6 +347,7 @@ div.imagesCh03 {
 }
 
 @media (max-width: 700px) {
+  /* Les personnages restent présents sans masquer le dialogue sur téléphone. */
   .souvenirCh03 {
     padding: 4vh 5%;
   }

@@ -183,6 +183,8 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
   white-space: nowrap;
 }
 
+/* Le parcours animé n'est activé que si le navigateur prend en charge les
+   view timelines et si l'utilisateur n'a pas demandé une réduction du mouvement. */
 /* Timeline native : l'intro, les scènes et les dialogues sont synchronisés. */
 @supports (view-timeline-name: --chapitre-cinq) and (animation-timeline: --chapitre-cinq) and (animation-range: contain calc(5.75% + 0%) contain calc(5.75% + 2.15625%)) {
   @media (prefers-reduced-motion: no-preference) {
@@ -261,6 +263,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
     }
 
     .malorian-pose {
+      /* La première plage parcourt les sprites ; la seconde choisit la pose visible. */
       animation-name: malorian-images, malorian-visible;
       animation-duration: 1s, 1s;
       animation-timing-function: linear, steps(1, end);
@@ -378,6 +381,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
     .Cha05 .dialogue-ch05:nth-child(7) { --decalage: calc(var(--intervalle-dialogue) * 6); }
     .Cha05 .dialogue-ch05:nth-child(8) { --decalage: calc(var(--intervalle-dialogue) * 7); }
 
+    /* Sur écran étroit, le panneau narratif utilise presque toute la largeur. */
     @media (max-width: 480px) {
       div.contentCh05 {
         width: 92%;
@@ -389,6 +393,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
 
 /* Chaque planche contient 46 images disposées sur une grille de 10 par 5. */
 @keyframes malorian-images {
+  /* Le mouvement avance par pas afin de ne jamais interpoler entre deux sprites. */
   0% { background-position: 0% 0%; animation-timing-function: steps(9, end); }
   20% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
   22.222222% { background-position: 0% 25%; animation-timing-function: steps(9, end); }
@@ -452,6 +457,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
 }
 
 @keyframes defilement-dialogues {
+  /* Les bulles remontent dans la zone disponible au-dessus de la navigation fixe. */
   0%, 20% { opacity: 1; transform: translateY(7vh); }
   75%, 97% { opacity: 1; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
   100% { opacity: 0; transform: translateY(min(7vh, calc(93vh - var(--hauteur-navigation, 0px) - 100%))); }
@@ -464,6 +470,7 @@ div.contentCh05 .dialogue-ch05 p, .intro-dialogue p {
 }
 
 @media (max-width: 768px) {
+  /* Portraits et bulles sont plus compacts pour préserver l'espace de lecture. */
   .Cha05 .imageCh0505 {
     --malorian-decalage: -8vw;
   }

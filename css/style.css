@@ -1,5 +1,6 @@
-/* Point d'entrée CSS : chaque fichier reste spécialisé pour sa zone du récit. */
-/* Le CSS commun, puis un fichier par chapitre */
+/* Point d'entrée des styles chargés par index.html.
+   Charger d'abord les règles partagées, puis chaque chapitre, et finir par
+   la navigation afin que les composants communs puissent recevoir leurs ajustements. */
 @import url("commun.css");
 @import url("chapitres/ch-00.css");
 @import url("chapitres/ch-01.css");

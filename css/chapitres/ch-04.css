@@ -91,6 +91,7 @@ div.imagesCh04 {
   text-shadow: 0 2px 20px #000;
 }
 
+/* Style de base : le repli sans timeline affiche chaque souvenir dans le document. */
 .repliqueCh04 {
   margin: 0 0 0.7rem;
   padding: 0.7rem 1rem;
@@ -126,6 +127,7 @@ div.imagesCh04 {
    --------------------------------------------------------------- */
 @supports (view-timeline-name: --chapitre-quatre) and (animation-timeline: --chapitre-quatre) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
+    /* Trois paliers de même durée présentent les souvenirs avant l'assaut. */
     section.Cha04 {
       height: 1800vh;
       overflow: clip;
@@ -190,6 +192,7 @@ div.imagesCh04 {
 /* ------------------- Keyframes (identiques au ch. 3) ------------------- */
 
 @keyframes souvenir-alt {
+  /* Transition commune des plans : entrée douce, temps de lecture, puis sortie. */
   0% { opacity: 0; transform: scale(1.04); }
   12%, 86% { opacity: 1; transform: scale(1); }
   100% { opacity: 0; transform: scale(1.02); }
@@ -221,6 +224,7 @@ div.imagesCh04 {
 /* ------------------------------ Mobile ------------------------------ */
 
 @media (max-width: 700px) {
+  /* Le texte passe devant le portrait et garde des marges adaptées au mobile. */
   .souvenirCh04 {
     padding: 4vh 5%;
   }

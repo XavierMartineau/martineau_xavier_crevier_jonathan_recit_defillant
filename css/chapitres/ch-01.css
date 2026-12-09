@@ -84,6 +84,8 @@ div.contentCh01 {
 @supports (animation-timeline: --chapitre-un) and
   (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
+    /* La longue section transforme la progression du scroll en temps d'animation.
+       Le contenu reste dans une scène collée pour maintenir Johnny à l'écran. */
     section.Cha01 {
       height: 700vh;
       overflow: clip;
@@ -101,6 +103,7 @@ div.contentCh01 {
 
     div.imagesCh01 .johnny-frame {
       mix-blend-mode: plus-lighter;
+      /* La plage centrée sur --frame ne fait apparaître qu'une pose à la fois. */
       animation: johnny-pose linear both;
       animation-timeline: --chapitre-un;
       animation-range: contain calc((var(--frame) - 1) * 2.136364%) contain
@@ -151,6 +154,7 @@ div.contentCh01 {
 }
 
 @keyframes johnny-pose {
+  /* Une pose est cachée à ses limites et visible au centre de son intervalle. */
   0%,
   100% {
     opacity: 0;
@@ -180,6 +184,7 @@ div.contentCh01 {
 }
 
 @keyframes johnny-zoom {
+  /* Le point de transformation suit les yeux pour guider l'entrée dans le souvenir. */
   from {
     transform: scale(1);
   }

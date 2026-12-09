@@ -5,7 +5,7 @@
 const N = 6;
 
 export function createMedia(chapter) {
-  // L'épilogue utilise un seul plan : ses répliques apparaîtront progressivement.
+  // L'épilogue est une scène unique ; ses répliques s'accumulent à mesure du scroll.
   const plan = chapter.contenu.plans[0];
 
   const bloc = document.createElement("div");
@@ -24,6 +24,7 @@ export function createMedia(chapter) {
   bloc.appendChild(img);
 
   const paroles = document.createElement("div");
+  // Les dialogues restent groupés pour être révélés par la timeline du chapitre.
   paroles.className = `parolesCh0${N}`;
 
   if (plan.titre) {
@@ -33,6 +34,7 @@ export function createMedia(chapter) {
     paroles.appendChild(h2);
   }
 
+  // Une bulle distincte par réplique permet de les afficher progressivement.
   (plan.repliques || []).forEach((r) => {
     const p = document.createElement("p");
     p.className = `repliqueCh0${N} ${r.auteur}`;
@@ -51,6 +53,7 @@ export function createMedia(chapter) {
 }
 
 export function animate(section) {
+  // Le déplacement du décor est un enrichissement facultatif de l'épilogue.
   if (!(window.gsap && window.ScrollTrigger)) return;
   const fond = section.querySelector(`.fondCh0${N}`);
   if (fond) {

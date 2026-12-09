@@ -190,6 +190,7 @@ body {
   outline-offset: 3px;
 }
 
+/* Le lien d'ancre doit s'arrêter avant la barre fixe, même sans JavaScript. */
 /* Offset résistant aux navigateurs afin que l'ancre évite la barre fixe. */
 .chapter {
   scroll-margin-bottom: 5rem;
@@ -197,6 +198,7 @@ body {
 
 /* Mobile : le menu devient une grille compacte ouverte depuis le hamburger. */
 @media (max-width: 48rem) {
+  /* Le bouton et l'indicateur partagent une ligne ; la liste s'ouvre au-dessus. */
   body {
     padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
@@ -269,6 +271,7 @@ body {
     display: grid;
   }
 
+  /* Les cibles tactiles gardent une taille confortable et les titres sont tronqués. */
   .chapter-nav__list li {
     min-width: 0;
   }
@@ -360,6 +363,7 @@ body {
   background: var(--chapter-color, var(--couleur-accent));
   box-shadow: 0 0 0.8rem var(--chapter-color, var(--couleur-accent));
   transform: scaleX(var(--reading-progress, 0));
+  /* L'origine à gauche fait croître la barre dans le sens habituel de lecture. */
   transform-origin: left center;
   transition:
     background-color 200ms ease,
@@ -368,6 +372,7 @@ body {
 
 /* Sur mobile, la barre partage la ligne du header avec le numéro de chapitre. */
 @media (max-width: 48rem) {
+  /* La barre de progression est compacte pour tenir à côté du menu mobile. */
   body {
     padding-bottom: calc(8rem + env(safe-area-inset-bottom));
   }
@@ -393,6 +398,7 @@ body {
 
 /* Variable centrale calculée dynamiquement selon la hauteur réelle du header. */
 :root {
+  /* Valeur de repli utilisée avant que ResizeObserver mesure l'en-tête réel. */
   --hauteur-navigation: 8rem;
 }
 
@@ -413,6 +419,8 @@ body {
 
 /* Les scènes épinglées doivent rester au-dessus du navigateur. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Chaque scène épinglée utilise la hauteur réellement disponible au-dessus
+     de l'en-tête fixe, plutôt que de passer sous les commandes de navigation. */
   @supports (animation-timeline: --chapitre-zero) and (animation-range: contain 0% contain 100%) {
     div.imagesCh00 {
       height: calc(100vh - var(--hauteur-navigation));

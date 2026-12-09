@@ -3,7 +3,8 @@
 // ============================================================================
 
 function blocTexte(classe, titre, paragraphes) {
-  // Fabrique un bloc accessible avec un titre optionnel.
+  // Centralise la création des panneaux narratifs du chapitre.
+  // textContent est utilisé pour traiter les données comme du texte, pas comme du HTML.
   const div = document.createElement("div");
   div.className = classe;
   if (titre) {
@@ -21,13 +22,16 @@ function blocTexte(classe, titre, paragraphes) {
 }
 
 function buildScrollFrames(media) {
-  // Construit une succession de poses ; chaque pose reçoit son propre décalage CSS.
+  // Crée une image par pose : la variable --frame permet au CSS de synchroniser
+  // leur apparition avec la progression de la timeline.
   const wrap = document.createElement("div");
   wrap.className = "imageCh0102";
 
   for (let i = 0; i < media.nombre_images; i++) {
+    // L'animation source ne fournit pas la pose 41 : on ne génère pas cette image.
     if (i === 41) continue;
     const img = document.createElement("img");
+    // Les index après la pose absente sont décalés pour conserver la suite CSS.
     const frame = i > 41 ? i - 1 : i;
     img.className = "johnny-frame" +
       (i === 0 ? " premiere" : "") +
@@ -47,7 +51,7 @@ function buildScrollFrames(media) {
 }
 
 export function createMedia(chapter) {
-  // La scène combine trois blocs de texte, un décor et une séquence d'images.
+  // Les trois panneaux correspondent aux trois passages du récit.
   const wrap = document.createElement("div");
   wrap.className = "imagesCh imagesCh01";
 
@@ -59,6 +63,7 @@ export function createMedia(chapter) {
   wrap.appendChild(blocTexte("chapter-content contentCh01 texte-b", null, [chapter.texte[1]]));
   wrap.appendChild(blocTexte("chapter-content contentCh01 texte-c", null, [chapter.texte[2]]));
 
+  // Le décor et l'animation sont des médias distincts dans data.json.
   const fond = chapter.medias.find((m) => m.type === "image");
   if (fond) {
     const img = document.createElement("img");
@@ -69,6 +74,7 @@ export function createMedia(chapter) {
   }
 
   const scroll = chapter.medias.find((m) => m.type === "scroll_animation");
+  // Les frames ne sont ajoutées que si une animation est décrite pour ce chapitre.
   if (scroll) wrap.appendChild(buildScrollFrames(scroll));
 
   return wrap;

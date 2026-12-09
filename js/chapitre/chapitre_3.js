@@ -6,7 +6,8 @@ const N = 3;
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 function buildSouvenir(chapter, plan, suffixe) {
-  // Fabrique une scène de souvenir pouvant contenir Johnny et Alt simultanément.
+  // Transforme un souvenir en décor, portraits (un ou plusieurs) et répliques.
+  // Les portraits sont fournis comme tableau, car Johnny et Alt peuvent coexister.
   const bloc = document.createElement("div");
   bloc.className = `souvenirCh0${N} souvenir-${suffixe}`;
 
@@ -16,6 +17,7 @@ function buildSouvenir(chapter, plan, suffixe) {
   fond.alt = plan.fond.alt || "";
   bloc.appendChild(fond);
 
+  // Chaque portrait garde sa classe de placement et son texte alternatif propres.
   (plan.portraits || []).forEach((pt) => {
     const img = document.createElement("img");
     img.className = `personnageCh0${N} ${pt.classe}`;
@@ -34,6 +36,7 @@ function buildSouvenir(chapter, plan, suffixe) {
     paroles.appendChild(h2);
   }
 
+  // Le nom est séparé du texte pour être mis en valeur par le CSS.
   (plan.repliques || []).forEach((r) => {
     const p = document.createElement("p");
     p.className = `repliqueCh0${N} ${r.auteur}`;
@@ -49,7 +52,7 @@ function buildSouvenir(chapter, plan, suffixe) {
 }
 
 function buildVerre() {
-  // Les cinq divs sont les poses successives de l'animation du verre.
+  // Chaque élément affiche une planche de sprites différente selon la timeline CSS.
   const verre = document.createElement("div");
   verre.className = "verreCh03";
   verre.setAttribute(
@@ -70,6 +73,7 @@ function buildVerre() {
 }
 
 export function createMedia(chapter) {
+  // Le verre ouvre le chapitre ; les médias de type souvenir suivent dans l'ordre JSON.
   const wrap = document.createElement("div");
   wrap.className = `imagesCh imagesCh0${N}`;
   wrap.appendChild(buildVerre());
@@ -80,6 +84,7 @@ export function createMedia(chapter) {
 }
 
 export function animate(section) {
+  // Décale légèrement chaque décor en fonction du scroll pour créer de la profondeur.
   if (!(window.gsap && window.ScrollTrigger)) return;
   section.querySelectorAll(`.fondCh0${N}`).forEach((fond) => {
     window.gsap.fromTo(

@@ -5,7 +5,8 @@
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 function buildDialogue(d, classe) {
-  // Dialogue réutilisable : ajoute un portrait et un nom seulement si les données les fournissent.
+  // Fabrique une bulle réutilisable pour l'introduction et les quatre scènes.
+  // Le portrait et le nom sont facultatifs selon les champs présents dans data.json.
   const div = document.createElement("div");
   div.className = classe;
   if (d.portrait) {
@@ -28,6 +29,7 @@ function buildDialogue(d, classe) {
 }
 
 function buildScrollFrames(media) {
+  // Les poses du Malorian partagent une même zone ; le CSS choisit leur sprite visible.
   const wrap = document.createElement("div");
   wrap.className = media.classe;
   wrap.setAttribute("role", "img");
@@ -35,6 +37,7 @@ function buildScrollFrames(media) {
 
   for (let i = 0; i < media.nombre_images; i++) {
     const pose = document.createElement("div");
+    // Les noms de classe associent chaque pose à sa planche et à son intervalle de scroll.
     pose.className = "malorian-pose pose-" + SUFFIXES[i];
     wrap.appendChild(pose);
   }
@@ -42,10 +45,11 @@ function buildScrollFrames(media) {
 }
 
 export function createMedia(chapter) {
+  // L'ordre d'ajout est important : il définit l'ordre de lecture sans animations CSS.
   const wrap = document.createElement("div");
   wrap.className = "imagesCh imagesCh05";
 
-  // Intro
+  // L'introduction est facultative ; elle présente le chapitre avant les scènes.
   if (chapter.intro) {
     const intro = document.createElement("div");
     intro.className = "introCh05";
@@ -64,7 +68,7 @@ export function createMedia(chapter) {
     wrap.appendChild(intro);
   }
 
-  // Médias : images fixes + animation du Malorian
+  // Les images fixes et l'animation sont sélectionnées selon leur type de média.
   (chapter.medias || []).forEach((m) => {
     if (m.type === "image") {
       const img = document.createElement("img");
@@ -77,7 +81,7 @@ export function createMedia(chapter) {
     }
   });
 
-  // Blocs de dialogues texte-a → texte-d
+  // Les blocs narratifs suivent les images ; chaque classe identifie un palier du récit.
   (chapter.textes || []).forEach((bloc) => {
     const div = document.createElement("div");
     div.className = `chapter-content contentCh05 ${bloc.classe}`;

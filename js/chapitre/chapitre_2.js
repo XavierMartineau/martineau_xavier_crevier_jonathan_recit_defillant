@@ -5,7 +5,8 @@
 const N = 2;
 
 function buildSouvenir(chapter, plan, suffixe, index) {
-  // Chaque plan représente un souvenir distinct avec décor, portrait et répliques.
+  // Un plan de data.json devient une scène autonome : décor, personnage, puis texte.
+  // Le suffixe permet au CSS de sélectionner chaque souvenir pendant le défilement.
   const bloc = document.createElement("div");
   bloc.className = `souvenirCh0${N} souvenir-${suffixe}`;
 
@@ -22,6 +23,7 @@ function buildSouvenir(chapter, plan, suffixe, index) {
   bloc.appendChild(img);
 
   const paroles = document.createElement("div");
+  // Le panneau de paroles reste au-dessus du décor et du portrait dans l'empilement CSS.
   paroles.className = `parolesCh0${N}`;
 
   if (plan.titre) {
@@ -31,6 +33,7 @@ function buildSouvenir(chapter, plan, suffixe, index) {
     paroles.appendChild(h2);
   }
 
+  // Une scène peut contenir plusieurs répliques ; le tableau vide est accepté.
   (plan.repliques || []).forEach((r) => {
     const p = document.createElement("p");
     p.className = `repliqueCh0${N} ${r.auteur}`;
@@ -48,6 +51,7 @@ function buildSouvenir(chapter, plan, suffixe, index) {
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
 export function createMedia(chapter) {
+  // Le wrapper commun permet aux règles Cha02 de contrôler les trois scènes ensemble.
   const wrap = document.createElement("div");
   wrap.className = `imagesCh imagesCh0${N}`;
   chapter.contenu.plans.forEach((plan, i) =>
@@ -57,6 +61,7 @@ export function createMedia(chapter) {
 }
 
 export function animate(section) {
+  // Le mouvement de parallaxe est décoratif : sans GSAP, les scènes restent lisibles.
   if (!(window.gsap && window.ScrollTrigger)) return;
   section.querySelectorAll(`.fondCh0${N}`).forEach((fond) => {
     window.gsap.fromTo(
