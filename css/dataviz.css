@@ -1,0 +1,53 @@
+/* Panneau fixe, placé au-dessus du récit. */
+.dataviz {
+  position: fixed;
+  z-index: 90;
+  top: calc(env(safe-area-inset-top) + 0.75rem);
+  right: 0.75rem;
+  width: min(22rem, calc(100vw - 1.5rem));
+  color: var(--couleur-texte);
+  font-size: 0.9rem;
+}
+
+/* Fond et bouton d'ouverture du panneau. */
+.dataviz details {
+  background: rgb(8 10 16 / 96%);
+  border: 1px solid var(--couleur-accent);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 45%);
+}
+
+.dataviz summary {
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.dataviz summary:focus-visible {
+  outline: 2px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+/* Contenu défilable sur les petits écrans. */
+.dataviz__contenu {
+  max-height: min(60vh, 24rem);
+  overflow-y: auto;
+  padding: 0 0.8rem 0.8rem;
+}
+
+.dataviz__contenu p {
+  margin-bottom: 0.4rem;
+}
+
+.dataviz__contenu a {
+  color: var(--couleur-accent);
+}
+
+/* Graphique adapté à la largeur du panneau. */
+.dataviz canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.4rem;
+  background: #101520;
+}
