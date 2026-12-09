@@ -9,7 +9,9 @@
   </head>
   <body>
     <!-- Lien d'accessibilité permettant de sauter directement au récit. -->
-    <a class="skip-link" href="#recit">Passer la navigation et aller au récit</a>
+    <a class="skip-link" href="#recit"
+      >Passer la navigation et aller au récit</a
+    >
 
     <!-- En-tête fixe contenant la navigation, le chapitre actif et la progression. -->
     <header class="reading-header">
@@ -20,9 +22,9 @@
       >
         <!-- Instructions vocales/visuellement masquées pour la navigation clavier. -->
         <span class="chapter-nav__instructions" id="chapter-nav-instructions">
-          Ouvrez le menu, utilisez les flèches gauche et droite pour passer
-          d’un chapitre à l’autre, Début et Fin pour aller au premier ou au
-          dernier, puis Entrée pour ouvrir le chapitre.
+          Ouvrez le menu, utilisez les flèches gauche et droite pour passer d’un
+          chapitre à l’autre, Début et Fin pour aller au premier ou au dernier,
+          puis Entrée pour ouvrir le chapitre.
         </span>
         <!-- Bouton mobile : ouvre ou ferme la liste des chapitres. -->
         <button
@@ -115,7 +117,9 @@
         <span class="reading-progress__chapter">
           CHAPITRE <span id="chapter-current">0</span>
           <span aria-hidden="true"> — </span>
-          <span id="chapter-title" aria-live="polite" aria-atomic="true">Menu Principal</span>
+          <span id="chapter-title" aria-live="polite" aria-atomic="true"
+            >Menu Principal</span
+          >
         </span>
         <div
           class="reading-progress"
@@ -134,9 +138,37 @@
     <!-- Conteneur cible : main.js ajoute ici les sections des sept chapitres. -->
     <main id="recit" tabindex="-1"></main>
 
+    <aside class="dataviz" aria-label="Statistiques de lecture">
+      <details>
+        <summary>Temps de lecture et progression</summary>
+        <div class="dataviz__contenu">
+          <p>Temps de lecture : <strong id="dataviz-temps">00:00</strong></p>
+          <p>Progression : <strong id="dataviz-progression">0 %</strong></p>
+          <p>
+            Heure de Toronto : <strong id="dataviz-heure">Chargement…</strong>
+          </p>
+          <canvas
+            id="dataviz-graphique"
+            width="640"
+            height="280"
+            role="img"
+            aria-label="Progression du récit en fonction du temps"
+          >
+            Graphique indisponible.
+          </canvas>
+          <p>Horizontal : temps écoulé. Vertical : progression du récit.</p>
+          <p>
+            Heure mondiale :
+            <a href="https://time.now">World Time API by Time.Now</a>
+          </p>
+        </div>
+      </details>
+    </aside>
+
     <!-- Bibliothèques externes utilisées pour les animations liées au défilement. -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/dataviz.js"></script>
   </body>
 </html>
