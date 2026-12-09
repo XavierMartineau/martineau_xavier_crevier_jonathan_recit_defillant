@@ -9,7 +9,7 @@
   font-size: 0.9rem;
 }
 
-/* Fond et bouton d'ouverture du panneau. */
+/* Fond du panneau et commande d'ouverture accessible au clavier. */
 .dataviz details {
   background: rgb(8 10 16 / 96%);
   border: 1px solid var(--couleur-accent);
@@ -28,7 +28,7 @@
   outline-offset: 3px;
 }
 
-/* Contenu défilable sur les petits écrans. */
+/* Zone de statistiques : sa hauteur limitée permet de défiler sur mobile. */
 .dataviz__contenu {
   max-height: min(60vh, 24rem);
   overflow-y: auto;
@@ -43,7 +43,7 @@
   color: var(--couleur-accent);
 }
 
-/* Graphique adapté à la largeur du panneau. */
+/* Le canvas conserve ses proportions en s'adaptant à la largeur du panneau. */
 .dataviz canvas {
   display: block;
   width: 100%;
