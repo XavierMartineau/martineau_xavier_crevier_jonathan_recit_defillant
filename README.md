@@ -99,6 +99,8 @@ En mode animations réduites, les bulles restent affichées sous les images.
 - `assets/images/` et `assets/video/` regroupent les médias
   référencés par les données et les styles. Les chemins de médias sont relatifs
   à la racine du site.
+- `assets/fonts/` conserve des polices de référence et leurs licences ; le site
+  utilise actuellement Segoe UI ou une police système de remplacement.
 - `documentations/` contient le cahier des charges et les journaux de projet ;
   les crédits et les détails de certaines animations sont documentés dans ce fichier.
 
