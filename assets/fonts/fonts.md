@@ -1,6 +1,10 @@
 # Fonts
 
-## Voici tout les fonts utilisés dans le projet
+## Polices disponibles
+
+Ces polices sont conservées comme ressources, mais ne sont pas chargées par
+le site actuellement. Le site utilise Segoe UI ou une police système de
+remplacement.
 
 - **Deltha Font** : https://www.1001fonts.com/deltha-font.html
 
