@@ -16,15 +16,13 @@ export function createMedia(chapter) {
   wrap.className = "imagesCh imagesCh00";
 
   // La vidéo est muette et intégrée à la page pour autoriser la lecture automatique.
-  // La version WebM est préférée si elle existe ; le MP4 reste le repli compatible.
+  // L'affiche reste visible si la vidéo WebM ne peut pas être lue.
   // Met à jour cette valeur pour l’utiliser dans la prochaine étape.
   wrap.innerHTML = `
     <video id="prologue-video" class="imageCh0001 layer-bg"
       autoplay loop muted playsinline preload="auto"
-      // Met à jour cette valeur pour l’utiliser dans la prochaine étape.
       poster="${m.poster}" role="img" aria-label="${m.alt}">
-      ${m.srcWebm ? `<source src="${m.srcWebm}" type="video/webm" />` : ""}
-      <source src="${m.src}" type="video/mp4" />
+      <source src="${m.src}" type="video/webm" />
     </video>
     <div class="chapter-content contentCh00">
       <div class="prologue-titre">

@@ -54,7 +54,7 @@ animations au défilement sont désactivées en mode mouvement réduit.
 ## Animation du chapitre 3
 
 Le verre et les lunettes utilisent cinq planches WebP transparentes extraites
-de `assets/video/scene_03/verre_whisky_4K_alpha.webm`. Elles couvrent 0 à 15 s
+d'une vidéo. Elles couvrent 0 à 15 s
 à 10 images par seconde, avec 31 images de 640 × 480 par planche (grille 8 × 4).
 Les images se trouvent dans `assets/images/scene_03/`. Un canvas ne dessine
 que la pose courante et charge les planches à la demande
@@ -68,9 +68,8 @@ et leurs dialogues restent accessibles en défilement normal.
 
 ## Animation du chapitre 5
 
-La rotation utilise quatre planches WebP extraites de la vidéo agrandie dans
-`assets/video/scene_05`. Comme cette vidéo ne contient pas de transparence, les
-planches reprennent le masque alpha de `assets/video/scene_05/malorian_360_transparent.webm`.
+La rotation utilise quatre planches WebP extraites d'une vidéo agrandie, avec
+un masque alpha pour conserver la transparence.
 Dans `assets/images/scene_05/`, chaque planche contient 46 images de
 480 × 306 pixels, disposées sur une grille de 10 × 5. Un canvas affiche
 uniquement la pose courante et charge les planches à la demande. La dernière
@@ -78,7 +77,7 @@ image reprend la pose initiale pour fermer la rotation.
 Le titre et les trois textes de l'introduction de Johnny apparaissent
 progressivement dans une ambiance bleutée sur `Background_07.webp`, avant la
 première rotation. Les deux souvenirs de combat
-`Araska-johny.jpg` et `Johny_fight.webp` se superposent ensuite au défilement.
+`Araska-johny.webp` et `Johny_fight.webp` se superposent ensuite au défilement.
 Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
 depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.
 En mode animations réduites, les bulles restent affichées sous les images.
@@ -97,7 +96,7 @@ En mode animations réduites, les bulles restent affichées sous les images.
 - `css/style.css` importe les styles communs, les styles de chaque chapitre,
   puis ceux de la navigation. Les règles propres à une scène se trouvent dans
   `css/chapitres/ch-NN.css`.
-- `assets/images/`, `assets/video/` et `assets/fonts/` regroupent les médias
+- `assets/images/` et `assets/video/` regroupent les médias
   référencés par les données et les styles. Les chemins de médias sont relatifs
   à la racine du site.
 - `documentations/` contient le cahier des charges et les journaux de projet ;

@@ -13,8 +13,7 @@
     "medias": [
       {
         "type": "video",
-        "src": "assets/video/scene_0/Intro-acceuil-v2.mp4",
-        "srcWebm": "assets/video/scene_0/Intro-acceuil-v2.webm",
+        "src": "assets/video/scene_0/Intro-acceuil-v2.webm",
         "poster": "assets/images/scene_00/menu_principal/frame_000006.webp",
         "alt": "Séquence d'ouverture aux néons de Night City"
       }
@@ -234,7 +233,7 @@
       {
         "type": "image",
         "classe": "imageCh0501",
-        "src": "assets/images/scene_05/Araska-johny.jpg",
+        "src": "assets/images/scene_05/Araska-johny.webp",
         "alt": "Johnny pointe son pistolet vers Adam Smasher dans la tour Arasaka"
       },
       {
