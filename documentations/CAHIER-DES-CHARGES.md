@@ -68,7 +68,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
 - **Médias** :
   - Décors des souvenirs : `assets/images/scene_03/Afterlife-bar.webp`, `assets/images/scene_03/Atlentis.webp`, `assets/images/scene_03/LizzBar.webp`, `assets/images/scene_03/Background_11.webp`, `assets/images/scene_03/Afterlife_Drink.webp` et `assets/images/scene_03/Afterlife.webp`
   - Portraits de Johnny et d'Alt : `assets/images/images_communes/Personnage_01.webp` et `assets/images/images_communes/Personnage_06.webp`
-  - Rotation du verre : `assets/video/scene_03/verre-rotation-01.webp` à `assets/video/scene_03/verre-rotation-05.webp` (cinq planches WebP)
+  - Rotation du verre : `assets/images/scene_03/verre-rotation-01.webp` à `assets/images/scene_03/verre-rotation-05.webp` (cinq planches WebP)
 - **Responsable** : Xavier Martineau
 
 ### Chapitre 4
@@ -92,7 +92,7 @@ https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonatha
   - Fond de l'introduction : `assets/images/scene_05/Background_07.webp`
   - Images de combat et de la tour : `assets/images/scene_05/Araska-johny.webp`, `assets/images/scene_05/Johny_fight.webp` et `assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp`
   - Portraits de Saburo, Adam Smasher et Johnny : `assets/images/scene_05/Personnage_03.webp`, `assets/images/images_communes/Personnage_02.webp` et `assets/images/images_communes/Personnage_01.webp`
-  - Animation du Malorian : `assets/video/scene_05/malorian-rotation-01.webp` à `assets/video/scene_05/malorian-rotation-04.webp` (quatre planches WebP)
+  - Animation du Malorian : `assets/images/scene_05/malorian-rotation-01.webp` à `assets/images/scene_05/malorian-rotation-04.webp` (quatre planches WebP)
 - **Responsable** : Xavier Martineau
 
 ### Chapitre 6
