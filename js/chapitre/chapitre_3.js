@@ -84,7 +84,6 @@ function buildSouvenir(chapter, plan, suffixe) {
 
 // Définit la fonction buildVerre pour isoler cette étape du récit.
 function buildVerre() {
-  // Chaque élément affiche une planche de sprites différente selon la timeline CSS.
   // Déclare verre pour conserver la valeur utilisée dans la suite de cette action.
   const verre = document.createElement("div");
   // Associe les classes CSS qui définissent l’apparence de cet élément.
@@ -100,14 +99,106 @@ function buildVerre() {
     "Un verre de whisky et les lunettes de Johnny tournent",
   );
   // Met à jour cette valeur pour l’utiliser dans la prochaine étape.
-  verre.innerHTML = `
-    <div class="verre-pose verre-un"></div>
-    <div class="verre-pose verre-deux"></div>
-    <div class="verre-pose verre-trois"></div>
-    <div class="verre-pose verre-quatre"></div>
-    <div class="verre-pose verre-cinq"></div>`;
+  verre.innerHTML = `<div class="verre-pose"></div><canvas width="640" height="480" aria-hidden="true"></canvas>`;
+  initVerre(verre);
   // Renvoie ce résultat à la fonction ou à l’appelant.
   return verre;
+}
+
+function initVerre(verre) {
+  const timelineSupported =
+    CSS.supports("view-timeline-name", "--chapitre-trois") &&
+    CSS.supports("animation-timeline", "--chapitre-trois") &&
+    CSS.supports("animation-range", "contain calc(2% + 0%) contain calc(2% + 1.5%)");
+  if (!timelineSupported) return;
+
+  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  const canvas = verre.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  if (!context) {
+    console.error("Impossible d'afficher l'animation du verre : canvas indisponible.");
+    return;
+  }
+
+  let sheet = null;
+  let sheetIndex = -1;
+  let pendingIndex = -1;
+  let failedIndex = -1;
+  let requestId = 0;
+  let wantedFrame = 0;
+  let renderedFrame = -1;
+  let scheduled = false;
+
+  function draw() {
+    if (renderedFrame !== wantedFrame) {
+      const frame = wantedFrame % 31;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(sheet, (frame % 8) * 640, Math.floor(frame / 8) * 480, 640, 480, 0, 0, 640, 480);
+      renderedFrame = wantedFrame;
+    }
+    verre.classList.add("canvas-active");
+  }
+
+  function update() {
+    scheduled = false;
+    if (!motion.matches) {
+      verre.classList.remove("canvas-active");
+      return;
+    }
+
+    const section = verre.closest("section");
+    if (!section) return;
+    const rect = section.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
+    const progress = Math.max(0, Math.min(1, -rect.top / (rect.height - window.innerHeight)));
+    const starts = [0.166667, 0.333333, 0.5, 0.666667, 0.833333];
+    let index = 0;
+    while (index < starts.length - 1 && progress >= starts[index + 1]) index++;
+    if (failedIndex !== index) failedIndex = -1;
+    const rotation = Math.max(0, Math.min(1, (progress - starts[index]) / 0.032));
+    wantedFrame = index * 31 + Math.floor(rotation * 30);
+
+    if (sheetIndex === index) {
+      if (pendingIndex !== -1) {
+        requestId++;
+        pendingIndex = -1;
+      }
+      draw();
+      return;
+    }
+    if (pendingIndex === index || failedIndex === index) return;
+
+    pendingIndex = index;
+    failedIndex = -1;
+    const id = ++requestId;
+    const image = new Image();
+    image.onload = () => {
+      if (id !== requestId) return;
+      pendingIndex = -1;
+      sheet = image;
+      sheetIndex = index;
+      if (motion.matches) draw();
+    };
+    image.onerror = () => {
+      if (id !== requestId) return;
+      pendingIndex = -1;
+      failedIndex = index;
+      console.error(`Impossible de charger la planche ${index + 1} de l'animation du verre.`);
+    };
+    image.src = `assets/images/scene_03/verre-rotation-0${index + 1}.webp`;
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  motion.addEventListener("change", schedule);
+  schedule();
 }
 
 // Définit la fonction createMedia pour isoler cette étape du récit.

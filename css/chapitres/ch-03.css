@@ -31,27 +31,29 @@ div.imagesCh03 {
   flex: none;
 }
 
-/* Chaque div contient une planche horizontale animée par background-position. */
 .verre-pose {
-  /* Les pourcentages de background-position parcourent la grille de sprites. */
   position: absolute;
   inset: 0;
   background-repeat: no-repeat;
-  background-size: 800% 400%;
-  opacity: 0;
+  background-size: 100% 100%;
+  background-image: url("../../assets/images/scene_03/verre-pose-initiale.webp");
 }
 
-/* Première pose visible même avant le début de la timeline. */
-.verre-un {
-  background-image: url("../../assets/video/scene_03/verre-rotation-01.webp");
-  opacity: 1;
+.verreCh03 canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
 }
 
-/* Autres poses chargées comme arrière-plans séparés. */
-.verre-deux { background-image: url("../../assets/video/scene_03/verre-rotation-02.webp"); }
-.verre-trois { background-image: url("../../assets/video/scene_03/verre-rotation-03.webp"); }
-.verre-quatre { background-image: url("../../assets/video/scene_03/verre-rotation-04.webp"); }
-.verre-cinq { background-image: url("../../assets/video/scene_03/verre-rotation-05.webp"); }
+.verreCh03.canvas-active .verre-pose {
+  visibility: hidden;
+}
+
+.verreCh03.canvas-active canvas {
+  visibility: visible;
+}
 
 .souvenirCh03 {
   order: 2;
@@ -183,55 +185,6 @@ div.imagesCh03 {
       animation-range: contain 14% contain 16%;
     }
 
-    .verre-pose {
-      /* Une animation choisit l'image de la planche, l'autre gère sa visibilité. */
-      animation-name: verre-images, verre-visible;
-      animation-duration: 1s, 1s;
-      animation-timing-function: linear, steps(1, end);
-      animation-fill-mode: both, none;
-      animation-timeline: --chapitre-trois, --chapitre-trois;
-      animation-range:
-        contain var(--rotation-debut) contain var(--rotation-fin),
-        contain var(--visible-debut) contain var(--visible-fin);
-    }
-
-    .verre-un {
-      --rotation-debut: 16.6667%;
-      --rotation-fin: 19.8667%;
-      --visible-debut: 0%;
-      --visible-fin: 33.3333%;
-      opacity: 0;
-      animation-fill-mode: both, both;
-    }
-
-    .verre-deux {
-      --rotation-debut: 33.3333%;
-      --rotation-fin: 36.5333%;
-      --visible-debut: 33.3333%;
-      --visible-fin: 50%;
-    }
-
-    .verre-trois {
-      --rotation-debut: 50%;
-      --rotation-fin: 53.2%;
-      --visible-debut: 50%;
-      --visible-fin: 66.6667%;
-    }
-
-    .verre-quatre {
-      --rotation-debut: 66.6667%;
-      --rotation-fin: 69.8667%;
-      --visible-debut: 66.6667%;
-      --visible-fin: 83.3333%;
-    }
-
-    .verre-cinq {
-      --rotation-debut: 83.3333%;
-      --rotation-fin: 86.5333%;
-      --visible-debut: 83.3333%;
-      --visible-fin: 100%;
-    }
-
     /* Chaque souvenir combine décor, personnages et dialogue. */
     .souvenirCh03 {
       position: absolute;
@@ -244,12 +197,12 @@ div.imagesCh03 {
       animation-range: contain var(--debut) contain var(--fin);
     }
 
-    .souvenir-un { --debut: 0%; --fin: 16.6667%; }
-    .souvenir-deux { --debut: 19.8667%; --fin: 33.3333%; }
-    .souvenir-trois { --debut: 36.5333%; --fin: 50%; }
-    .souvenir-quatre { --debut: 53.2%; --fin: 66.6667%; }
-    .souvenir-cinq { --debut: 69.8667%; --fin: 83.3333%; }
-    .souvenir-six { --debut: 86.5333%; --fin: 100%; }
+    .Cha03 .souvenir-un { --debut: 0%; --fin: 16.6667%; }
+    .Cha03 .souvenir-deux { --debut: 19.8667%; --fin: 33.3333%; }
+    .Cha03 .souvenir-trois { --debut: 36.5333%; --fin: 50%; }
+    .Cha03 .souvenir-quatre { --debut: 53.2%; --fin: 66.6667%; }
+    .Cha03 .souvenir-cinq { --debut: 69.8667%; --fin: 83.3333%; }
+    .Cha03 .souvenir-six { --debut: 86.5333%; --fin: 100%; }
 
     .Cha03 .souvenir-un {
       animation-range: entry 50% contain 16.6667%;
@@ -293,23 +246,6 @@ div.imagesCh03 {
     .repliqueCh03:nth-of-type(2) { --apparition: 5%; animation-name: replique-alt-droite; }
     .repliqueCh03:nth-of-type(3) { --apparition: 8%; }
   }
-}
-
-@keyframes verre-images {
-  /* Chaque ligne représente une rangée de la planche ; steps garde les sprites nets. */
-  0% { background-position: 0% 0%; animation-timing-function: steps(7, end); }
-  23.333333% { background-position: 100% 0%; animation-timing-function: steps(1, end); }
-  26.666667% { background-position: 0% 33.333333%; animation-timing-function: steps(7, end); }
-  50% { background-position: 100% 33.333333%; animation-timing-function: steps(1, end); }
-  53.333333% { background-position: 0% 66.666667%; animation-timing-function: steps(7, end); }
-  76.666667% { background-position: 100% 66.666667%; animation-timing-function: steps(1, end); }
-  80% { background-position: 0% 100%; animation-timing-function: steps(6, end); }
-  100% { background-position: 85.714286% 100%; }
-}
-
-@keyframes verre-visible {
-  from { opacity: 1; }
-  to { opacity: 0; }
 }
 
 @keyframes verre-entree {

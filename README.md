@@ -56,6 +56,9 @@ animations au défilement sont désactivées en mode mouvement réduit.
 Le verre et les lunettes utilisent cinq planches WebP transparentes extraites
 de `assets/video/scene_03/verre_whisky_4K_alpha.webm`. Elles couvrent 0 à 15 s
 à 10 images par seconde, avec 31 images de 640 × 480 par planche (grille 8 × 4).
+Les images se trouvent dans `assets/images/scene_03/`. Un canvas ne dessine
+que la pose courante et charge les planches à la demande
+pour éviter de rendre simultanément les cinq grandes images.
 Le scroll marque les six arrêts aux images de 0, 3, 6, 9, 12 et 15 s ; les
 souvenirs et les dialogues de Johnny et Alt apparaissent à chaque palier.
 L'entrée de l'Afterlife ouvre le chapitre, puis les portraits alternent selon
