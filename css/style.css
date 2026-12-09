@@ -10,4 +10,5 @@
 @import url("chapitres/ch-05.css");
 @import url("chapitres/ch-06.css");
 @import url("navigation.css");
+/* Styles du panneau de statistiques et de son graphique. */
 @import url("dataviz.css");

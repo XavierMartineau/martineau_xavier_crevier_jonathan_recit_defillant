@@ -138,6 +138,7 @@
     <!-- Conteneur cible : main.js ajoute ici les sections des sept chapitres. -->
     <main id="recit" tabindex="-1"></main>
 
+    <!-- Panneau repliable : durée de lecture, progression et heure de Toronto. -->
     <aside class="dataviz" aria-label="Statistiques de lecture">
       <details>
         <summary>Temps de lecture et progression</summary>
@@ -147,6 +148,7 @@
           <p>
             Heure de Toronto : <strong id="dataviz-heure">Chargement…</strong>
           </p>
+          <!-- Le texte du panneau reste disponible si le graphique ne peut pas s'afficher. -->
           <canvas
             id="dataviz-graphique"
             width="640"
@@ -169,6 +171,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
     <script type="module" src="js/main.js"></script>
+    <!-- Module indépendant chargé après les éléments HTML de la dataviz. -->
     <script type="module" src="js/dataviz.js"></script>
   </body>
 </html>
