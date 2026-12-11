@@ -184,6 +184,7 @@ div.imagesCh04 {
     .repliqueCh04 {
       animation: replique-alt ease-out both;
       animation-timeline: --chapitre-quatre;
+      /* MODIFICATION DES REPLIQUE */
       animation-range:
         contain calc(var(--debut) + var(--apparition))
         contain calc(var(--debut) + var(--apparition) + 1.5%);
