@@ -35,3 +35,9 @@
 - **Si j'ai utilisé l'IA comme source pour un média : qu'est-ce que j'ai préparé moi-même, et qu'est-ce que ça m'a appris?** Je n'ai pas utilisé l'IA pour créer mes images, vidéos ou autres médias.
 
 ---
+
+### QA croisée (QA que j'ai fait du récit d'une autre équipe)
+
+- Dépôt testé (Dépot GitHub du récit de l'autre équipe) :https://github.com/t1ctac19/recit-defilant-lucas-yasser
+- Récit testé (Site web live du récit de l'autre équipe) : https://t1ctac19.github.io/recit-defilant-lucas-yasser/
+- Mon rapport de tests croisés : [(le lien de l'issue « Rapport de tests : Prénom »)](https://github.com/t1ctac19/recit-defilant-lucas-yasser/issues/63?classId=f3a480ff-8bfb-44d3-9785-1b4c7f366701&assignmentId=e7cc399e-0fa7-4e98-b35f-7ae94ebaf96f&submissionId=5866bb48-0104-abd8-8e01-cb0470ca75dc)
