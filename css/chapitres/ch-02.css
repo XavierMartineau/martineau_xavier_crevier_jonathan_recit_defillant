@@ -121,12 +121,19 @@ div.imagesCh02 {
   color: #ff5f9e;
 }
 
+/* ================================================================================================================== */
+
+                                                    /* TIMELINE */
+
+/* ================================================================================================================== */
+
 /* Timeline native : trois plages de défilement correspondent aux trois plans. */
 @supports (view-timeline-name: --chapitre-deux) and (animation-timeline: --chapitre-deux) and (animation-range: contain calc(2% + 0%) contain calc(2% + 1.5%)) {
   @media (prefers-reduced-motion: no-preference) {
     /* La scène reste épinglée ; les trois souvenirs se relaient dans ce cadre. */
+
     section.Cha02 {
-      height: 400vh;
+      height: 500vh; /* modifier height pour vitesse */
       overflow: clip;
       view-timeline-name: --chapitre-deux;
       view-timeline-axis: block;
@@ -153,11 +160,7 @@ div.imagesCh02 {
 
     .Cha02 .souvenir-un { --debut: 0%; --fin: 33.3333%; }
     .Cha02 .souvenir-deux { --debut: 36.5333%; --fin: 66.6667%; }
-    .Cha02 .souvenir-trois {
-      --debut: 69.8667%;
-      --fin: 100%;
-      animation-name: ch02-dernier-souvenir;
-    }
+    .Cha02 .souvenir-trois { --debut: 69.8667%; --fin: 100%; animation-name: ch02-dernier-souvenir;}
 
     .Cha02 .souvenirCh02 .personnageCh02 {
       opacity: 0;
@@ -170,6 +173,8 @@ div.imagesCh02 {
     .repliqueCh02 {
       animation: ch02-replique ease-out both;
       animation-timeline: --chapitre-deux;
+
+      /* MODIFICATION DES REPLIQUE */
       animation-range:
         contain calc(var(--debut) + 2%)
         contain calc(var(--debut) + 5%);
@@ -237,4 +242,4 @@ div.imagesCh02 {
     padding: 0.6rem 0.8rem;
     font-size: 0.87rem;
   }
-}
+}

@@ -113,6 +113,12 @@
   letter-spacing: 0.04em;
 }
 
+/* ================================================================================================================== */
+
+                                                    /* TIMELINE */
+
+/* ================================================================================================================== */
+
 /* ==========================================================================
    Version pilotée au scroll (répliques successives cumulatives)
    ========================================================================== */
@@ -121,8 +127,7 @@
     /* L'écran reste fixe pendant que la section fournit une longue progression
        pour révéler les répliques l'une après l'autre. */
     .Cha06 {
-      /* Hauteur de défilement proportionnée aux répliques successives */
-      height: 1200vh;
+      height: 1200vh; /* modifier height pour vitesse */
       overflow: clip;
       view-timeline-name: --chapitre-six;
       view-timeline-axis: block;
@@ -254,4 +259,4 @@
     transform: none !important;
     animation: none !important;
   }
-}
+}

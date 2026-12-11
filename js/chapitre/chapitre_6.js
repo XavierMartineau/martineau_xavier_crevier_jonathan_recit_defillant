@@ -86,14 +86,20 @@ export function createMedia(chapter) {
   return wrap;
 }
 
+/* ================================================================================================================== */
+
+                                                    /* GSAP (ypercent) */
+
+/* ================================================================================================================== */
+
 // Définit la fonction animate pour isoler cette étape du récit.
 export function animate(section) {
   // Le déplacement du décor est un enrichissement facultatif de l'épilogue.
   // Vérifie cette condition avant de déclencher le traitement correspondant.
   if (!(window.gsap && window.ScrollTrigger)) return;
-  // Déclare fond pour conserver la valeur utilisée dans la suite de cette action.
+  
   const fond = section.querySelector(`.fondCh0${N}`);
-  // Vérifie cette condition avant de déclencher le traitement correspondant.
+  
   if (fond) {
     // Configure les positions de départ et d’arrivée de cette animation.
     window.gsap.fromTo(

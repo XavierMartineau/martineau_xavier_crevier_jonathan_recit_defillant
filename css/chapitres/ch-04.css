@@ -122,6 +122,12 @@ div.imagesCh04 {
   color: #e2a2ff;
 }
 
+/* ================================================================================================================== */
+
+                                                    /* TIMELINE */
+
+/* ================================================================================================================== */
+
 /* ---------------------------------------------------------------
    Version pilotée au scroll (navigateurs compatibles uniquement)
    --------------------------------------------------------------- */
@@ -129,7 +135,7 @@ div.imagesCh04 {
   @media (prefers-reduced-motion: no-preference) {
     /* Trois paliers de même durée présentent les souvenirs avant l'assaut. */
     section.Cha04 {
-      height: 1800vh;
+      height: 1800vh; /* modifier height pour vitesse */
       overflow: clip;
       view-timeline-name: --chapitre-quatre;
       view-timeline-axis: block;
@@ -255,4 +261,4 @@ div.imagesCh04 {
     padding: 0.6rem 0.8rem;
     font-size: 0.87rem;
   }
-}
+}

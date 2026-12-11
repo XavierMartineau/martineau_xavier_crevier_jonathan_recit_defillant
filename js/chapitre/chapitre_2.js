@@ -97,12 +97,18 @@ export function createMedia(chapter) {
   return wrap;
 }
 
+/* ================================================================================================================== */
+
+                                                    /* GSAP (ypercent) */
+
+/* ================================================================================================================== */
+
 // Définit la fonction animate pour isoler cette étape du récit.
 export function animate(section) {
   // Le mouvement de parallaxe est décoratif : sans GSAP, les scènes restent lisibles.
   // Vérifie cette condition avant de déclencher le traitement correspondant.
   if (!(window.gsap && window.ScrollTrigger)) return;
-  // Répète l’action pour chaque élément concerné.
+  
   section.querySelectorAll(`.fondCh0${N}`).forEach((fond) => {
     // Configure les positions de départ et d’arrivée de cette animation.
     window.gsap.fromTo(
