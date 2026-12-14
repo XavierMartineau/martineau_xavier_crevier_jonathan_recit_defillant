@@ -1,4 +1,13 @@
+# Cyberpunk — Les néons de demain
+
+**Équipe :** Xavier Martineau et Jonathan Crevier
+
+**Storyboard Figma :** [Consulter le storyboard](https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1)
+
 ## Crédits des médias
+
+Les sources, auteurs et licences des médias utilisés sont recensés ci-dessous,
+conformément aux [consignes de crédits des médias](https://tim-montmorency.com/compendium/582-511-web5/projets/recit-defilant/index.html#credits-des-medias).
 
 | Média                            | Chapitre | Source                                                                                                                                                                                                                                                     | Auteur                     |              Licence              |
 | :------------------------------- | :------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------- | :-------------------------------: |
@@ -16,7 +25,7 @@
 | The Johnny Silverhand (Cocktail) |    3     | [Google](https://share.google/ZfsuxbA1i6hiW4HPD)                                                                                                                                                                                                           | CD Projekt Red             | Usage équitable / Droits réservés |
 | Altiera Cunningham (ALT)         |    3     | [Fandom](https://cyberpunk.fandom.com/wiki/Altiera_Cunningham?file=AltCunningham+Infobox+CP2077.png)                                                                                                                                                       | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
 | Northside                        |    4     | [Fandom](<https://cyberpunk.fandom.com/fr/wiki/Northside_(2077)?file=District_Industriel_de_Northside_%28Cyberpunk_2077%29.jpg>)                                                                                                                           | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
-| Malorian Arms 3516               |    4     | [Fandom](https://cyberpunk.fandom.com/wiki/Malorian_Arms_3516?file=Johnny_Silverhand%27s_Malorian_Database_CP2077.png)                                                                                                                                     | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
+| Malorian Arms 3516               |    5     | [Fandom](https://cyberpunk.fandom.com/wiki/Malorian_Arms_3516?file=Johnny_Silverhand%27s_Malorian_Database_CP2077.png)                                                                                                                                     | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
 | Samurai temple                   |    5     | [DeviantArt](https://www.deviantart.com/8scorpion/art/Wallpaper-Cyberpunk-samurai-temple-lights-Arasaka-917657068)                                                                                                                                         | 8Scorpion                  |     © 8Scorpion (DeviantArt)      |
 | Adam Smasher                     |    5     | [Fandom](https://static.wikia.nocookie.net/cyberpunk/images/b/bc/CP77_Personnage_Adam_Smasher.png/revision/latest?cb=20241017084020&path-prefix=fr)                                                                                                        | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
 | Saburo Arasaka                   |    5     | [Fandom](https://cyberpunk.fandom.com/wiki/Saburo_Arasaka?file=Infobox+Saburo+Arasaka2077.png)                                                                                                                                                             | CD Projekt Red             |      CC-BY-SA (Wiki Fandom)       |
@@ -117,3 +126,16 @@ Le fichier de données est du JSON strict : les commentaires `//` et `/* ... */`
 ne sont pas permis et provoqueraient une erreur de chargement. Les explications
 sur sa structure se trouvent ici ; les libellés accessibles des images restent
 dans leur propriété `alt`.
+
+## Où trouver quoi
+
+| Élément | Chapitre | Fichier et ligne | Qui |
+| --- | --- | --- | --- |
+| Dataviz et appel à l'API (temps de lecture, progression, heure de Toronto) | Global | `index.html:142-175`; `js/dataviz.js:1-10, 205-230` | Jonathan (cahier des charges) |
+| Chargement et usage de GSAP / ScrollTrigger | Global; effets dans les chapitres | `index.html:171-172`; `js/main.js:83-124`; animations propres aux chapitres dans `js/chapitre/` | Équipe; chaque personne prend en charge ses chapitres |
+| Moment surprenant : révélation que Johnny raconte son histoire au-dessus de son propre cadavre | 0-1 | `data/data.json:9, 28`; contexte dans `documentations/CAHIER-DES-CHARGES.md:13` | Xavier |
+| Navigateur des chapitres (JavaScript, pas Vue) | 0-6 | `index.html:19-114`; `js/navigation.js:71-121, 186-244, 305-353` | Xavier et Jonathan |
+| Barre de progression (JavaScript, pas Vue) | Global | `index.html:116-136`; `js/navigation.js:138-149` | Xavier et Jonathan |
+| Panneau de l'équipe (annoncé comme Vue, équipe de 3) | — | Non présent dans l'interface; le cahier identifie une équipe de deux (`documentations/CAHIER-DES-CHARGES.md:3, 117-122`) | Non réalisé |
+| Médias animables | 1, 3 et 5 | Johnny : `js/chapitre/chapitre_1.js`; verre : `js/chapitre/chapitre_3.js:105-118`; Malorian : `js/chapitre/chapitre_5.js:64-77`; moteur commun : `js/scroll-sprites.js:2-66` | Xavier. Un SVG animé était prévu pour Jonathan (`documentations/CAHIER-DES-CHARGES.md:118`), mais n'est pas présent dans l'implémentation actuelle. |
+| Mouvement réduit | Global et animations des chapitres | `js/main.js:99-103`; `js/scroll-sprites.js:9`; `css/commun.css:129`; `css/navigation.css:300, 392` | Équipe |
