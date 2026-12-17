@@ -4,6 +4,58 @@
 
 **Storyboard Figma :** [Consulter le storyboard](https://www.figma.com/design/PjgsYodgmZf3xYgz22xlmY/recit-defiant_xavier_jonathan?node-id=2-280&t=rB314cMJpWZzk5Og-1)
 
+## Présentation
+
+Ce projet est un récit Web interactif en sept chapitres. Les textes et les médias
+sont chargés depuis `data/data.json`, puis assemblés par des modules JavaScript
+et mis en scène avec des feuilles CSS propres à chaque chapitre. Le défilement
+fait progresser l'histoire, les dialogues et certaines séquences visuelles.
+
+### Sommaire
+
+- [Démarrer le site](#démarrer-le-site)
+- [Parcours narratif](#parcours-narratif)
+- [Accessibilité et mouvement réduit](#accessibilité-et-mouvement-réduit)
+- [Crédits des médias](#crédits-des-médias)
+- [Animations détaillées](#animations-détaillées)
+- [Architecture du projet](#architecture-du-projet)
+- [Modifier les données](#modifier-les-données-dun-chapitre)
+- [Où trouver quoi](#où-trouver-quoi)
+
+## Démarrer le site
+
+Le projet est statique et ne demande pas d'installation de dépendances. Il faut
+toutefois le servir en HTTP : ouvrir `index.html` directement avec `file://`
+empêche le chargement du JSON et des modules JavaScript dans certains navigateurs.
+
+Depuis la racine du dépôt, démarrer un serveur local :
+
+```powershell
+python -m http.server 8000
+```
+
+Si `python` n'est pas reconnu sous Windows, utiliser :
+
+```powershell
+py -m http.server 8000
+```
+
+Ouvrir ensuite <http://localhost:8000>. Arrêter le serveur avec `Ctrl+C`.
+GSAP et ScrollTrigger sont chargés depuis jsDelivr pour les effets complémentaires ;
+une connexion Internet est nécessaire pour ces bibliothèques.
+
+## Parcours narratif
+
+| Chapitre | Titre | Mise en scène |
+| :---: | --- | --- |
+| 0 | Avant le premier souvenir | Prologue vidéo et textes qui s'ajoutent au défilement |
+| 1 | Laisse-moi te raconter une histoire | Johnny, séquence de sprites et cinq répliques successives |
+| 2 | Le band | Souvenirs du groupe et de ses débuts |
+| 3 | Alt | Afterlife, souvenirs et séquence du verre |
+| 4 | Avant la tour | Préparation de la suite du récit |
+| 5 | La guerre | Assaut, rotation du Malorian et récit de Johnny |
+| 6 | Voilà mon histoire | Conclusion du récit |
+
 ## Crédits des médias
 
 Inventaire des médias affichés par le site, selon les
@@ -41,11 +93,23 @@ Les fichiers GLB et les polices conservés dans `assets/` sont des ressources
 de référence, pas des médias chargés directement par le site. Les crédits des
 polices se trouvent dans `assets/fonts/fonts.md`.
 
+## Animation du chapitre 0
+
+Le prologue présente une vidéo en boucle avec une image d'affiche de secours.
+Quand ScrollTrigger est disponible, la vidéo est mise en pause hors écran.
+Avec les animations activées et les timelines CSS prises en charge, les huit
+phrases du récit apparaissent une à une et restent empilées pendant le
+défilement. En mouvement réduit ou sans timelines CSS, toute l'histoire reste
+visible dans le flux normal.
+
 ## Animation du chapitre 1
 
 Les 45 images disponibles de Johnny défilent au scroll. Le zoom commence
 lorsqu'il touche ses lunettes et continue pendant qu'il les retire. La source
 ne contient pas de frame 41 : la transition relie les images 40 et 42.
+Les cinq répliques apparaissent progressivement sous le titre, à gauche, et
+restent visibles en remontant dans la scène. En mouvement réduit, elles sont
+présentées ensemble dans le flux normal de la page.
 
 ## Navigation des chapitres
 
@@ -64,6 +128,28 @@ GSAP et ScrollTrigger sont chargés depuis jsDelivr pour les effets de
 défilement complémentaires : une connexion Internet est nécessaire pour ces
 effets. Le contenu et les animations CSS restent disponibles sans GSAP. Les
 animations au défilement sont désactivées en mode mouvement réduit.
+
+## Accessibilité et mouvement réduit
+
+- Le lien « Passer la navigation » mène directement au récit.
+- La navigation des chapitres est utilisable au clavier : flèches gauche/droite,
+  `Début`, `Fin`, puis `Entrée` pour ouvrir un chapitre.
+- Les noms des chapitres, l'état actif et la progression sont annoncés avec des
+  libellés accessibles et des attributs ARIA.
+- Lorsque le système demande de réduire les animations, les timelines de
+  défilement et les animations GSAP ne sont pas lancées. Les textes restent
+  visibles dans le flux normal ; les médias animés conservent une pose fixe ou
+  une image d'affiche.
+- Sans prise en charge des timelines CSS, les contenus restent lisibles et
+  défilables normalement.
+
+## Animations détaillées
+
+Les animations narratives reposent d'abord sur CSS et sur les timelines de
+défilement natives. GSAP/ScrollTrigger est facultatif et sert aux comportements
+complémentaires qui le demandent. Les scènes épinglées réservent leur espace
+dans la page afin que le défilement reste cohérent avec la progression de la
+navigation.
 
 ## Animation du chapitre 3
 
@@ -95,6 +181,30 @@ première rotation. Les deux souvenirs de combat
 Huit bulles du récit de Johnny apparaissent sur chaque palier, alternativement
 depuis la gauche et la droite. Le parcours animé occupe 40 hauteurs d'écran.
 En mode animations réduites, les bulles restent affichées sous les images.
+
+## Architecture du projet
+
+| Dossier ou fichier | Rôle |
+| --- | --- |
+| `index.html` | Document principal, navigation accessible et points de montage |
+| `data/data.json` | Identifiants, titres, textes, médias et données des scènes |
+| `js/main.js` | Chargement des données et création des sept sections |
+| `js/chapitre/` | Construction de l'interface et comportements propres aux chapitres |
+| `js/navigation.js` | Navigation au clavier, chapitre courant et progression |
+| `js/scroll-sprites.js` | Chargement et dessin des planches de sprites dans un canvas |
+| `css/commun.css` | Variables, styles de base et composants narratifs communs |
+| `css/chapitres/` | Mise en page et animations de chaque scène |
+| `assets/images/` et `assets/video/` | Images, séquences et vidéos du récit |
+| `tests/` | Tests automatisés des comportements de sprites |
+| `documentations/` | Cahier des charges et journaux de projet |
+
+### Vérifier les tests
+
+Node.js suffit pour exécuter le test existant, sans installer de paquet :
+
+```powershell
+node --test tests/scroll-sprites.test.mjs
+```
 
 ## Repères dans le projet
 
