@@ -88,8 +88,7 @@ aux fichiers, sauf indication contraire.
 | `assets/models/johny_silverhand_guitar.glb`                  | [Sketchfab — Johny Silverhand guitar](https://sketchfab.com/3d-models/johny-silverhand-guitar-9931a785b6b5403b9db4d58929f7698f)                                    | Sh0ma          | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `assets/models/malorian_arms_3516.glb`                       | [Sketchfab — Malorian Arms 3516](https://sketchfab.com/3d-models/malorian-arms-3516-63270b9e7bd143118fc4800471506ba3)                                              | Damascus Flash | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `assets/models/porsche_911_turbo_930_johnny_silverhands.glb` | [Sketchfab — Porsche 911 turbo 930 Johnny Silverhand's](https://sketchfab.com/3d-models/porsche-911-turbo-930-johnny-silverhands-25656a7a831442059de7a466f4a17692) | valvetin       | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `assets/models/verre_whisky_lunettes_cyberpunk_textures.glb` | Aucune source intégrée aux métadonnées du fichier                                                                                                                  | Non indiqué    | Non indiquée                                              |
-
+| `assets/models/verre_whisky_lunettes_cyberpunk_textures.glb` | Claude                                                                                                           | Claude   | Claude                                    
 ### Références des polices
 
 Les polices sont conservées dans le dépôt, mais ne sont pas chargées par le
