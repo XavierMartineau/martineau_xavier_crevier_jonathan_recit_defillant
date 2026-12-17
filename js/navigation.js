@@ -255,6 +255,55 @@ chapterNavToggle?.addEventListener("click", () => {
   setChapterMenuOpen(!isOpen);
 });
 
+let scrollAnimationId = 0;
+
+const stopScrollAnimation = () => {
+  cancelAnimationFrame(scrollAnimationId);
+  scrollAnimationId = 0;
+  document.documentElement.style.scrollBehavior = "";
+};
+
+["wheel", "touchstart", "keydown", "pointerdown"].forEach((type) =>
+  window.addEventListener(type, stopScrollAnimation, { passive: true }),
+);
+
+function scrollToChapter(target) {
+  stopScrollAnimation();
+  const html = document.documentElement;
+  const getTop = () => target.getBoundingClientRect().top + window.scrollY;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = window.scrollY;
+  const distance = getTop() - start;
+  const duration = Math.min(4000, Math.max(800, Math.abs(distance) / 40));
+
+  if (reduced || Math.abs(distance) < 2) {
+    window.scrollTo({ top: getTop(), behavior: "instant" });
+    update();
+    return;
+  }
+
+  const previousBehavior = "";
+  html.style.scrollBehavior = "auto";
+  const startTime = performance.now();
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  const step = (now) => {
+    const progress = Math.min(1, (now - startTime) / duration);
+    const destination = getTop();
+    window.scrollTo(0, start + (destination - start) * ease(progress));
+    update();
+    if (progress < 1 && scrollAnimationId) {
+      scrollAnimationId = requestAnimationFrame(step);
+    } else {
+      if (progress >= 1) window.scrollTo(0, getTop());
+      html.style.scrollBehavior = previousBehavior;
+      scrollAnimationId = 0;
+      update();
+    }
+  };
+  scrollAnimationId = requestAnimationFrame(step);
+}
+
 // Enregistre l’action à exécuter lorsque cet événement survient.
 chapterNav?.addEventListener("click", (event) => {
   // Déclare chapterLink pour conserver la valeur utilisée dans la suite de cette action.
@@ -267,17 +316,13 @@ chapterNav?.addEventListener("click", (event) => {
   // Vérifie cette condition avant de déclencher le traitement correspondant.
   if (!chapterLink) return;
 
-  // Un défilement fluide sur des dizaines de milliers de pixels est souvent interrompu
-  // ou décalé : on saute directement au chapitre puis on resynchronise l'état.
+  // Le défilement natif est souvent interrompu sur de très longues distances :
+  // on anime nous-mêmes le défilement jusqu’au chapitre.
   const target = document.getElementById(chapterLink.hash.slice(1));
   if (target && !event.defaultPrevented) {
     event.preventDefault();
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY,
-      behavior: "instant",
-    });
     history.replaceState(null, "", chapterLink.hash);
-    update();
+    scrollToChapter(target);
   }
 
   // Exécute cette fonction pour effectuer l’action prévue.

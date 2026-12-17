@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Chapitre 01 — Séquence Johnny
    Fond fixe, sprites au scroll et trois blocs narratifs successifs.
    ==========================================================================
@@ -64,15 +64,54 @@ div.imagesCh01 .johnny-frame.premiere {
   pointer-events: none;
 }
 
-/* Panneau narratif placé au premier plan. */
+/* Panneau narratif placé au premier plan ; la bulle est portée par la réplique. */
 div.contentCh01 {
   position: relative;
   z-index: 10;
   inset: auto;
   max-width: 520px;
-  border-color: #00e5ff;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
   opacity: 1;
   animation: none;
+}
+
+/* Bulle de Johnny, même style que les chapitres suivants. */
+.repliqueCh01 {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  color: #eafcff;
+  background: rgba(6, 14, 20, 0.92);
+  border-left: 3px solid #00e5ff;
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.repliqueCh01 span {
+  display: block;
+  color: #00e5ff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Tête de Johnny à gauche du texte. */
+div.imagesCh01 .repliqueCh01 .teteCh01 {
+  position: static;
+  float: left;
+  width: 64px;
+  height: 64px;
+  margin: 0 0.9rem 0.3rem 0;
+  border: 2px solid #00e5ff;
+  border-radius: 50%;
+  background: #0f0b1a;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* Accent cyan propre à ce chapitre. */
@@ -139,16 +178,8 @@ div.contentCh01 {
       animation-timeline: --chapitre-un;
     }
 
-    .Cha01 .texte-a {
-      animation-range: contain 0% contain 30%;
-    }
-
-    .Cha01 .texte-b {
-      animation-range: contain 30% contain 60%;
-    }
-
-    .Cha01 .texte-c {
-      animation-range: contain 60% contain 90%;
+    .Cha01 .contentCh01 {
+      animation-range: contain var(--debut) contain var(--fin);
     }
   }
 }

@@ -33,7 +33,7 @@ export function createMedia(chapter) {
         <!-- La première phrase est déjà affichée avec le titre ; les suivantes défilent. -->
         ${chapter.texte
           .slice(1)
-          .map((t) => `<div class="prologue-texte"><p>${t}</p></div>`)
+          .map((t, i) => `<div class="prologue-texte" style="--i:${i}"><p>${t}</p></div>`)
           .join("")}
       </div>
     </div>`;

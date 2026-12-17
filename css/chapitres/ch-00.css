@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Chapitre 00 — Menu principal
    Structure fixe, puis séquence textuelle pilotée au scroll.
    ==========================================================================
@@ -84,12 +84,14 @@ div.contentCh00 .prologue-titre p {
   gap: 1rem;
 }
 
-/* Carte translucide pour chaque phrase successive. */
+/* Carte translucide pour chaque phrase successive, au style des bulles de dialogue. */
 .prologue-texte {
-  padding: 1.5rem;
-  background: rgba(10, 12, 18, 0.82);
-  border-left: 3px solid #fcee09;
-  border-radius: 0 12px 12px 0;
+  padding: 0.7rem 1rem;
+  color: #fffde0;
+  background: rgba(14, 13, 4, 0.92);
+  border-left: 3px solid var(--couleur-accent);
+  border-radius: 4px 16px 16px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   opacity: 1;
 }
 
@@ -100,8 +102,8 @@ div.contentCh00 .prologue-titre p {
   (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
     section.Cha00 {
-      height: 350vh;
-      min-height: 350vh;
+      height: 800vh;
+      min-height: 800vh;
       view-timeline-name: --chapitre-zero;
       view-timeline-axis: block;
     }
@@ -112,19 +114,18 @@ div.contentCh00 .prologue-titre p {
       height: 100vh;
     }
 
+    /* Les huit bulles se relaient dans la même zone : chacune laisse la place à la suivante. */
     .prologue-texte {
-      animation: prologue-texte linear both;
+      grid-area: 1 / 1;
+      animation: prologue-texte-relais linear both;
       animation-timeline: --chapitre-zero;
+      animation-range: contain calc(4% + var(--i) * 11%)
+        contain calc(4% + var(--i) * 11% + 12.5%);
     }
 
-    .prologue-texte:nth-child(1) {
-      animation-range: contain 8% contain 28%;
-    }
-    .prologue-texte:nth-child(2) {
-      animation-range: contain 33% contain 53%;
-    }
-    .prologue-texte:nth-child(3) {
-      animation-range: contain 58% contain 78%;
+    /* La dernière bulle reste affichée. */
+    .prologue-texte:last-child {
+      animation-name: prologue-texte;
     }
   }
 }
@@ -138,6 +139,23 @@ div.contentCh00 .prologue-titre p {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Keyframe du relais : la carte entre par la droite, reste lisible, puis s'efface. */
+@keyframes prologue-texte-relais {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  18%,
+  80% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-40px);
   }
 }
 

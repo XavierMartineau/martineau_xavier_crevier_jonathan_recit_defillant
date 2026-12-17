@@ -23,10 +23,18 @@ function blocTexte(classe, titre, paragraphes) {
   }
   // Répète l’action pour chaque élément concerné.
   paragraphes.forEach((t) => {
-    // Déclare p pour conserver la valeur utilisée dans la suite de cette action.
+    // Chaque texte est une réplique de Johnny : portrait, nom, puis parole.
     const p = document.createElement("p");
-    // Insère le texte sans l’interpréter comme du HTML.
-    p.textContent = t;
+    p.className = "repliqueCh01 johnny";
+    const tete = document.createElement("img");
+    tete.className = "teteCh01";
+    tete.src = "assets/images/images_communes/Personnage_01.webp";
+    tete.alt = "";
+    p.appendChild(tete);
+    const span = document.createElement("span");
+    span.textContent = "Johnny";
+    p.appendChild(span);
+    p.appendChild(document.createTextNode(" " + t));
     // Ajoute le contenu construit au bon endroit dans le document.
     div.appendChild(p);
   });
@@ -88,17 +96,19 @@ export function createMedia(chapter) {
   // Associe les classes CSS qui définissent l’apparence de cet élément.
   wrap.className = "imagesCh imagesCh01";
 
-  // Ajoute le contenu construit au bon endroit dans le document.
-  wrap.appendChild(
-    blocTexte("chapter-content contentCh01 texte-a", `Chapitre 1 — ${chapter.titre}`, [
-      // Effectue cette étape du traitement du récit.
-      chapter.texte[0],
-    ]),
-  );
-  // Ajoute le contenu construit au bon endroit dans le document.
-  wrap.appendChild(blocTexte("chapter-content contentCh01 texte-b", null, [chapter.texte[1]]));
-  // Ajoute le contenu construit au bon endroit dans le document.
-  wrap.appendChild(blocTexte("chapter-content contentCh01 texte-c", null, [chapter.texte[2]]));
+  // Les textes sont répartis sur la timeline ; le premier porte le titre du chapitre.
+  const total = chapter.texte.length;
+  const portion = 90 / total;
+  chapter.texte.forEach((t, i) => {
+    const bloc = blocTexte(
+      `chapter-content contentCh01 texte-${i}`,
+      i === 0 ? `Chapitre 1 — ${chapter.titre}` : null,
+      [t],
+    );
+    bloc.style.setProperty("--debut", `${(i * portion).toFixed(3)}%`);
+    bloc.style.setProperty("--fin", `${((i + 1) * portion).toFixed(3)}%`);
+    wrap.appendChild(bloc);
+  });
 
   // Le décor et l'animation sont des médias distincts dans data.json.
   // Déclare fond pour conserver la valeur utilisée dans la suite de cette action.

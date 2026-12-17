@@ -7,7 +7,12 @@
     "texte": [
       "Night City s'éveille dans un déluge de néons.",
       "Johnny se tient au-dessus de son propre cadavre et s'apprête à raconter une histoire fictive de sa vie.",
+      "Il n'y a plus de public, plus de caméras, plus de guitare. Juste un homme qui a encore quelque chose à dire.",
+      "Il ne parle pas à une foule. Il parle à toi, qui viens de t'arrêter devant lui.",
       "Derrière les lumières de la ville se cachent des souvenirs, des rencontres et des choix impossibles à oublier.",
+      "Alt, Samurai, Arasaka : chaque nom ramène un souvenir, et chaque souvenir a sa version officielle.",
+      "Rien de ce qu'il racontera ne sera tout à fait faux, ni tout à fait vrai. Il l'arrange, comme toujours.",
+      "Les néons, eux, ne mentent jamais. Ils éblouissent, c'est tout. Le reste, c'est Johnny qui l'ajoute.",
       "Défile pour suivre Johnny à travers son récit, un souvenir à la fois."
     ],
     "medias": [
@@ -25,9 +30,11 @@
     "titre": "Laisse-moi te raconter une histoire",
     "responsable": "Xavier",
     "texte": [
-      "Johnny vient d'arriver sur le lieu de sa mort. Il se penche au-dessus de son propre corps et le regarde en silence.",
-      "Puis il prend la parole. Son récit fictif remonte le fil de sa vie et de ses choix, un souvenir après l'autre.",
-      "Il relève la tête, retire ses lunettes, et le souvenir s'ouvre devant nous : plonge dans son regard."
+      "Ce corps, là, par terre, c'est le mien. Ne fais pas cette tête, j'ai déjà connu de pires premiers rendez-vous.",
+      "Regarde-moi ça. Plus un battement, plus un souffle, et je trouve encore le moyen d'avoir un public.",
+      "Alors on va faire simple : je te raconte comment on en est arrivé là, et toi, tu m'écoutes. Personne d'autre ne s'est proposé.",
+      "Ma vie, mes choix, dans l'ordre. Enfin, dans l'ordre qui m'arrange. Quand il manque un morceau, je le remplace par ce qui sonne le mieux.",
+      "Allez, je retire mes lunettes. Tout commence dans mon regard. Plonge, Alt n'est pas là pour me corriger."
     ],
     "medias": [
       {
