@@ -322,10 +322,10 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
 @keyframes johnny-contenu-rise {
   from {
-    transform: translateY(-50%);
+    transform: translateY(calc(-50% + 8vh));
   }
   to {
-    transform: translateY(calc(-50% - 32vh));
+    transform: translateY(calc(-50% - 7vh));
   }
 }
 
