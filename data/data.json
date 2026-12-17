@@ -67,7 +67,9 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Scène de concert avec Johnny sur scène" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai, c'était du bruit, de la sueur et l'impression que rien ne pouvait nous arrêter. Enfin, c'est comme ça que je le raconte. Dans ma version, la foule scandait mon nom dès le premier soir." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai, c'était du bruit, de la sueur et l'impression que rien ne pouvait nous arrêter. Enfin, c'est comme ça que je le raconte. Dans ma version, la foule scandait mon nom dès le premier soir." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Tu oublies la salle à moitié vide, la première semaine. Et le micro qui grésillait." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Un détail technique. Ce qui compte, c'est que même à moitié vide, on jouait comme si le monde entier était là." }
           ]
         },
         {
@@ -75,7 +77,9 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Lumières rouges et fumée du concert" },
           "portrait": { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
-            { "auteur": "alt", "nom": "Alt", "texte": "Tu voulais que chaque chanson ressemble à une déclaration de guerre. Les gens venaient surtout pour la musique, Johnny." }
+            { "auteur": "alt", "nom": "Alt", "texte": "Tu voulais que chaque chanson ressemble à une déclaration de guerre. Les gens venaient surtout pour la musique, Johnny." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Possible. Mais avoue que les lumières, la fumée, tout ça, c'était réussi." },
+            { "auteur": "alt", "nom": "Alt", "texte": "C'était réussi, oui. Tu as juste oublié de préciser que c'est moi qui réglais les lumières." }
           ]
         },
         {
@@ -83,7 +87,9 @@
           "fond": { "src": "assets/images/scene_02/Background_08.webp", "alt": "Vitrine d'instruments du groupe" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Je pensais qu'une guitare pouvait tout régler. Puis je t'ai rencontrée, Alt. Disons que dans mon souvenir, je suis plus malin que dans la réalité. Tu m'as vite fait comprendre que le monde ne se résumait pas à une scène." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je pensais qu'une guitare pouvait tout régler. Puis je t'ai rencontrée, Alt. Disons que dans mon souvenir, je suis plus malin que dans la réalité. Tu m'as vite fait comprendre que le monde ne se résumait pas à une scène." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Tu as dit ça, mais tu n'as jamais lâché la guitare. Même pour dormir." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "On ne lâche pas ce qui nous tient debout. Même quand ça nous fait tomber." }
           ]
         }
       ]
@@ -343,7 +349,9 @@
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
             { "auteur": "johnny", "nom": "Johnny", "texte": "Voilà. Je suis revenu au même endroit. Tu as entendu ma version." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Tu te demandes sûrement ce qui s'est passé après la tour. Moi aussi, figure-toi. Mon dernier souvenir tient en une explosion et un trou noir." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "J'ai laissé des choses de côté. D'autres, je les ai peut-être arrangées. C'est pas facile de raconter sa vie quand on n'est même plus sûr de ses souvenirs. Mais Alt, la musique, la tour… ça, c'était réel." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Si Alt avait été là, elle aurait corrigé la moitié de ce que je viens de dire. Elle avait raison plus souvent que moi. Je ne l'ai jamais dit à voix haute." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Night City, elle, continue. Elle ne t'attend pas. Fais ce que tu veux de cette histoire. Moi, j'ai fini." }
           ]
         }

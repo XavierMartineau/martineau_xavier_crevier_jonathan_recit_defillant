@@ -132,3 +132,18 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Un seul portrait visible hors animation ; la timeline échange les portraits selon le locuteur. */
+.portrait-tour + .portrait-tour {
+  display: none;
+}
+
+@keyframes portrait-tour-entree {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes portrait-tour-sortie {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-24px); }
+}

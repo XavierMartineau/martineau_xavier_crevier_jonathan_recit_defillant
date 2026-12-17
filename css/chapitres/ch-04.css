@@ -270,3 +270,24 @@ div.imagesCh04 {
     padding-bottom: calc(5vh + var(--hauteur-navigation, 8rem));
   }
 }
+
+/* Le portrait change selon le personnage qui parle. */
+@supports (animation-timeline: --chapitre-quatre) {
+  @media (prefers-reduced-motion: no-preference) {
+    .Cha04 .souvenirCh04 .personnageCh04.portrait-tour {
+      display: block;
+      opacity: 0;
+      animation: portrait-tour-entree linear both, portrait-tour-sortie linear forwards;
+      animation-timeline: --chapitre-quatre, --chapitre-quatre;
+      animation-range:
+        contain calc(var(--debut) + var(--p-in)) contain calc(var(--debut) + var(--p-in) + 1.5%),
+        contain calc(var(--debut) + var(--p-out)) contain calc(var(--debut) + var(--p-out) + 1.5%);
+    }
+
+    .Cha04 .souvenirCh04 .personnageCh04.portrait-dernier {
+      animation: portrait-tour-entree linear both;
+      animation-timeline: --chapitre-quatre;
+      animation-range: contain calc(var(--debut) + var(--p-in)) contain calc(var(--debut) + var(--p-in) + 1.5%);
+    }
+  }
+}

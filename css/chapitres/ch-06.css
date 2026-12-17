@@ -165,20 +165,23 @@
     }
 
     .repliqueCh06:nth-of-type(1) {
-      animation-range: contain 8% contain 24%;
+      animation-range: contain 6% contain 18%;
     }
 
     .repliqueCh06:nth-of-type(2) {
-      animation-range: contain 34% contain 50%;
+      animation-range: contain 24% contain 36%;
     }
 
     .repliqueCh06:nth-of-type(3) {
-      animation-range: contain 60% contain 76%;
+      animation-range: contain 42% contain 54%;
     }
 
-    /* Si tu ajoutes d'autres répliques (.repliqueCh06), elles s'enchaînent automatiquement */
     .repliqueCh06:nth-of-type(4) {
-      animation-range: contain 78% contain 92%;
+      animation-range: contain 60% contain 72%;
+    }
+
+    .repliqueCh06:nth-of-type(5) {
+      animation-range: contain 78% contain 90%;
     }
   }
 }

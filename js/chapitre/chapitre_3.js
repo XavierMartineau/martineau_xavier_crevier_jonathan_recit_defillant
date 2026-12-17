@@ -3,6 +3,10 @@
 // ============================================================================
 
 import { initScrollSprites } from "../scroll-sprites.js";
+import { ajouterPortraits } from "./portraits.js";
+
+// Décalages d'apparition des répliques, identiques à ceux du CSS.
+const APPARITIONS = [2, 5, 8];
 
 // Déclare N pour conserver la valeur utilisée dans la suite de cette action.
 const N = 3;
@@ -29,19 +33,7 @@ function buildSouvenir(chapter, plan, suffixe) {
   // Ajoute le contenu construit au bon endroit dans le document.
   bloc.appendChild(fond);
 
-  // Chaque portrait garde sa classe de placement et son texte alternatif propres.
-  (plan.portraits || []).forEach((pt) => {
-    // Déclare img pour conserver la valeur utilisée dans la suite de cette action.
-    const img = document.createElement("img");
-    // Associe les classes CSS qui définissent l’apparence de cet élément.
-    img.className = `personnageCh0${N} ${pt.classe}`;
-    // Indique le fichier média à charger pour cet élément.
-    img.src = pt.src;
-    // Fournit une description de l’image aux technologies d’assistance.
-    img.alt = pt.alt || "";
-    // Ajoute le contenu construit au bon endroit dans le document.
-    bloc.appendChild(img);
-  });
+  ajouterPortraits(bloc, N, plan.repliques || [], APPARITIONS);
 
   // Déclare paroles pour conserver la valeur utilisée dans la suite de cette action.
   const paroles = document.createElement("div");

@@ -2,8 +2,12 @@
 // chapitre_4.js — Avant la tour : souvenirs (fond + portrait + répliques)
 // ============================================================================
 
+import { ajouterPortraits } from "./portraits.js";
+
 // Déclare N pour conserver la valeur utilisée dans la suite de cette action.
 const N = 4;
+// Décalages d'apparition des répliques, identiques à ceux du CSS.
+const APPARITIONS = [2, 5, 8];
 // Déclare SUFFIXES pour conserver la valeur utilisée dans la suite de cette action.
 const SUFFIXES = ["un", "deux", "trois", "quatre", "cinq", "six"];
 
@@ -27,16 +31,7 @@ function buildSouvenir(chapter, plan, suffixe) {
   // Ajoute le contenu construit au bon endroit dans le document.
   bloc.appendChild(fond);
 
-  // Déclare img pour conserver la valeur utilisée dans la suite de cette action.
-  const img = document.createElement("img");
-  // Associe les classes CSS qui définissent l’apparence de cet élément.
-  img.className = `personnageCh0${N} ${plan.portrait.classe}`;
-  // Indique le fichier média à charger pour cet élément.
-  img.src = plan.portrait.src;
-  // Fournit une description de l’image aux technologies d’assistance.
-  img.alt = plan.portrait.alt || "";
-  // Ajoute le contenu construit au bon endroit dans le document.
-  bloc.appendChild(img);
+  ajouterPortraits(bloc, N, plan.repliques || [], APPARITIONS);
 
   // Déclare paroles pour conserver la valeur utilisée dans la suite de cette action.
   const paroles = document.createElement("div");
