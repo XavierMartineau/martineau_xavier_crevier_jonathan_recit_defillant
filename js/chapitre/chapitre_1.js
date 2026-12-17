@@ -90,25 +90,29 @@ function buildScrollFrames(media) {
 
 // Définit la fonction createMedia pour isoler cette étape du récit.
 export function createMedia(chapter) {
-  // Les trois panneaux correspondent aux trois passages du récit.
-  // Déclare wrap pour conserver la valeur utilisée dans la suite de cette action.
+  // Le titre et les répliques partagent un panneau afin de pouvoir s'empiler.
   const wrap = document.createElement("div");
   // Associe les classes CSS qui définissent l’apparence de cet élément.
   wrap.className = "imagesCh imagesCh01";
 
-  // Les textes sont répartis sur la timeline ; le premier porte le titre du chapitre.
+  // Chaque réplique apparaît sur la timeline et reste visible ensuite.
   const total = chapter.texte.length;
   const portion = 90 / total;
-  chapter.texte.forEach((t, i) => {
-    const bloc = blocTexte(
-      `chapter-content contentCh01 texte-${i}`,
-      i === 0 ? `Chapitre 1 — ${chapter.titre}` : null,
-      [t],
-    );
-    bloc.style.setProperty("--debut", `${(i * portion).toFixed(3)}%`);
-    bloc.style.setProperty("--fin", `${((i + 1) * portion).toFixed(3)}%`);
-    wrap.appendChild(bloc);
+  const contenu = blocTexte(
+    "chapter-content contentCh01",
+    `Chapitre 1 — ${chapter.titre}`,
+    chapter.texte,
+  );
+  const repliques = document.createElement("div");
+  repliques.className = "repliquesCh01";
+  contenu.querySelectorAll(".repliqueCh01").forEach((replique, i) => {
+    replique.classList.add(`texte-${i}`);
+    replique.style.setProperty("--debut", `${(i * portion).toFixed(3)}%`);
+    replique.style.setProperty("--fin", `${((i + 1) * portion).toFixed(3)}%`);
+    repliques.appendChild(replique);
   });
+  contenu.appendChild(repliques);
+  wrap.appendChild(contenu);
 
   // Le décor et l'animation sont des médias distincts dans data.json.
   // Déclare fond pour conserver la valeur utilisée dans la suite de cette action.

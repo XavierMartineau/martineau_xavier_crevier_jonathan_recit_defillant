@@ -1,6 +1,6 @@
 ﻿/* ==========================================================================
    Chapitre 01 — Séquence Johnny
-   Fond fixe, sprites au scroll et trois blocs narratifs successifs.
+   Fond fixe, sprites et répliques qui s'accumulent au scroll.
    ==========================================================================
 */
 
@@ -68,7 +68,11 @@ div.imagesCh01 .johnny-frame.premiere {
 div.contentCh01 {
   position: relative;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
   inset: auto;
+  width: min(520px, calc(100vw - 2rem));
   max-width: 520px;
   padding: 0;
   background: none;
@@ -88,25 +92,33 @@ div.contentCh01 {
   border-left: 3px solid #00e5ff;
   border-radius: 4px 16px 16px 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  line-height: 1.45;
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  line-height: 1.35;
   overflow: hidden;
 }
 
 .repliqueCh01 span {
-  display: block;
+  display: inline;
+  margin-right: 0.3rem;
   color: #00e5ff;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.repliquesCh01 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 /* Tête de Johnny à gauche du texte. */
 div.imagesCh01 .repliqueCh01 .teteCh01 {
   position: static;
   float: left;
-  width: 64px;
-  height: 64px;
-  margin: 0 0.9rem 0.3rem 0;
+  width: 48px;
+  height: 48px;
+  margin: 0 0.7rem 0.2rem 0;
   border: 2px solid #00e5ff;
   border-radius: 50%;
   background: #0f0b1a;
@@ -116,12 +128,38 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
 /* Accent cyan propre à ce chapitre. */
 .Cha01 .Title01 {
-  padding: 0.7rem 1rem;
+  margin-bottom: 0;
+  padding: 0.55rem 0.8rem;
   border-left: 3px solid #00e5ff;
   border-radius: 4px 16px 16px 16px;
-  background: rgba(6, 14, 20, 0.92);
+  background: rgba(6, 14, 20, 0.97);
   color: #00e5ff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+}
+
+@media (max-width: 768px) {
+  div.contentCh01 {
+    width: 100%;
+    max-width: none;
+    gap: 0.4rem;
+  }
+
+  .Cha01 .Title01 {
+    padding: 0.45rem 0.65rem;
+    font-size: clamp(1.15rem, 5vw, 1.7rem);
+  }
+
+  .repliqueCh01 {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  div.imagesCh01 .repliqueCh01 .teteCh01 {
+    width: 44px;
+    height: 44px;
+    margin: 0 0.6rem 0.2rem 0;
+  }
 }
 
 /* Timeline native : chaque pose devient visible pendant une courte portion. */
@@ -177,14 +215,23 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
     div.contentCh01 {
       position: absolute;
-      inset: auto auto 10% 8%;
-      opacity: 0;
-      animation: johnny-texte linear both;
+      inset: 68% auto auto 6%;
+      animation: johnny-contenu-rise linear both;
       animation-timeline: --chapitre-un;
+      animation-range: contain 0% contain 100%;
     }
 
-    .Cha01 .contentCh01 {
+    .contentCh01 .repliqueCh01 {
+      animation: johnny-replique-apparition linear both;
+      animation-timeline: --chapitre-un;
       animation-range: contain var(--debut) contain var(--fin);
+    }
+
+    @media (max-width: 768px) {
+      div.contentCh01 {
+        inset: 68% 1rem auto;
+        width: auto;
+      }
     }
   }
 }
@@ -249,19 +296,23 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
   }
 }
 
-@keyframes johnny-texte {
-  0% {
+@keyframes johnny-replique-apparition {
+  from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(24px);
   }
-  13.333%,
-  86.667% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
-  100% {
-    opacity: 0;
-    transform: translateY(-40px);
+}
+
+@keyframes johnny-contenu-rise {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(calc(-50% - 25vh));
   }
 }
 
@@ -270,4 +321,19 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
   div.imagesCh01 {
     padding-bottom: calc(3rem + var(--hauteur-navigation, 8rem));
   }
+
+  div.contentCh01 {
+    position: relative;
+    inset: auto;
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+
+  .contentCh01 .repliqueCh01 {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
 }
