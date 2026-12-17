@@ -26,7 +26,9 @@ fait progresser l'histoire, les dialogues et certaines séquences visuelles.
 
 Cette vidéo documente un problème rencontré lors de l'utilisation de GitHub :
 
-https://github.com/user-attachments/assets/78e49c00-2cdd-41df-aaa8-9982c3054242
+<video src="https://github.com/user-attachments/assets/78e49c00-2cdd-41df-aaa8-9982c3054242" controls>
+  Votre navigateur ne prend pas en charge la lecture vidéo.
+</video>
 
 [Voir la vidéo sur Jumpshare](https://jumpshare.com/s/2TuvIU535u47o7gboGFQ)
 
