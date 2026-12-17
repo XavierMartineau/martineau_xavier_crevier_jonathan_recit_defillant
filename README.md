@@ -13,7 +13,6 @@ fait progresser l'histoire, les dialogues et certaines séquences visuelles.
 
 ### Sommaire
 
-- [Démarrer le site](#démarrer-le-site)
 - [Parcours narratif](#parcours-narratif)
 - [Accessibilité et mouvement réduit](#accessibilité-et-mouvement-réduit)
 - [Crédits des médias](#crédits-des-médias)
