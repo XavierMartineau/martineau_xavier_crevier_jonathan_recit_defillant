@@ -97,7 +97,6 @@ div.contentCh00 .prologue-titre p {
 
 /* Sans prise en charge des timelines de vue, tout le texte reste visible
    dans le flux normal : aucune information ne dépend de l'animation. */
-/* Timeline native : agrandit la scène pour synchroniser trois textes au scroll. */
 @supports (animation-timeline: --chapitre-zero) and
   (animation-range: contain 0% contain 100%) {
   @media (prefers-reduced-motion: no-preference) {
@@ -114,18 +113,12 @@ div.contentCh00 .prologue-titre p {
       height: 100vh;
     }
 
-    /* Les huit bulles se relaient dans la même zone : chacune laisse la place à la suivante. */
+    /* Les bulles apparaissent successivement et restent empilées. */
     .prologue-texte {
-      grid-area: 1 / 1;
-      animation: prologue-texte-relais linear both;
+      animation: prologue-texte-apparition linear both;
       animation-timeline: --chapitre-zero;
       animation-range: contain calc(4% + var(--i) * 11%)
         contain calc(4% + var(--i) * 11% + 12.5%);
-    }
-
-    /* La dernière bulle reste affichée. */
-    .prologue-texte:last-child {
-      animation-name: prologue-texte;
     }
   }
 }
@@ -142,30 +135,13 @@ div.contentCh00 .prologue-titre p {
   }
 }
 
-/* Keyframe du relais : la carte entre par la droite, reste lisible, puis s'efface. */
-@keyframes prologue-texte-relais {
+@keyframes prologue-texte-apparition {
   0% {
     opacity: 0;
     transform: translateX(100px);
   }
-  18%,
-  80% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  20%,
   100% {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-}
-
-/* Keyframe des cartes : elles entrent depuis la droite. */
-@keyframes prologue-texte {
-  from {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-  to {
     opacity: 1;
     transform: translateX(0);
   }
