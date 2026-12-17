@@ -223,8 +223,12 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
     div.contentCh01 {
       position: absolute;
-      inset: 80% auto auto 6%;
-      animation: johnny-contenu-rise linear both;
+      inset: 8% auto auto 6%;
+    }
+
+    .contentCh01 .repliquesCh01 {
+      margin-top: clamp(5rem, 26vh, 14rem);
+      animation: johnny-repliques-rise linear both;
       animation-timeline: --chapitre-un;
       animation-range: cover 0% cover 100%;
     }
@@ -242,8 +246,12 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
     @media (max-width: 768px) {
       div.contentCh01 {
-        inset: 80% 1rem auto;
+        inset: 6rem 1rem auto;
         width: auto;
+      }
+
+      .contentCh01 .repliquesCh01 {
+        margin-top: clamp(4rem, 25vh, 12rem);
       }
     }
   }
@@ -320,12 +328,12 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
   }
 }
 
-@keyframes johnny-contenu-rise {
+@keyframes johnny-repliques-rise {
   from {
-    transform: translateY(calc(-50% + 8vh));
+    transform: translateY(0);
   }
   to {
-    transform: translateY(calc(-50% - 7vh));
+    transform: translateY(-22vh);
   }
 }
 
@@ -338,9 +346,12 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
   div.contentCh01 {
     position: relative;
     inset: auto;
-    transform: none;
     opacity: 1;
     animation: none;
+  }
+
+  .contentCh01 .repliquesCh01 {
+    margin-top: 0;
   }
 
   .contentCh01 .repliqueCh01 {

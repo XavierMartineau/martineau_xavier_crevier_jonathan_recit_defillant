@@ -175,14 +175,6 @@ En mode animations réduites, les bulles restent affichées sous les images.
 | `tests/`                            | Tests automatisés des comportements de sprites                     |
 | `documentations/`                   | Cahier des charges et journaux de projet                           |
 
-### Vérifier les tests
-
-Node.js suffit pour exécuter le test existant, sans installer de paquet :
-
-```powershell
-node --test tests/scroll-sprites.test.mjs
-```
-
 ## Repères dans le projet
 
 - `index.html` fournit le document, la navigation accessible et le conteneur vide
