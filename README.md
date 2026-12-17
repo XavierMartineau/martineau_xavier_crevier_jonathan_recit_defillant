@@ -14,12 +14,19 @@ fait progresser l'histoire, les dialogues et certaines séquences visuelles.
 ### Sommaire
 
 - [Parcours narratif](#parcours-narratif)
+- [Le souci GitHub](#le-souci-github)
 - [Accessibilité et mouvement réduit](#accessibilité-et-mouvement-réduit)
 - [Crédits des médias](#crédits-des-médias)
 - [Animations détaillées](#animations-détaillées)
 - [Architecture du projet](#architecture-du-projet)
 - [Modifier les données](#modifier-les-données-dun-chapitre)
 - [Où trouver quoi](#où-trouver-quoi)
+
+## Le souci GitHub
+
+Cette vidéo documente un problème rencontré lors de l'utilisation de GitHub :
+
+[Voir la vidéo : souci GitHub du 9 décembre 2026](assets/video/github-soucis-2026-12-09.mp4)
 
 ## Parcours narratif
 
