@@ -112,6 +112,10 @@ div.contentCh01 {
   min-width: 0;
 }
 
+.contentCh01 .repliqueCh01 {
+  margin: 0;
+}
+
 /* Tête de Johnny à gauche du texte. */
 div.imagesCh01 .repliqueCh01 .teteCh01 {
   position: static;
@@ -139,6 +143,10 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 }
 
 @media (max-width: 768px) {
+  div.imagesCh01 {
+    padding-top: 6rem;
+  }
+
   div.contentCh01 {
     width: 100%;
     max-width: none;
