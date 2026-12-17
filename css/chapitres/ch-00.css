@@ -103,6 +103,7 @@ div.contentCh00 .prologue-titre p {
     section.Cha00 {
       height: 800vh;
       min-height: 800vh;
+      overflow: clip;
       view-timeline-name: --chapitre-zero;
       view-timeline-axis: block;
     }
