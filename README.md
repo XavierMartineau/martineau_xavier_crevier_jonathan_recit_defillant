@@ -26,7 +26,7 @@ fait progresser l'histoire, les dialogues et certaines séquences visuelles.
 
 Cette vidéo documente un problème rencontré lors de l'utilisation de GitHub :
 
-[Lire la vidéo dans le lecteur GitHub](https://github.com/XavierMartineau/martineau_xavier_crevier_jonathan_recit_defillant/blob/main/assets/video/github-soucis-2026-12-09.mp4)
+https://github.com/user-attachments/assets/78e49c00-2cdd-41df-aaa8-9982c3054242
 
 [Voir la vidéo sur Jumpshare](https://jumpshare.com/s/2TuvIU535u47o7gboGFQ)
 
@@ -73,9 +73,52 @@ conformément aux [consignes de crédits des médias](https://tim-montmorency.co
 | This was the last time Rogue saw Johnny alive | 5 | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/1st53k7/this_was_the_last_time_rogue_saw_johnny_alive/) | CD Projekt Red | Usage équitable / Droits réservés |
 | Théorie sur la scène de Johnny           |    5     | [Reddit](https://www.reddit.com/r/cyberpunkgame/comments/y41r06/i_have_a_theory_that_in_this_scene_johnny_was/#lightbox)                                                                                                                                   | CD Projekt Red             | Usage équitable / Droits réservés |
 
-Les fichiers GLB et les polices conservés dans `assets/` sont des ressources
-de référence, pas des médias chargés directement par le site. Les crédits des
-polices se trouvent dans `assets/fonts/fonts.md`.
+### Modèles 3D de référence
+
+Ces modèles GLB sont conservés comme références et ne sont pas chargés par le
+site. Les sources et licences ci-dessous proviennent des métadonnées intégrées
+aux fichiers, sauf indication contraire.
+
+| Fichier | Source | Auteur | Licence |
+| --- | --- | --- | --- |
+| `assets/models/gafas_cyberpunk.glb` | [Sketchfab — GAFAS CYBERPUNK](https://sketchfab.com/3d-models/gafas-cyberpunk-0d2ccc1cfcbb4c52a3a8704692e28935) | josehigo27 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `assets/models/johny_silverhand_guitar.glb` | [Sketchfab — Johny Silverhand guitar](https://sketchfab.com/3d-models/johny-silverhand-guitar-9931a785b6b5403b9db4d58929f7698f) | Sh0ma | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `assets/models/malorian_arms_3516.glb` | [Sketchfab — Malorian Arms 3516](https://sketchfab.com/3d-models/malorian-arms-3516-63270b9e7bd143118fc4800471506ba3) | Damascus Flash | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `assets/models/porsche_911_turbo_930_johnny_silverhands.glb` | [Sketchfab — Porsche 911 turbo 930 Johnny Silverhand's](https://sketchfab.com/3d-models/porsche-911-turbo-930-johnny-silverhands-25656a7a831442059de7a466f4a17692) | valvetin | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `assets/models/verre_whisky_lunettes_cyberpunk_textures.glb` | Aucune source intégrée aux métadonnées du fichier | Non indiqué | Non indiquée |
+
+### Références des polices
+
+Les polices sont conservées dans le dépôt, mais ne sont pas chargées par le
+site actuellement. Les conditions indiquées sont celles des fichiers de
+licence joints ou des pages sources.
+
+| Police | Auteur | Source | Fichiers présents | Licence / conditions |
+| --- | --- | --- | --- | --- |
+| Deltha | Vultype | [1001Fonts](https://www.1001fonts.com/deltha-font.html) | OTF, TTF | Usage personnel gratuit; voir `assets/fonts/deltha/ATTENTION THIS LICENSE TERM.pdf` |
+| Cyberform Demo | Limitype | [1001Fonts](https://www.1001fonts.com/cyberform-demo-font.html) | OTF, OTF Oblique | Démo gratuite pour usage personnel; version commerciale sur le site de Limitype |
+| Glitch Goblin | GGBotNet | [1001Fonts](https://www.1001fonts.com/glitch-goblin-font.html) | OTF, TTF | [SIL Open Font License 1.1](https://openfontlicense.org/) |
+| Corptic DEMO | Pandeka Foundry | [1001Fonts](https://www.1001fonts.com/corptic-demo-font.html) | OTF | Usage personnel seulement; licences commerciales disponibles auprès de l'auteur |
+| SAIBA-45 | Yuurin Bee | [1001Fonts](https://www.1001fonts.com/saiba-45-font.html) | OTF, TTF, versions Outline OTF/TTF | Gratuit pour usage commercial selon la page source |
+
+Les références et fichiers de licence des polices sont aussi répertoriés dans
+[assets/fonts/fonts.md](assets/fonts/fonts.md).
+
+### Types et formats des médias
+
+Le format d'origine est indiqué lorsqu'il est connu depuis la source ou les
+métadonnées. Pour les références en ligne qui ne précisent pas le format du
+fichier téléchargé, il est noté comme non indiqué plutôt que supposé.
+
+| Type de média | Format d'origine | Format actuel dans le dépôt | Détails |
+| --- | --- | --- | --- |
+| Images fixes | JPEG, PNG ou autre format selon la source; format exact non indiqué pour plusieurs références | WebP (`.webp`) | 76 images; conversions et compressions regroupées dans `assets/images/` |
+| Séquences d'images / sprites | Animation ou vidéo en ligne; format source non indiqué pour toutes les séquences | Images WebP (`.webp`) | Images extraites et organisées en séquences |
+| Vidéo du prologue | Format source non indiqué | WebM (`.webm`) et affiche WebP (`.webp`) | Vidéo convertie/compressée; affiche extraite |
+| Capture du souci GitHub | MP4 (`.mp4`) | MP4 (`.mp4`) | Fichier `assets/video/github-soucis-2026-12-09.mp4`; une copie est aussi référencée sur Jumpshare |
+| Modèles 3D | GLB / glTF 2.0 pour les modèles Sketchfab; format source non indiqué pour le modèle du verre | GLB (`.glb`) | 5 fichiers dans `assets/models/`; conservés comme références |
+| Polices | OTF et TTF | OTF et TTF | Fichiers fournis conservés sans conversion |
+| Musique Cyberpunk 2077 | Vidéo musicale en ligne sur YouTube | Aucun fichier audio local | Référence externe uniquement |
 
 ## Animation du chapitre 0
 
@@ -179,7 +222,6 @@ En mode animations réduites, les bulles restent affichées sous les images.
 | `css/commun.css`                    | Variables, styles de base et composants narratifs communs          |
 | `css/chapitres/`                    | Mise en page et animations de chaque scène                         |
 | `assets/images/` et `assets/video/` | Images, séquences et vidéos du récit                               |
-| `tests/`                            | Tests automatisés des comportements de sprites                     |
 | `documentations/`                   | Cahier des charges et journaux de projet                           |
 
 ## Repères dans le projet
