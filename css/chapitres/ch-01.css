@@ -215,21 +215,26 @@ div.imagesCh01 .repliqueCh01 .teteCh01 {
 
     div.contentCh01 {
       position: absolute;
-      inset: 68% auto auto 6%;
+      inset: 80% auto auto 6%;
       animation: johnny-contenu-rise linear both;
       animation-timeline: --chapitre-un;
-      animation-range: contain 0% contain 100%;
+      animation-range: cover 0% cover 100%;
     }
 
     .contentCh01 .repliqueCh01 {
       animation: johnny-replique-apparition linear both;
       animation-timeline: --chapitre-un;
-      animation-range: contain var(--debut) contain var(--fin);
+      animation-range: cover var(--debut) cover var(--fin);
+    }
+
+    .contentCh01 .repliqueCh01:first-child {
+      opacity: 1;
+      animation: none;
     }
 
     @media (max-width: 768px) {
       div.contentCh01 {
-        inset: 68% 1rem auto;
+        inset: 80% 1rem auto;
         width: auto;
       }
     }

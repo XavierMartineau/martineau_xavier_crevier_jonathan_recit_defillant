@@ -117,8 +117,8 @@ div.contentCh00 .prologue-titre p {
     .prologue-texte {
       animation: prologue-texte-apparition linear both;
       animation-timeline: --chapitre-zero;
-      animation-range: contain calc(4% + var(--i) * 11%)
-        contain calc(4% + var(--i) * 11% + 12.5%);
+      animation-range: cover calc(4% + var(--i) * 11%)
+        cover calc(4% + var(--i) * 11% + 12.5%);
     }
   }
 }
