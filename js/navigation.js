@@ -267,6 +267,19 @@ chapterNav?.addEventListener("click", (event) => {
   // Vérifie cette condition avant de déclencher le traitement correspondant.
   if (!chapterLink) return;
 
+  // Un défilement fluide sur des dizaines de milliers de pixels est souvent interrompu
+  // ou décalé : on saute directement au chapitre puis on resynchronise l'état.
+  const target = document.getElementById(chapterLink.hash.slice(1));
+  if (target && !event.defaultPrevented) {
+    event.preventDefault();
+    window.scrollTo({
+      top: target.getBoundingClientRect().top + window.scrollY,
+      behavior: "instant",
+    });
+    history.replaceState(null, "", chapterLink.hash);
+    update();
+  }
+
   // Exécute cette fonction pour effectuer l’action prévue.
   setChapterMenuOpen(false);
   // Vérifie cette condition avant de déclencher le traitement correspondant.
@@ -333,6 +346,11 @@ function init() {
   });
   // Enregistre l’action à exécuter lorsque cet événement survient.
   window.addEventListener("load", scheduleUpdate, { once: true });
+  // Un changement de hauteur des chapitres (médias, préférence de mouvement) décale
+  // les positions sans déclencher de scroll : on resynchronise alors la navigation.
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(scheduleUpdate).observe(recit);
+  }
   // Exécute cette fonction pour effectuer l’action prévue.
   update();
   // Renvoie ce résultat à la fonction ou à l’appelant.
