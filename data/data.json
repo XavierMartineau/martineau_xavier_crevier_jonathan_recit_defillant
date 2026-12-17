@@ -60,7 +60,7 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Scène de concert avec Johnny sur scène" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Les amplis hurlent et la foule frappe le sol en rythme. Je prends la scène comme un champ de bataille." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Retourne un peu plus loin. Voici Samurai : nos amplis hurlent, la foule frappe le sol en rythme, et moi je prends la scène comme un champ de bataille." }
           ]
         },
         {
@@ -68,7 +68,7 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Lumières rouges et fumée du concert" },
           "portrait": { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
-            { "auteur": "alt", "nom": "Alt", "texte": "Entre les lumières rouges et les éclats de fumée, le concert devient une déclaration de guerre contre Night City." }
+            { "auteur": "alt", "nom": "Alt", "texte": "Entre les lumières rouges et les éclats de fumée, chaque concert de Samurai ressemble à une déclaration de guerre contre Night City. Et le public en redemande." }
           ]
         },
         {
@@ -76,7 +76,7 @@
           "fond": { "src": "assets/images/scene_02/Background_08.webp", "alt": "Vitrine d'instruments du groupe" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "À gauche et à droite, les visages qui m'entourent me rappellent que cette nuit va laisser une cicatrice dans chaque souvenir." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Mais avant ces scènes, il y a eu une rencontre. Une fille au comptoir d'un bar, qui ne savait pas encore qu'elle changerait tout." }
           ]
         }
       ]
@@ -99,9 +99,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Night City brillait dehors. Moi, je cherchais juste un endroit où oublier le bruit." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Tout commence ici. Ce soir-là, Night City brillait dehors et moi, je cherchais juste un endroit où oublier le bruit." },
           { "auteur": "alt", "nom": "Alt", "texte": "Tu faisais assez de bruit pour qu'on te remarque, même sans ta guitare." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Et toi, tu m'as regardé comme si tu savais déjà que je n'avais pas toutes les réponses." }
+          { "auteur": "johnny", "nom": "Johnny", "texte": "C'est là que je l'ai vue pour la première fois. Alt. Et ni l'un ni l'autre ne se doutait de ce qui allait suivre." }
         ]
       },
       {
@@ -127,7 +127,7 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Les néons se reflétaient dans nos verres, et la conversation refusait de s'arrêter." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Au Lizzie's, les néons se reflétaient dans nos verres, et la conversation refusait de s'arrêter." },
           { "auteur": "alt", "nom": "Alt", "texte": "Tu parlais de liberté comme si une chanson pouvait changer toute la ville." },
           { "auteur": "johnny", "nom": "Johnny", "texte": "Peut-être que j'y croyais. Toi, tu voulais savoir ce qu'on ferait après la dernière note." }
         ]
@@ -141,7 +141,7 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "alt", "nom": "Alt", "texte": "Dans le réseau, je voyais des portes que les corporations préféraient garder fermées." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Dans le réseau, je voyais des portes que les corporations préféraient garder fermées. Je courais ces couloirs-là, chaque nuit." },
           { "auteur": "johnny", "nom": "Johnny", "texte": "Je ne comprenais pas tout ton travail, mais je reconnaissais cette envie de repousser les limites." },
           { "auteur": "alt", "nom": "Alt", "texte": "Alors je t'ai raconté ce que je pouvais, et tu as cessé de prétendre tout savoir." }
         ]
@@ -155,7 +155,7 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Je t'ai offert mon verre préféré. Je pensais t'impressionner avec le piment." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "De retour à l'Afterlife, je t'ai offert mon verre préféré. Je pensais t'impressionner avec le piment." },
           { "auteur": "alt", "nom": "Alt", "texte": "J'ai ri, puis j'y ai goûté. Tu avais l'air surpris que je te laisse une chance." },
           { "auteur": "johnny", "nom": "Johnny", "texte": "Autour de nous, le bar continuait à vivre. Pour une fois, je n'étais pas pressé de partir." }
         ]
@@ -169,9 +169,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture, sans savoir où cette rencontre nous mènerait." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Je me souviens de ton rire et de la lumière sur ton visage quand on est sortis." },
-          { "auteur": "alt", "nom": "Alt", "texte": "On ne pouvait pas prévoir la suite. Cette nuit-là, on avait encore le temps de se découvrir." }
+          { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture. On ne pouvait pas prévoir où cette rencontre nous mènerait." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Non. Mais ce qui a commencé cette nuit-là allait finir bien plus loin : dans la guerre qui s'annonçait." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Cette nuit-là, on avait encore le temps de se découvrir. Le reste viendrait assez vite." }
         ]
       }
     ]
@@ -189,7 +189,7 @@
           "fond": { "src": "assets/images/scene_04/Background_02.webp", "alt": "Vue de Night City sous les néons" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai tournait de salle en salle, et à chaque concert la foule grossissait. Night City commençait à entendre notre nom." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Avec Alt à nos côtés, Samurai tournait de salle en salle. À chaque concert la foule grossissait, et Night City commençait à entendre notre nom." },
             { "auteur": "alt", "nom": "Alt", "texte": "Ton nom, surtout. Les affiches étaient à ta gloire, les ennuis aussi." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Je croyais qu'on chantait pour changer les choses. En réalité, on préparait la ville à autre chose." }
           ]
@@ -199,7 +199,7 @@
           "fond": { "src": "assets/images/scene_04/Background_02.webp", "alt": "Rues sombres de Night City plongées dans la brume" },
           "portrait": { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
-            { "auteur": "alt", "nom": "Alt", "texte": "Les corpos ont commencé à s'intéresser de près. Nos contrats ont disparu, nos contacts ont coupé." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Les corpos ont commencé à s'intéresser de près. Nos contrats ont disparu, nos contacts ont coupé. Même dans le réseau, je sentais leurs regards." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Kang Tao, Militech, Arasaka… peu importe le logo, c'était la même main sur nos épaules." },
             { "auteur": "alt", "nom": "Alt", "texte": "Ce soir-là, j'ai compris que la musique ne serait plus jamais notre seul champ de bataille." }
           ]
@@ -209,7 +209,7 @@
           "fond": { "src": "assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp", "alt": "La tour Arasaka à l'horizon de Night City" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "On a arrêté de jouer pour répondre à ceux qui nous menaçaient. La guerre n'était plus une métaphore." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Alors on a arrêté de jouer pour répondre à ceux qui nous menaçaient. On a préparé quelque chose de plus fort qu'une chanson. La guerre n'était plus une métaphore." },
             { "auteur": "alt", "nom": "Alt", "texte": "Si tu descends dans cette tour, tu n'en remonteras peut-être pas." },
             { "auteur": "johnny", "nom": "Johnny", "texte": "Je le savais. Mais laisser Arasaka gagner sans riposter, c'était une autre forme de mourir." }
           ]
@@ -271,14 +271,14 @@
       {
         "classe": "texte-a",
         "dialogues": [
-          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Je revois ce couloir d'Arasaka. Au bout, Smasher avançait vers moi pendant que je serrais mon Malorian dans ma main." },
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Souviens-toi de la décision qu'on vient de prendre. Voici le couloir d'Arasaka où elle m'a mené : au bout, Smasher avançait vers moi pendant que je serrais mon Malorian dans ma main." },
           { "nom": "Johnny Silverhand", "texte": "Autour de nous, les étincelles et la fumée remplissaient la pièce. J'avais beau connaître sa réputation, le voir en face changeait tout." },
-          { "nom": "Johnny Silverhand", "texte": "Il était là pour protéger Arasaka. Moi, je voulais atteindre leur tour et faire tomber le symbole de leur pouvoir." },
+          { "nom": "Johnny Silverhand", "texte": "Il était là pour protéger Arasaka. Moi, j'avais franchi leurs murs pour faire tomber le symbole de leur pouvoir." },
           { "nom": "Johnny Silverhand", "texte": "J'ai levé mon arme. Derrière cette machine de guerre, je pensais à Alt, à mes alliés et à toutes les vies qu'Arasaka avait brisées." },
           { "nom": "Johnny Silverhand", "texte": "Puis le souvenir change. Je suis à terre, sous la pluie, et sa silhouette se dresse au-dessus de moi." },
           { "nom": "Johnny Silverhand", "texte": "Je tends la main, mais je ne sais plus si je cherche à me relever ou simplement à comprendre ce qui vient de se passer." },
           { "nom": "Johnny Silverhand", "texte": "La douleur, les néons et la pluie se mélangent. Les souvenirs ne suivent pas toujours le même ordre lorsque je repense à cette nuit." },
-          { "nom": "Johnny Silverhand", "texte": "Pour comprendre comment j'en suis arrivé là, il faut revenir à cette tour et à la guerre que nous avions décidé de mener." }
+          { "nom": "Johnny Silverhand", "texte": "Reprends depuis le début : la tour, puis la guerre que nous avions décidée." }
         ]
       },
       {
@@ -297,7 +297,7 @@
       {
         "classe": "texte-c",
         "dialogues": [
-          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Saburo Arasaka tenait les fils depuis l'ombre. Son nom était partout, gravé sur les bâtiments et dans les peurs de ceux qui y travaillaient." },
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Derrière les murs, quelqu'un tirait les fils depuis l'ombre. Saburo Arasaka. Son nom était partout, gravé sur les bâtiments et dans les peurs de ceux qui y travaillaient." },
           { "nom": "Johnny Silverhand", "texte": "Il avait bâti un empire capable de traverser les guerres et les générations. À ses yeux, Night City n'était qu'une pièce de plus sur son échiquier." },
           { "nom": "Johnny Silverhand", "texte": "Pour lui, les gens n'étaient que des ressources. Sa corporation achetait leur travail, leurs secrets et parfois jusqu'à leurs souvenirs." },
           { "nom": "Johnny Silverhand", "texte": "Ils appelaient ça le progrès. Moi, j'y voyais une façon de posséder les gens jusque dans ce qu'ils avaient de plus intime." },
@@ -310,7 +310,7 @@
       {
         "classe": "texte-d",
         "dialogues": [
-          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Et puis il y avait Adam Smasher. Arasaka l'avait placé sur notre chemin : une machine de guerre qui ne reculait devant rien." },
+          { "portrait": true, "nom": "Johnny Silverhand", "texte": "Ce quelqu'un, c'était Adam Smasher. Arasaka l'avait placé sur notre chemin : une machine de guerre qui ne reculait devant rien." },
           { "nom": "Johnny Silverhand", "texte": "Je connaissais sa réputation avant de le voir. Pour la corporation, il était une arme ; pour ceux qui se dressaient contre elle, il était un avertissement." },
           { "nom": "Johnny Silverhand", "texte": "Quand je l'ai vu, j'ai compris qu'il ne nous laisserait pas partir tranquillement. Il était là pour protéger les intérêts de la corporation, quel qu'en soit le prix." },
           { "nom": "Johnny Silverhand", "texte": "Il y avait un instant de silence au milieu du chaos. Derrière moi, mes alliés continuaient ; devant moi se dressait le bras armé d'Arasaka." },
@@ -335,9 +335,9 @@
           "fond": { "src": "assets/images/scene_06/Background_04.webp", "alt": "Décor principal du chapitre 6" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Première réplique d'ouverture du chapitre six." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Deuxième réplique qui s'ajoute juste en dessous au fil du défilement." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Troisième réplique qui complète le récit sans effacer les précédentes." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Et voilà. C'est là que l'histoire te ramène : au-dessus de mon propre corps, à l'endroit exact où ce récit a commencé." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je t'ai dit ne pas croire à cette version de ma vie. Les souvenirs se mélangent, certains mensonges sonnent plus juste que la vérité. Mais Alt, la musique, la tour, Smasher… tout ça, c'est moi." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Night City continue sans nous. Elle a toujours continué. La seule question qui reste, c'est ce que toi, tu feras de cette histoire. Merci de l'avoir écoutée jusqu'au bout." }
           ]
         }
       ]
