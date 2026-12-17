@@ -75,9 +75,9 @@ polices se trouvent dans `assets/fonts/fonts.md`.
 Le prologue présente une vidéo en boucle avec une image d'affiche de secours.
 Quand ScrollTrigger est disponible, la vidéo est mise en pause hors écran.
 Avec les animations activées et les timelines CSS prises en charge, les huit
-phrases du récit apparaissent une à une et restent empilées pendant le
-défilement. En mouvement réduit ou sans timelines CSS, toute l'histoire reste
-visible dans le flux normal.
+phrases du récit sont masquées au départ, puis apparaissent une à une et restent
+empilées pendant le défilement. En mouvement réduit ou sans timelines CSS,
+toute l'histoire reste visible dans le flux normal.
 
 ## Animation du chapitre 1
 

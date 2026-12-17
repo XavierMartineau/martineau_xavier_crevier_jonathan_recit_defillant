@@ -114,12 +114,12 @@ div.contentCh00 .prologue-titre p {
       height: 100vh;
     }
 
-    /* Les bulles apparaissent successivement et restent empilées. */
+    /* À l'ouverture, la timeline est déjà à 1/9 de sa plage cover. */
     .prologue-texte {
       animation: prologue-texte-apparition linear both;
       animation-timeline: --chapitre-zero;
-      animation-range: cover calc(4% + var(--i) * 11%)
-        cover calc(4% + var(--i) * 11% + 12.5%);
+      animation-range: cover calc(11.112% + var(--i) * 10.5%)
+        cover calc(11.112% + var(--i) * 10.5% + 12.5%);
     }
   }
 }
