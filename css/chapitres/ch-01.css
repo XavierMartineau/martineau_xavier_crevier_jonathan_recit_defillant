@@ -228,3 +228,10 @@ div.contentCh01 {
     transform: translateY(-40px);
   }
 }
+
+/* Sans animation, le dernier texte doit rester au-dessus de la navigation fixe. */
+@media (prefers-reduced-motion: reduce) {
+  div.imagesCh01 {
+    padding-bottom: calc(3rem + var(--hauteur-navigation, 8rem));
+  }
+}

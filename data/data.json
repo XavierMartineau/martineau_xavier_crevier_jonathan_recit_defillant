@@ -60,7 +60,7 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Scène de concert avec Johnny sur scène" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Retourne un peu plus loin. Voici Samurai : nos amplis hurlent, la foule frappe le sol en rythme, et moi je prends la scène comme un champ de bataille." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai, c'était du bruit, de la sueur et l'impression que rien ne pouvait nous arrêter. J'avais ma guitare et je croyais que ça suffirait." }
           ]
         },
         {
@@ -68,7 +68,7 @@
           "fond": { "src": "assets/images/scene_02/Background_06.webp", "alt": "Lumières rouges et fumée du concert" },
           "portrait": { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
-            { "auteur": "alt", "nom": "Alt", "texte": "Entre les lumières rouges et les éclats de fumée, chaque concert de Samurai ressemble à une déclaration de guerre contre Night City. Et le public en redemande." }
+            { "auteur": "alt", "nom": "Alt", "texte": "Tu voulais que chaque chanson ressemble à une déclaration de guerre. Les gens venaient surtout pour la musique, Johnny." }
           ]
         },
         {
@@ -76,7 +76,7 @@
           "fond": { "src": "assets/images/scene_02/Background_08.webp", "alt": "Vitrine d'instruments du groupe" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Mais avant ces scènes, il y a eu une rencontre. Une fille au comptoir d'un bar, qui ne savait pas encore qu'elle changerait tout." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je pensais qu'une guitare pouvait tout régler. Puis je t'ai rencontrée, Alt. Tu m'as vite fait comprendre que le monde ne se résumait pas à une scène." }
           ]
         }
       ]
@@ -99,9 +99,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Tout commence ici. Ce soir-là, Night City brillait dehors et moi, je cherchais juste un endroit où oublier le bruit." },
-          { "auteur": "alt", "nom": "Alt", "texte": "Tu faisais assez de bruit pour qu'on te remarque, même sans ta guitare." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "C'est là que je l'ai vue pour la première fois. Alt. Et ni l'un ni l'autre ne se doutait de ce qui allait suivre." }
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Je venais souvent à l'Afterlife après les concerts. Ce soir-là, je t'ai vue au comptoir et j'ai tenté ma chance." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Tu t'es assis comme si je t'avais invité. C'était audacieux." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "J'avais une meilleure entrée en tête. Elle m'a échappé quand tu m'as regardé." }
         ]
       },
       {
@@ -113,9 +113,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "alt", "nom": "Alt", "texte": "Je voulais simplement prendre un verre. Puis tu t'es installé à côté de moi." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "J'avais une réplique toute prête. Elle s'est évaporée dès que tu as commencé à parler." },
-          { "auteur": "alt", "nom": "Alt", "texte": "Pour une fois, tu as écouté. C'est peut-être ça qui m'a donné envie de rester." }
+          { "auteur": "alt", "nom": "Alt", "texte": "Je voulais juste boire tranquille. Tu as quand même trouvé le moyen de parler de Samurai." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "C'est ce que je connaissais le mieux. Mais tu m'as parlé de ton travail, et pour une fois j'ai écouté." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Pas tout de suite. Mais tu as fini par poser des questions au lieu de te vanter." }
         ]
       },
       {
@@ -127,9 +127,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Au Lizzie's, les néons se reflétaient dans nos verres, et la conversation refusait de s'arrêter." },
-          { "auteur": "alt", "nom": "Alt", "texte": "Tu parlais de liberté comme si une chanson pouvait changer toute la ville." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Peut-être que j'y croyais. Toi, tu voulais savoir ce qu'on ferait après la dernière note." }
+          { "auteur": "johnny", "nom": "Johnny", "texte": "On s'est revus. Au Lizzie's, on finissait par parler de tout, sauf de l'heure qu'il était." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Tu revenais toujours à la liberté et à tes chansons. Moi, je te parlais de ce qui se passait derrière les écrans." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "On n'était pas d'accord sur grand-chose. C'est peut-être pour ça qu'on continuait à se parler." }
         ]
       },
       {
@@ -141,9 +141,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "alt", "nom": "Alt", "texte": "Dans le réseau, je voyais des portes que les corporations préféraient garder fermées. Je courais ces couloirs-là, chaque nuit." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Je ne comprenais pas tout ton travail, mais je reconnaissais cette envie de repousser les limites." },
-          { "auteur": "alt", "nom": "Alt", "texte": "Alors je t'ai raconté ce que je pouvais, et tu as cessé de prétendre tout savoir." }
+          { "auteur": "alt", "nom": "Alt", "texte": "Je passais mes nuits dans le réseau. Je savais déjà ce que les corporations pouvaient faire quand personne ne les surveillait." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Je ne comprenais pas la moitié de ton boulot. Mais je savais que tu ne faisais pas ça pour t'amuser." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Non. Et je n'avais pas besoin que tu comprennes tout. Juste que tu arrêtes de prétendre le contraire." }
         ]
       },
       {
@@ -155,9 +155,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "johnny", "nom": "Johnny", "texte": "De retour à l'Afterlife, je t'ai offert mon verre préféré. Je pensais t'impressionner avec le piment." },
-          { "auteur": "alt", "nom": "Alt", "texte": "J'ai ri, puis j'y ai goûté. Tu avais l'air surpris que je te laisse une chance." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Autour de nous, le bar continuait à vivre. Pour une fois, je n'étais pas pressé de partir." }
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Un soir, je t'ai fait goûter mon verre préféré. J'étais sûr que tu aimerais." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Tu étais surtout sûr de toi. C'était beaucoup trop fort." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "Tu l'as quand même fini. Après, on est restés jusqu'à la fermeture à se disputer sur le goût." }
         ]
       },
       {
@@ -169,9 +169,9 @@
           { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" }
         ],
         "repliques": [
-          { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture. On ne pouvait pas prévoir où cette rencontre nous mènerait." },
-          { "auteur": "johnny", "nom": "Johnny", "texte": "Non. Mais ce qui a commencé cette nuit-là allait finir bien plus loin : dans la guerre qui s'annonçait." },
-          { "auteur": "alt", "nom": "Alt", "texte": "Cette nuit-là, on avait encore le temps de se découvrir. Le reste viendrait assez vite." }
+          { "auteur": "alt", "nom": "Alt", "texte": "On a parlé jusqu'à la fermeture. Tu n'étais pas toujours facile à vivre, mais je savais au moins à quoi m'en tenir." },
+          { "auteur": "johnny", "nom": "Johnny", "texte": "C'était réciproque. Mais je revenais, et toi aussi." },
+          { "auteur": "alt", "nom": "Alt", "texte": "Jusqu'au jour où nos problèmes ont cessé de rester à l'extérieur." }
         ]
       }
     ]
@@ -189,9 +189,9 @@
           "fond": { "src": "assets/images/scene_04/Background_02.webp", "alt": "Vue de Night City sous les néons" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Avec Alt à nos côtés, Samurai tournait de salle en salle. À chaque concert la foule grossissait, et Night City commençait à entendre notre nom." },
-            { "auteur": "alt", "nom": "Alt", "texte": "Ton nom, surtout. Les affiches étaient à ta gloire, les ennuis aussi." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Je croyais qu'on chantait pour changer les choses. En réalité, on préparait la ville à autre chose." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Samurai tournait de plus en plus. Les salles se remplissaient, et je prenais ça pour la preuve qu'on pouvait faire bouger les choses." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Tu prenais les applaudissements pour une révolution, Johnny." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Peut-être. Au moins, on ne se taisait pas. Jusqu'à ce que les contrats commencent à disparaître." }
           ]
         },
         {
@@ -199,9 +199,9 @@
           "fond": { "src": "assets/images/scene_04/Background_02.webp", "alt": "Rues sombres de Night City plongées dans la brume" },
           "portrait": { "src": "assets/images/images_communes/Personnage_06.webp", "classe": "portrait-alt", "alt": "Portrait d'Alt Cunningham" },
           "repliques": [
-            { "auteur": "alt", "nom": "Alt", "texte": "Les corpos ont commencé à s'intéresser de près. Nos contrats ont disparu, nos contacts ont coupé. Même dans le réseau, je sentais leurs regards." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Kang Tao, Militech, Arasaka… peu importe le logo, c'était la même main sur nos épaules." },
-            { "auteur": "alt", "nom": "Alt", "texte": "Ce soir-là, j'ai compris que la musique ne serait plus jamais notre seul champ de bataille." }
+            { "auteur": "alt", "nom": "Alt", "texte": "Les contacts ont suivi. Dans le réseau, je voyais les mêmes traces revenir. Quelqu'un nous surveillait." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Arasaka, Militech, peu importe. Ils n'aiment pas qu'on leur tienne tête." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Je savais que tu voudrais riposter. Je voulais juste que tu réfléchisses avant de foncer." }
           ]
         },
         {
@@ -209,9 +209,9 @@
           "fond": { "src": "assets/images/scene_05/Cyberpunk_2077_Lieu_Tour_Arasaka.webp", "alt": "La tour Arasaka à l'horizon de Night City" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Alors on a arrêté de jouer pour répondre à ceux qui nous menaçaient. On a préparé quelque chose de plus fort qu'une chanson. La guerre n'était plus une métaphore." },
-            { "auteur": "alt", "nom": "Alt", "texte": "Si tu descends dans cette tour, tu n'en remonteras peut-être pas." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Je le savais. Mais laisser Arasaka gagner sans riposter, c'était une autre forme de mourir." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je savais ce que je voulais faire : frapper Arasaka chez elle. Je ne vais pas prétendre que c'était un plan sans risques." },
+            { "auteur": "alt", "nom": "Alt", "texte": "Alors ne me demande pas de faire comme si j'étais d'accord. Tu sais ce que cette tour peut te prendre." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Je sais. Mais je ne peux pas les laisser faire sans répondre. Pas cette fois." }
           ]
         }
       ]
@@ -335,9 +335,9 @@
           "fond": { "src": "assets/images/scene_06/Background_04.webp", "alt": "Décor principal du chapitre 6" },
           "portrait": { "src": "assets/images/images_communes/Personnage_01.webp", "classe": "portrait-johnny", "alt": "Portrait de Johnny Silverhand" },
           "repliques": [
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Et voilà. C'est là que l'histoire te ramène : au-dessus de mon propre corps, à l'endroit exact où ce récit a commencé." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Je t'ai dit ne pas croire à cette version de ma vie. Les souvenirs se mélangent, certains mensonges sonnent plus juste que la vérité. Mais Alt, la musique, la tour, Smasher… tout ça, c'est moi." },
-            { "auteur": "johnny", "nom": "Johnny", "texte": "Night City continue sans nous. Elle a toujours continué. La seule question qui reste, c'est ce que toi, tu feras de cette histoire. Merci de l'avoir écoutée jusqu'au bout." }
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Voilà. Je suis revenu au même endroit. Tu as entendu ma version." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "J'ai laissé des choses de côté. D'autres, je les ai peut-être arrangées. C'est pas facile de raconter sa vie quand on n'est même plus sûr de ses souvenirs. Mais Alt, la musique, la tour… ça, c'était réel." },
+            { "auteur": "johnny", "nom": "Johnny", "texte": "Night City, elle, continue. Elle ne t'attend pas. Fais ce que tu veux de cette histoire. Moi, j'ai fini." }
           ]
         }
       ]

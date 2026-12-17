@@ -263,3 +263,10 @@ div.imagesCh04 {
     font-size: 0.87rem;
   }
 }
+
+/* Sans animation, le dernier texte doit rester au-dessus de la navigation fixe. */
+@media (prefers-reduced-motion: reduce) {
+  .Cha04 .souvenirCh04 {
+    padding-bottom: calc(5vh + var(--hauteur-navigation, 8rem));
+  }
+}
