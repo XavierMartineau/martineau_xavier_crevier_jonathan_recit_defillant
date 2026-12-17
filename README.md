@@ -26,7 +26,7 @@ fait progresser l'histoire, les dialogues et certaines séquences visuelles.
 
 Cette vidéo documente un problème rencontré lors de l'utilisation de GitHub :
 
-[Voir la vidéo : souci GitHub du 9 décembre 2026](assets/video/github-soucis-2026-12-09.mp4)
+[Lire la vidéo dans le lecteur GitHub](https://github.com/XavierMartineau/martineau_xavier_crevier_jonathan_recit_defillant/blob/main/assets/video/github-soucis-2026-12-09.mp4)
 
 ## Parcours narratif
 
